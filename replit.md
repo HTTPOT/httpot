@@ -1,13 +1,14 @@
 # x402 Jackpot - Solana Lottery Platform
 
 ## Project Overview
-x402 Jackpot is a Solana-based lottery application where users pay 0.01 SOL to enter a jackpot pool. One random winner is selected and receives the entire pool. The system emphasizes transparency, provable fairness, and instant payouts on the Solana blockchain.
+x402 Jackpot is a Solana-based lottery application using the **x402 HTTP Payment Protocol** for instant micropayments. Users pay exactly 0.01 SOL to enter a jackpot pool via blockchain-verified payments. One random winner is selected using provably fair Solana blockhash randomness and receives the entire pool instantly.
 
 ## Tech Stack
 - **Frontend**: React + TypeScript, Wouter (routing), TanStack Query (data fetching), Tailwind CSS + Shadcn UI
-- **Backend**: Express.js + TypeScript
+- **Backend**: Express.js + TypeScript with @solana/web3.js SDK
 - **Storage**: In-memory storage (MemStorage) for development
-- **Blockchain**: Solana (simulated wallet integration for demo)
+- **Blockchain**: Solana (devnet for testing, mainnet-ready)
+- **Payment Protocol**: x402 (RFC 402 - Payment Required)
 
 ## Project Structure
 ```
@@ -33,19 +34,22 @@ x402 Jackpot is a Solana-based lottery application where users pay 0.01 SOL to e
 ## Key Features
 
 ### User Features
-1. **Wallet Connection**: Simulated Solana wallet connection (Phantom/Solflare compatible)
-2. **Entry System**: Pay exactly 0.01 SOL to enter the current jackpot round
-3. **Live Statistics**: Real-time dashboard showing total pool, entry count, odds, and draw status
-4. **Recent Entries Feed**: Auto-updating list of recent jackpot entries
-5. **Winner Announcements**: Recent winners displayed with prize amounts and transaction links
-6. **Provably Fair**: Transparent selection process explained in FAQ
+1. **x402 Payment Protocol**: HTTP-based payment flow - no wallet connection UI required
+2. **Blockchain Verification**: All payments verified on Solana blockchain before entry creation
+3. **Entry System**: Pay exactly 0.01 SOL to jackpot pool address via any Solana wallet
+4. **Live Statistics**: Real-time dashboard showing total pool, entry count, odds, and draw status
+5. **Recent Entries Feed**: Auto-updating list of verified blockchain entries
+6. **Winner Announcements**: Real payouts with verifiable Solana transaction signatures
+7. **Provably Fair**: Winner selected using Solana blockhash for verifiable randomness
 
 ### Technical Features
-1. **Real-time Updates**: Data refreshes every 3-5 seconds using TanStack Query
-2. **Responsive Design**: Mobile-first approach with breakpoints for tablet and desktop
-3. **Loading States**: Beautiful skeleton loaders and spinners
-4. **Error Handling**: Toast notifications for all user actions
-5. **Accessibility**: Full keyboard navigation and screen reader support
+1. **x402 Protocol Handshake**: 402 Payment Required → Payment → X-PAYMENT Header Verification
+2. **On-chain Verification**: Transaction amount, recipient, and confirmation status verified via Solana SDK
+3. **Automated Payouts**: Winners receive SOL directly from pool keypair via blockchain transfer
+4. **Provably Fair Randomness**: Solana blockhash used for deterministic, verifiable winner selection
+5. **Real-time Updates**: Data refreshes every 3-5 seconds using TanStack Query
+6. **Responsive Design**: Mobile-first approach with breakpoints for tablet and desktop
+7. **Error Handling**: Toast notifications for all user actions with detailed blockchain feedback
 
 ## Data Models
 
@@ -75,25 +79,53 @@ x402 Jackpot is a Solana-based lottery application where users pay 0.01 SOL to e
 - `transactionSignature`: Payout transaction hash
 - `timestamp`: Win time
 
+## x402 Payment Protocol
+
+The application implements RFC 402 (Payment Required) for HTTP-based micropayments:
+
+### Payment Flow
+1. **Client Request**: POST /api/entries without X-PAYMENT header
+2. **402 Challenge**: Server responds with 402 Payment Required + Solana payment details
+3. **Payment**: Client sends 0.01 SOL to provided Solana address (using any wallet/exchange)
+4. **Verification Request**: Client resends POST /api/entries with transaction signature in X-PAYMENT header
+5. **Blockchain Verification**: Server verifies transaction on Solana blockchain
+6. **Entry Creation**: Server creates entry after successful payment verification
+
+### Blockchain Verification
+For each payment, the backend verifies:
+- Transaction exists and is confirmed on Solana network
+- Recipient matches jackpot pool address
+- Amount is exactly 0.01 SOL (with small tolerance for fees)
+- Transaction succeeded (no errors)
+- Sender address extracted for entry record
+
 ## API Endpoints
 
 ### GET /api/jackpot/current
 Returns current active jackpot round data including total pool and entry count.
 
 ### POST /api/entries
-Submit a new jackpot entry. Requires wallet address, amount, and transaction signature.
+**x402 Payment Protocol Endpoint**
+
+Without X-PAYMENT header:
+- Returns 402 Payment Required with Solana payment details
+
+With X-PAYMENT header:
+- Verifies transaction on Solana blockchain
+- Creates entry if payment valid
+- Returns entry object
 
 ### GET /api/entries/recent
-Returns the most recent jackpot entries across all rounds (default: 10).
+Returns the most recent blockchain-verified jackpot entries across all rounds (default: 10).
 
 ### GET /api/entries/current
 Returns all entries for the current active round.
 
 ### POST /api/jackpot/draw
-Selects a random winner from current round entries, pays out the prize, and starts a new round.
+Selects random winner using Solana blockhash for provable fairness, sends real SOL payout via blockchain transfer, and starts a new round.
 
 ### GET /api/winners/recent
-Returns recent winners with prize amounts and transaction details (default: 10).
+Returns recent winners with real Solana payout transaction signatures (default: 10).
 
 ## Design System
 
@@ -108,21 +140,39 @@ See `design_guidelines.md` for comprehensive design documentation.
 
 ## User Flow
 
-1. **Landing**: User sees current jackpot pool and recent activity
-2. **Connect**: Click "Connect Wallet" button to link Solana wallet
-3. **Enter**: Click "Enter Jackpot" button to pay 0.01 SOL
-4. **Confirm**: Transaction is signed and sent to blockchain
-5. **Wait**: Entry appears in recent entries feed
-6. **Draw**: Random winner selected (automated or manual trigger)
-7. **Celebrate**: Winner announced with confetti, prize transferred instantly
+1. **Landing**: User sees current jackpot pool, jackpot address, and recent activity
+2. **Click Enter**: User clicks "Enter Jackpot" button
+3. **402 Challenge**: Frontend receives 402 Payment Required with Solana payment details
+4. **Payment**: User sends 0.01 SOL to jackpot pool address (using any Solana wallet)
+5. **Verification**: Frontend submits transaction signature in X-PAYMENT header
+6. **Blockchain Check**: Backend verifies payment on Solana network
+7. **Entry Confirmed**: Entry appears in recent entries feed with verified transaction
+8. **Draw**: Winner selected using Solana blockhash (provably fair randomness)
+9. **Payout**: Winner receives SOL via real blockchain transfer from pool keypair
+10. **Celebrate**: Winner announced with confetti, transaction viewable on Solscan
 
 ## Development Notes
 
-### Current Implementation
-- Wallet integration is simulated for demo purposes
-- Transaction signatures are mock data
-- Winner selection uses Math.random() (would use Solana blockhash in production)
-- All data stored in-memory (resets on server restart)
+### Current Implementation (Dual Mode)
+The system supports both **demo mode** and **real Solana mode**:
+
+**Demo Mode** (for testing without real SOL):
+- Transaction signatures starting with "x402_" bypass blockchain verification
+- Mock addresses used for sender (e.g., "Demo123...")
+- Payouts simulated with demo transaction signatures
+
+**Real Solana Mode** (actual blockchain):
+- Real transaction signatures verified on Solana devnet
+- On-chain verification: amount, recipient, confirmation status
+- Real payouts sent from pool keypair to winner's address
+- Winner selection using Solana blockhash for provable fairness
+
+### Blockchain Integration
+- **Network**: Solana devnet (configurable via SOLANA_NETWORK env var)
+- **Pool Keypair**: Generated at startup (production: load from secure environment)
+- **Verification**: @solana/web3.js SDK with Connection.getTransaction()
+- **Payouts**: SystemProgram.transfer() with sendAndConfirmTransaction()
+- **Randomness**: Latest blockhash for deterministic, verifiable winner selection
 
 ### Production Considerations
 - Integrate real Solana wallet adapters (@solana/wallet-adapter-react)

@@ -6,6 +6,7 @@ export interface IStorage {
   createEntry(entry: InsertEntry): Promise<Entry>;
   getEntriesByRound(roundId: string): Promise<Entry[]>;
   getRecentEntries(limit?: number): Promise<Entry[]>;
+  isTransactionSignatureUsed(signature: string): Promise<boolean>;
   
   // Round operations
   getCurrentRound(): Promise<Round | undefined>;
@@ -21,11 +22,13 @@ export class MemStorage implements IStorage {
   private entries: Map<string, Entry>;
   private rounds: Map<string, Round>;
   private winners: Map<string, Winner>;
+  private usedSignatures: Set<string>; // Track used transaction signatures to prevent replay attacks
 
   constructor() {
     this.entries = new Map();
     this.rounds = new Map();
     this.winners = new Map();
+    this.usedSignatures = new Set();
     
     // Create initial round
     const initialRound: Round = {
@@ -49,7 +52,15 @@ export class MemStorage implements IStorage {
       timestamp: new Date(),
     };
     this.entries.set(id, entry);
+    
+    // Mark transaction signature as used to prevent replay attacks
+    this.usedSignatures.add(insertEntry.transactionSignature);
+    
     return entry;
+  }
+
+  async isTransactionSignatureUsed(signature: string): Promise<boolean> {
+    return this.usedSignatures.has(signature);
   }
 
   async getEntriesByRound(roundId: string): Promise<Entry[]> {
