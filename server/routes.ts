@@ -33,24 +33,59 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Submit entry
+  // x402 Payment Protocol: Submit entry with payment verification
   app.post("/api/entries", async (req, res) => {
     try {
-      const validatedData = insertEntrySchema.parse(req.body);
+      // x402 Protocol Step 1: Check for X-PAYMENT header
+      const paymentHeader = req.headers['x-payment'] as string | undefined;
       
+      if (!paymentHeader) {
+        // x402 Protocol Step 2: Return 402 Payment Required with payment details
+        // PRODUCTION: Replace with actual Solana wallet address
+        const jackpotWalletAddress = "DemoJackpot1111111111111111111111111111111";
+        
+        return res.status(402).json({
+          error: "Payment Required",
+          message: "x402 payment protocol: Submit payment in X-PAYMENT header",
+          payment: {
+            address: jackpotWalletAddress,
+            amount: "0.01",
+            currency: "SOL",
+            chain: "solana",
+            protocol: "x402",
+          },
+        });
+      }
+
+      // x402 Protocol Step 3: Verify payment signature
       // PRODUCTION TODO: Verify transaction on Solana blockchain
-      // 1. Fetch transaction details using validatedData.transactionSignature
-      // 2. Verify amount is exactly 0.01 SOL
-      // 3. Verify recipient is the jackpot pool address
-      // 4. Verify sender matches validatedData.walletAddress
+      // 1. Parse X-PAYMENT header (expected format: "solana:<transaction_signature>")
+      // 2. Fetch transaction details from Solana network
+      // 3. Verify amount is exactly 0.01 SOL
+      // 4. Verify recipient is the jackpot pool address
       // 5. Verify transaction is confirmed
       //
       // Example implementation:
-      // const tx = await connection.getTransaction(validatedData.transactionSignature);
-      // if (!tx || tx.meta?.err) {
-      //   return res.status(400).json({ error: "Invalid transaction" });
+      // const [chain, signature] = paymentHeader.split(':');
+      // if (chain !== 'solana') {
+      //   return res.status(400).json({ error: "Invalid payment chain" });
       // }
-      // Validate amount, recipient, sender from tx data
+      // const tx = await connection.getTransaction(signature);
+      // if (!tx || tx.meta?.err) {
+      //   return res.status(400).json({ error: "Invalid or failed transaction" });
+      // }
+      // Verify amount, recipient, sender from tx data
+      
+      // For demo: Accept mock x402 signatures
+      if (!paymentHeader.startsWith('x402_')) {
+        return res.status(400).json({ 
+          error: "Invalid payment signature format",
+          message: "Expected x402 payment signature in X-PAYMENT header"
+        });
+      }
+
+      // Parse entry data from request body
+      const validatedData = insertEntrySchema.parse(req.body);
 
       // Get current round
       let currentRound = await storage.getCurrentRound();
@@ -68,10 +103,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ error: "Entry amount must be exactly 0.01 SOL" });
       }
 
-      // Create entry
+      // Create entry with verified payment
       const entry = await storage.createEntry({
         ...validatedData,
         roundId: currentRound.id,
+        transactionSignature: paymentHeader, // Use verified payment signature
       });
 
       // Update round totals

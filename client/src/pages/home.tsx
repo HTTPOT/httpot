@@ -32,38 +32,61 @@ export default function Home() {
   // Entry mutation using x402 payment protocol
   const enterMutation = useMutation({
     mutationFn: async () => {
-      // x402 Payment Protocol Flow:
-      // 1. Generate unique user identifier (in production: from session/auth)
-      // 2. Create Solana payment transaction (0.01 SOL)
-      // 3. Send request with X-PAYMENT header containing transaction signature
-      // 4. Backend verifies payment and creates entry
+      // x402 Payment Protocol Flow (RFC 402 - Payment Required):
+      // 1. Client sends request without payment
+      // 2. Server returns 402 with payment details
+      // 3. Client makes payment (Solana transaction)
+      // 4. Client resends request with X-PAYMENT header containing transaction signature
+      // 5. Server verifies payment and processes request
       
       // Generate unique identifier for this payment
       const userId = `user_${Math.random().toString(36).substr(2, 9)}`;
       const walletAddress = `${userId.slice(0, 8)}...${Date.now().toString().slice(-4)}`;
       
-      // PRODUCTION TODO: Implement actual x402 payment
-      // - Use Solana Pay or direct SOL transfer
-      // - Wait for transaction confirmation
-      // - Get real transaction signature
-      // Example using Solana Pay:
-      // const { signature } = await createPayment({
-      //   recipient: JACKPOT_WALLET_ADDRESS,
-      //   amount: 0.01,
-      //   splToken: "SOL"
-      // });
-      
-      // For demo: Mock x402 payment transaction
-      const transactionSignature = `x402_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
-      
-      // Submit entry with x402 payment verification
-      // In production: Add X-PAYMENT header with transaction signature
-      return apiRequest("POST", "/api/entries", {
+      const entryData = {
         walletAddress,
         amount: "0.01",
-        transactionSignature,
         roundId: jackpotData?.roundId,
-      });
+      };
+      
+      try {
+        // Step 1: Try to submit entry without payment (will get 402 response)
+        return await apiRequest("POST", "/api/entries", entryData);
+      } catch (error: any) {
+        // Step 2: Check if we got 402 Payment Required
+        if (error.message?.includes('402')) {
+          // x402 Payment Protocol Step 3: Make payment
+          // PRODUCTION TODO: Implement actual Solana payment here
+          // - Parse payment details from 402 response
+          // - Create Solana Pay transaction or direct SOL transfer
+          // - Wait for transaction confirmation
+          // - Get real transaction signature
+          // Example using Solana Pay:
+          // const paymentDetails = JSON.parse(error.message);
+          // const { signature } = await createPayment({
+          //   recipient: paymentDetails.payment.address,
+          //   amount: parseFloat(paymentDetails.payment.amount),
+          //   currency: paymentDetails.payment.currency
+          // });
+          
+          // For demo: Simulate x402 payment transaction
+          const transactionSignature = `x402_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
+          
+          // Wait briefly to simulate payment processing
+          await new Promise(resolve => setTimeout(resolve, 300));
+          
+          // Step 4: Resend request with X-PAYMENT header and transaction signature
+          return await apiRequest("POST", "/api/entries", {
+            ...entryData,
+            transactionSignature, // Include transaction signature in body for schema validation
+          }, {
+            'X-PAYMENT': transactionSignature
+          });
+        }
+        
+        // If not a 402 error, rethrow
+        throw error;
+      }
     },
     onSuccess: () => {
       toast({
