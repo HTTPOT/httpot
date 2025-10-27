@@ -91,13 +91,29 @@ The application implements RFC 402 (Payment Required) for HTTP-based micropaymen
 5. **Blockchain Verification**: Server verifies transaction on Solana blockchain
 6. **Entry Creation**: Server creates entry after successful payment verification
 
-### Blockchain Verification
-For each payment, the backend verifies:
-- Transaction exists and is confirmed on Solana network
-- Recipient matches jackpot pool address
-- Amount is exactly 0.01 SOL (with small tolerance for fees)
-- Transaction succeeded (no errors)
-- Sender address extracted for entry record
+### Blockchain Verification (Security-Hardened)
+For each payment, the backend performs comprehensive security validation:
+
+**Replay Attack Protection:**
+- Maintains `usedSignatures` Set to track all processed transaction signatures
+- Rejects duplicate signatures immediately (before blockchain verification)
+- Prevents unlimited entries from a single payment
+
+**Instruction-Level Validation:**
+- Parses transaction.message.compiledInstructions
+- Verifies SystemProgram ID (11111...1)
+- Searches for SystemProgram.transfer instruction to jackpot pool
+- Decodes base64 instruction data
+- Validates instruction type is 2 (Transfer)
+- **Strict lamports comparison: requires exactly 10,000,000 lamports (0.01 SOL)**
+- Extracts sender from transfer instruction's fromPubkey
+- No floating-point tolerance (prevents underpayment/overpayment attacks)
+
+**Transaction Validation:**
+- Verifies transaction exists and is confirmed on Solana network
+- Checks transaction succeeded (no errors)
+- Validates recipient matches jackpot pool address
+- Records sender address from verified transfer instruction
 
 ## API Endpoints
 
@@ -153,24 +169,33 @@ See `design_guidelines.md` for comprehensive design documentation.
 
 ## Development Notes
 
-### Current Implementation (Dual Mode)
-The system supports both **demo mode** and **real Solana mode**:
+### Security Configuration
 
-**Demo Mode** (for testing without real SOL):
-- Transaction signatures starting with "x402_" bypass blockchain verification
+**Demo Mode** (development/testing only):
+- **DISABLED BY DEFAULT** for production safety
+- Must explicitly set `ENABLE_DEMO_MODE=true` environment variable
+- When enabled: signatures starting with "x402_" bypass blockchain verification
 - Mock addresses used for sender (e.g., "Demo123...")
 - Payouts simulated with demo transaction signatures
+- ⚠️ **NEVER enable in production** - allows free entries without payment
 
-**Real Solana Mode** (actual blockchain):
-- Real transaction signatures verified on Solana devnet
-- On-chain verification: amount, recipient, confirmation status
+**Production Mode** (default):
+- Real Solana transaction signatures required
+- Full instruction-level blockchain verification
+- Replay attack protection active
+- Strict lamports validation (exactly 10,000,000 lamports)
 - Real payouts sent from pool keypair to winner's address
 - Winner selection using Solana blockhash for provable fairness
 
 ### Blockchain Integration
 - **Network**: Solana devnet (configurable via SOLANA_NETWORK env var)
 - **Pool Keypair**: Generated at startup (production: load from secure environment)
-- **Verification**: @solana/web3.js SDK with Connection.getTransaction()
+- **Verification**: @solana/web3.js SDK with instruction-level validation
+- **Security Features**:
+  - Replay attack prevention (usedSignatures tracking)
+  - Strict lamports validation (10,000,000 lamports exactly)
+  - SystemProgram.transfer instruction parsing
+  - Demo mode gating (disabled by default)
 - **Payouts**: SystemProgram.transfer() with sendAndConfirmTransaction()
 - **Randomness**: Latest blockhash for deterministic, verifiable winner selection
 
