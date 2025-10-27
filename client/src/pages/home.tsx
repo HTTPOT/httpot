@@ -15,6 +15,8 @@ interface JackpotData {
   totalPool: number;
   entryCount: number;
   roundId: string;
+  timeRemaining: number; // milliseconds until auto-draw
+  drawInterval: number; // total draw interval in ms
 }
 
 interface PaymentDetails {
@@ -155,7 +157,16 @@ export default function Home() {
 
   const totalPool = jackpotData?.totalPool || 0;
   const entryCount = jackpotData?.entryCount || 0;
+  const timeRemaining = jackpotData?.timeRemaining || 0;
   const odds = entryCount > 0 ? `1 in ${entryCount}` : "—";
+
+  // Format time remaining as mm:ss
+  const formatTimeRemaining = (ms: number) => {
+    const totalSeconds = Math.floor(ms / 1000);
+    const minutes = Math.floor(totalSeconds / 60);
+    const seconds = totalSeconds % 60;
+    return `${minutes}:${seconds.toString().padStart(2, '0')}`;
+  };
 
   const handleEnterJackpot = () => {
     // Trigger x402 payment flow (will show payment modal on 402 response)
@@ -484,10 +495,16 @@ export default function Home() {
 
             <Card className="p-6 text-center hover-elevate">
               <Clock className="w-8 h-8 mx-auto mb-4 text-chart-4" />
-              <div className="text-4xl font-bold mb-2" data-testid="text-time-to-draw">
-                Live
+              <div className="text-4xl font-bold tabular-nums mb-2" data-testid="text-time-to-draw">
+                {isJackpotLoading ? (
+                  <div className="h-10 bg-muted rounded animate-pulse" />
+                ) : timeRemaining > 0 ? (
+                  formatTimeRemaining(timeRemaining)
+                ) : (
+                  "Drawing..."
+                )}
               </div>
-              <div className="text-sm text-muted-foreground">Draw Status</div>
+              <div className="text-sm text-muted-foreground">Next Auto-Draw</div>
             </Card>
           </div>
         </div>
