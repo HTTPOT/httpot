@@ -1,4 +1,4 @@
-import { TrendingUp, Shield, Sparkles, Trophy, Clock, Users, Coins, CreditCard, Copy, Check, AlertCircle } from "lucide-react";
+import { TrendingUp, Sparkles, Trophy, Clock, Users, Coins, CreditCard, Copy, Check, AlertCircle, Shield } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -10,6 +10,8 @@ import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import { useState } from "react";
+import { Navigation } from "@/components/navigation";
+import { Link } from "wouter";
 
 interface JackpotData {
   totalPool: number;
@@ -374,23 +376,7 @@ export default function Home() {
         </>
       )}
 
-      {/* Header */}
-      <header className="fixed top-0 left-0 right-0 z-50 backdrop-blur-lg bg-background/80 border-b border-border">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-16">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 bg-gradient-to-br from-primary via-chart-2 to-chart-3 rounded-md flex items-center justify-center">
-                <Sparkles className="w-6 h-6 text-white" />
-              </div>
-              <h1 className="text-2xl font-bold">x402 Jackpot</h1>
-            </div>
-            <Badge variant="secondary" className="gap-2 px-4 py-2">
-              <CreditCard className="w-4 h-4" />
-              x402 Payment
-            </Badge>
-          </div>
-        </div>
-      </header>
+      <Navigation />
 
       {/* Hero Section */}
       <section className="relative pt-32 pb-24 overflow-hidden">
@@ -598,51 +584,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* How It Works */}
-      <section className="py-24">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h3 className="text-4xl font-bold mb-4 text-center">How It Works</h3>
-          <p className="text-muted-foreground text-center mb-16 text-lg">
-            Simple, transparent, and provably fair
-          </p>
-          
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
-            <div className="text-center">
-              <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-6">
-                <CreditCard className="w-8 h-8 text-primary" />
-              </div>
-              <div className="text-6xl font-black text-primary/20 mb-4">1</div>
-              <h4 className="text-xl font-bold mb-3">Click to Pay</h4>
-              <p className="text-muted-foreground">
-                Pay 0.01 SOL via x402 payment protocol - instant and seamless
-              </p>
-            </div>
-
-            <div className="text-center">
-              <div className="w-16 h-16 bg-chart-2/10 rounded-full flex items-center justify-center mx-auto mb-6">
-                <Coins className="w-8 h-8 text-chart-2" />
-              </div>
-              <div className="text-6xl font-black text-chart-2/20 mb-4">2</div>
-              <h4 className="text-xl font-bold mb-3">Enter Round</h4>
-              <p className="text-muted-foreground">
-                Your entry is confirmed on Solana blockchain instantly
-              </p>
-            </div>
-
-            <div className="text-center">
-              <div className="w-16 h-16 bg-chart-4/10 rounded-full flex items-center justify-center mx-auto mb-6">
-                <Trophy className="w-8 h-8 text-chart-4" />
-              </div>
-              <div className="text-6xl font-black text-chart-4/20 mb-4">3</div>
-              <h4 className="text-xl font-bold mb-3">Win Big</h4>
-              <p className="text-muted-foreground">
-                Winner receives the entire pool via instant Solana transfer
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* FAQ */}
       <section className="py-16 bg-card/50">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -725,9 +666,11 @@ export default function Home() {
               <h5 className="font-semibold mb-3">Resources</h5>
               <ul className="space-y-2 text-sm text-muted-foreground">
                 <li>
-                  <a href="#" className="hover:text-foreground transition-colors" data-testid="link-how-it-works">
-                    How It Works
-                  </a>
+                  <Link href="/how-it-works">
+                    <a className="hover:text-foreground transition-colors" data-testid="link-how-it-works">
+                      How It Works
+                    </a>
+                  </Link>
                 </li>
                 <li>
                   <a href="#" className="hover:text-foreground transition-colors" data-testid="link-terms">
