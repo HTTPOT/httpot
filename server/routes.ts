@@ -188,9 +188,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
             
             // Check if this is a transfer to the jackpot pool
             if (toPubkey && toPubkey.equals(jackpotPoolPubkey)) {
-              // Decode the transfer instruction data (base64-encoded in compiled instruction)
+              // Decode the transfer instruction data (Uint8Array)
               // SystemProgram.transfer instruction format: [u32 instruction_index, u64 lamports]
-              const data = Buffer.from(instruction.data, 'base64');
+              const data = Buffer.from(instruction.data);
               if (data.length >= 12) {
                 const instructionType = data.readUInt32LE(0);
                 if (instructionType === 2) { // 2 = Transfer instruction
