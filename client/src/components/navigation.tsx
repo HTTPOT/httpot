@@ -20,29 +20,23 @@ export function Navigation() {
           </Link>
 
           <nav className="flex items-center gap-2">
-            <Link href="/">
-              <div>
-                <Button 
-                  variant={location === "/" ? "secondary" : "ghost"} 
-                  className="gap-2"
-                  data-testid="button-nav-home"
-                >
-                  Home
-                </Button>
-              </div>
-            </Link>
-            <Link href="/how-it-works">
-              <div>
-                <Button 
-                  variant={location === "/how-it-works" ? "secondary" : "ghost"}
-                  className="gap-2"
-                  data-testid="button-nav-how-it-works"
-                >
-                  How It Works
-                </Button>
-              </div>
-            </Link>
-            <Badge variant="secondary" className="gap-2 px-4 py-2 ml-2">
+            <Button 
+              asChild
+              variant={location === "/" ? "secondary" : "ghost"} 
+              className="gap-2"
+              data-testid="button-nav-home"
+            >
+              <Link href="/">Home</Link>
+            </Button>
+            <Button 
+              asChild
+              variant={location === "/how-it-works" ? "secondary" : "ghost"}
+              className="gap-2"
+              data-testid="button-nav-how-it-works"
+            >
+              <Link href="/how-it-works">How It Works</Link>
+            </Button>
+            <Badge variant="secondary" className="gap-2 px-4 py-2 ml-2" data-testid="badge-x402-protocol">
               <CreditCard className="w-4 h-4" />
               x402 Payment
             </Badge>

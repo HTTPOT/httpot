@@ -15,7 +15,7 @@ export default function HowItWorks() {
         <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-chart-2/10 to-chart-3/10" />
         
         <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <Badge className="mb-6 text-sm px-4 py-1.5" variant="secondary">
+          <Badge className="mb-6 text-sm px-4 py-1.5" variant="secondary" data-testid="badge-page-category">
             <Sparkles className="w-3 h-3 mr-2" />
             Learn How It Works
           </Badge>
@@ -28,12 +28,12 @@ export default function HowItWorks() {
             A transparent, blockchain-powered jackpot using the x402 HTTP payment protocol for instant micropayments and Solana for verifiable randomness.
           </p>
 
-          <Link href="/">
-            <Button size="lg" variant="outline" className="gap-2">
+          <Button asChild size="lg" variant="outline" className="gap-2" data-testid="button-back-home">
+            <Link href="/">
               Back to Jackpot
               <ArrowRight className="w-4 h-4" />
-            </Button>
-          </Link>
+            </Link>
+          </Button>
         </div>
       </section>
 
@@ -253,7 +253,7 @@ export default function HowItWorks() {
             <div className="bg-muted/50 rounded-lg p-6 mb-6">
               <div className="flex items-center justify-between mb-2">
                 <span className="text-sm font-medium text-muted-foreground">Pool Address</span>
-                <Badge variant="secondary">Solana Devnet</Badge>
+                <Badge variant="secondary" data-testid="badge-network">Solana Devnet</Badge>
               </div>
               <code className="text-sm font-mono block break-all">
                 DLiciyuupw23xrtkDhLGXu3GUWjn3C3kQoJsHBe4CiDR
@@ -310,12 +310,12 @@ export default function HowItWorks() {
           <p className="text-xl text-muted-foreground mb-8">
             Join the jackpot with just 0.01 SOL and win the entire pool
           </p>
-          <Link href="/">
-            <Button size="lg" className="gap-2">
+          <Button asChild size="lg" className="gap-2" data-testid="button-enter-jackpot-cta">
+            <Link href="/">
               Enter Jackpot Now
               <ArrowRight className="w-5 h-5" />
-            </Button>
-          </Link>
+            </Link>
+          </Button>
         </div>
       </section>
     </div>
