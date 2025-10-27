@@ -12,6 +12,7 @@ export interface IStorage {
   getCurrentRound(): Promise<Round | undefined>;
   createRound(round: InsertRound): Promise<Round>;
   updateRound(id: string, updates: Partial<Round>): Promise<Round | undefined>;
+  completeRound(id: string, winnerAddress: string | null, transactionSignature: string | null): Promise<Round | undefined>;
   
   // Winner operations
   createWinner(winner: InsertWinner): Promise<Winner>;
@@ -100,6 +101,15 @@ export class MemStorage implements IStorage {
     const updatedRound = { ...round, ...updates };
     this.rounds.set(id, updatedRound);
     return updatedRound;
+  }
+
+  async completeRound(id: string, winnerAddress: string | null, transactionSignature: string | null): Promise<Round | undefined> {
+    return this.updateRound(id, {
+      status: "completed",
+      winnerAddress,
+      winnerTransactionSignature: transactionSignature,
+      completedAt: new Date(),
+    });
   }
 
   async createWinner(insertWinner: InsertWinner): Promise<Winner> {

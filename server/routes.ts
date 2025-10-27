@@ -27,20 +27,36 @@ if (ENABLE_DEMO_MODE) {
   console.warn("⚠️  Set ENABLE_DEMO_MODE=false or remove this variable for production!");
 }
 
-// Jackpot pool keypair
-// PRODUCTION CRITICAL: The keypair MUST be loaded from secure environment storage
-// (e.g., encrypted environment variable or secret manager) to maintain a stable
-// payment address across server restarts. Regenerating on each restart will:
-// 1. Invalidate previously published payment addresses
-// 2. Orphan real SOL deposits made to earlier addresses
-// 3. Make the pool unable to fund payouts from collected entry fees
-//
-// For demo/development: Generate a new keypair at startup
-// Example production code:
-// const jackpotPoolKeypair = Keypair.fromSecretKey(
-//   Buffer.from(process.env.JACKPOT_POOL_SECRET_KEY!, 'base64')
-// );
-const jackpotPoolKeypair = Keypair.generate();
+// Jackpot pool keypair - persistent across restarts
+// Load from environment variable or generate new one (first run only)
+let jackpotPoolKeypair: Keypair;
+
+if (process.env.JACKPOT_POOL_SECRET_KEY) {
+  // Load existing keypair from secure environment variable
+  try {
+    const secretKeyBuffer = Buffer.from(process.env.JACKPOT_POOL_SECRET_KEY, 'base64');
+    jackpotPoolKeypair = Keypair.fromSecretKey(secretKeyBuffer);
+    console.log('✅ Loaded persistent jackpot pool keypair from environment');
+  } catch (error) {
+    console.error('❌ Failed to load keypair from environment:', error);
+    throw new Error('Invalid JACKPOT_POOL_SECRET_KEY format');
+  }
+} else {
+  // Generate new keypair (first run only)
+  jackpotPoolKeypair = Keypair.generate();
+  const secretKeyBase64 = Buffer.from(jackpotPoolKeypair.secretKey).toString('base64');
+  
+  console.log('================================================================================');
+  console.log('⚠️  NEW KEYPAIR GENERATED - SAVE THIS IMMEDIATELY!');
+  console.log('================================================================================');
+  console.log('Add this to your Replit Secrets or .env file:');
+  console.log('');
+  console.log('JACKPOT_POOL_SECRET_KEY=' + secretKeyBase64);
+  console.log('');
+  console.log('Without this, the wallet address will change on next restart!');
+  console.log('================================================================================');
+}
+
 const JACKPOT_WALLET_ADDRESS = jackpotPoolKeypair.publicKey.toBase58();
 
 console.log("=".repeat(80));
@@ -49,10 +65,111 @@ console.log("=".repeat(80));
 console.log(`Network: ${SOLANA_NETWORK}`);
 console.log(`Jackpot Pool Address: ${JACKPOT_WALLET_ADDRESS}`);
 console.log(`Entry Amount: 0.01 SOL`);
+console.log(`Auto-Draw: Every 15 minutes`);
 console.log("=".repeat(80));
 
+// Auto-draw configuration
+const AUTO_DRAW_INTERVAL_MS = 15 * 60 * 1000; // 15 minutes
+
+// Auto-draw timer function
+async function checkAndDrawWinner() {
+  try {
+    const currentRound = await storage.getCurrentRound();
+    if (!currentRound || currentRound.status !== 'active') {
+      return;
+    }
+
+    // Check if 15 minutes have passed since round creation
+    const roundAge = Date.now() - new Date(currentRound.createdAt).getTime();
+    if (roundAge >= AUTO_DRAW_INTERVAL_MS) {
+      console.log('[AUTO-DRAW] 15 minutes elapsed, drawing winner...');
+      
+      // Only draw if there are entries
+      if (currentRound.entryCount > 0) {
+        const entries = await storage.getEntriesByRound(currentRound.id);
+        
+        // Select random winner using Solana blockhash for fairness
+        const { blockhash } = await connection.getLatestBlockhash();
+        const hashBuffer = Buffer.from(blockhash);
+        const randomIndex = hashBuffer.readUInt32BE(0) % entries.length;
+        const winnerEntry = entries[randomIndex];
+
+        // Calculate payout
+        const totalPoolSOL = parseFloat(currentRound.totalPool);
+        const payoutLamports = Math.floor(totalPoolSOL * LAMPORTS_PER_SOL);
+
+        let payoutSignature = '';
+        
+        // Send payout if pool has funds
+        if (payoutLamports > 0) {
+          if (ENABLE_DEMO_MODE && winnerEntry.transactionSignature.startsWith('x402_')) {
+            payoutSignature = `x402_payout_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
+            console.log('[AUTO-DRAW] Demo mode: Simulated payout');
+          } else {
+            try {
+              const transaction = new Transaction().add(
+                SystemProgram.transfer({
+                  fromPubkey: jackpotPoolKeypair.publicKey,
+                  toPubkey: new PublicKey(winnerEntry.walletAddress),
+                  lamports: payoutLamports,
+                })
+              );
+
+              payoutSignature = await sendAndConfirmTransaction(
+                connection,
+                transaction,
+                [jackpotPoolKeypair]
+              );
+              console.log(`[AUTO-DRAW] Payout sent: ${totalPoolSOL} SOL to ${winnerEntry.walletAddress}`);
+            } catch (error) {
+              console.error('[AUTO-DRAW] Payout failed:', error);
+              payoutSignature = `failed_${Date.now()}`;
+            }
+          }
+        }
+
+        // Record winner
+        const winner = await storage.createWinner({
+          walletAddress: winnerEntry.walletAddress,
+          amount: currentRound.totalPool,
+          roundId: currentRound.id,
+          transactionSignature: payoutSignature,
+        });
+
+        // Complete round
+        await storage.completeRound(currentRound.id, winner.walletAddress, payoutSignature);
+        
+        // Create new round
+        await storage.createRound({
+          totalPool: "0",
+          entryCount: 0,
+          status: "active",
+        });
+
+        console.log(`[AUTO-DRAW] Winner: ${winnerEntry.walletAddress} - ${totalPoolSOL} SOL`);
+        console.log('[AUTO-DRAW] New round started');
+      } else {
+        console.log('[AUTO-DRAW] No entries, starting new round without drawing');
+        // Complete round with no winner
+        await storage.completeRound(currentRound.id, null, null);
+        // Create new round
+        await storage.createRound({
+          totalPool: "0",
+          entryCount: 0,
+          status: "active",
+        });
+      }
+    }
+  } catch (error) {
+    console.error('[AUTO-DRAW] Error:', error);
+  }
+}
+
+// Start auto-draw timer (check every minute)
+setInterval(checkAndDrawWinner, 60 * 1000);
+
 export async function registerRoutes(app: Express): Promise<Server> {
-  // Get current jackpot information
+  // Get current jackpot information with time remaining
   app.get("/api/jackpot/current", async (_req, res) => {
     try {
       const currentRound = await storage.getCurrentRound();
@@ -65,10 +182,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
         });
       }
 
+      // Calculate time remaining until auto-draw
+      const roundAge = Date.now() - new Date(currentRound.createdAt).getTime();
+      const timeRemaining = Math.max(0, AUTO_DRAW_INTERVAL_MS - roundAge);
+
       res.json({
         totalPool: parseFloat(currentRound.totalPool),
         entryCount: currentRound.entryCount,
         roundId: currentRound.id,
+        timeRemaining, // milliseconds until auto-draw
+        drawInterval: AUTO_DRAW_INTERVAL_MS, // total interval (15 minutes)
       });
     } catch (error) {
       console.error("Error fetching current jackpot:", error);
