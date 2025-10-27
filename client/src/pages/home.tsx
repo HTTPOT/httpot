@@ -49,6 +49,7 @@ export default function Home() {
         walletAddress: publicKey,
         amount: "0.01",
         transactionSignature: signature,
+        roundId: jackpotData?.roundId,
       });
     },
     onSuccess: () => {
@@ -79,9 +80,14 @@ export default function Home() {
       setShowConfetti(true);
       setTimeout(() => setShowConfetti(false), 5000);
       
+      // Safely extract winner data
+      const winner = data?.winner || data;
+      const walletAddress = winner?.walletAddress || 'Unknown';
+      const amount = winner?.amount || '0';
+      
       toast({
         title: "Winner Selected!",
-        description: `${data.winner.walletAddress.slice(0, 6)}...${data.winner.walletAddress.slice(-4)} won ${parseFloat(data.winner.amount).toFixed(2)} SOL!`,
+        description: `${walletAddress.slice(0, 6)}...${walletAddress.slice(-4)} won ${parseFloat(amount).toFixed(2)} SOL!`,
       });
       
       // Invalidate all queries
