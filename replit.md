@@ -221,6 +221,17 @@ See `design_guidelines.md` for comprehensive design documentation.
 
 ## Recent Changes
 
+### Phase 4: Persistent Wallet & Auto-Draw Timer (October 27, 2025)
+- Implemented persistent jackpot pool wallet: keypair stored in JACKPOT_POOL_SECRET_KEY environment variable (base64 encoded)
+- Wallet address (DLiciyuupw23xrtkDhLGXu3GUWjn3C3kQoJsHBe4CiDR) persists across server restarts
+- Added 15-minute auto-draw timer: checks every 60 seconds, automatically draws winner if round age >= 15 minutes
+- Auto-draw logic: selects winner using Solana blockhash, sends real SOL payout, completes round, creates new round
+- Round reset preserves wallet keypair while resetting pool and entry count
+- Frontend countdown timer: displays time remaining until next auto-draw in mm:ss format
+- Backend calculates `timeRemaining = max(0, 900000ms - roundAge)` and sends to frontend via /api/jackpot/current
+- Timer updates every 5 seconds via TanStack Query refetch interval
+- Added `completeRound()` method to storage interface supporting nullable winner parameters (for rounds with no entries)
+
 ### Phase 1: Initial Implementation
 - Full-stack TypeScript architecture with Express backend and React frontend
 - Complete jackpot entry and winner selection system with in-memory storage
