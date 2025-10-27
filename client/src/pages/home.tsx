@@ -1,44 +1,57 @@
-import { TrendingUp, Shield, Sparkles, Trophy, Clock, Users, Coins, CreditCard } from "lucide-react";
+import { TrendingUp, Shield, Sparkles, Trophy, Clock, Users, Coins, CreditCard, Copy, Check, AlertCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import { useState } from "react";
 
+interface JackpotData {
+  totalPool: number;
+  entryCount: number;
+  roundId: string;
+}
+
+interface PaymentDetails {
+  address: string;
+  amount: string;
+  currency: string;
+  network: string;
+}
+
 export default function Home() {
   const { toast } = useToast();
   const [showConfetti, setShowConfetti] = useState(false);
+  const [showPaymentModal, setShowPaymentModal] = useState(false);
+  const [paymentDetails, setPaymentDetails] = useState<PaymentDetails | null>(null);
+  const [transactionSignature, setTransactionSignature] = useState("");
+  const [copied, setCopied] = useState(false);
 
   // Fetch current jackpot data
-  const { data: jackpotData, isLoading: isJackpotLoading } = useQuery({
+  const { data: jackpotData, isLoading: isJackpotLoading } = useQuery<JackpotData>({
     queryKey: ["/api/jackpot/current"],
     refetchInterval: 5000, // Refresh every 5 seconds
   });
 
   // Fetch recent entries
-  const { data: recentEntries, isLoading: isEntriesLoading } = useQuery({
+  const { data: recentEntries, isLoading: isEntriesLoading } = useQuery<any[]>({
     queryKey: ["/api/entries/recent"],
     refetchInterval: 3000, // Refresh every 3 seconds
   });
 
   // Fetch recent winners
-  const { data: recentWinners, isLoading: isWinnersLoading } = useQuery({
+  const { data: recentWinners, isLoading: isWinnersLoading } = useQuery<any[]>({
     queryKey: ["/api/winners/recent"],
   });
 
   // Entry mutation using x402 payment protocol
   const enterMutation = useMutation({
-    mutationFn: async () => {
-      // x402 Payment Protocol Flow (RFC 402 - Payment Required):
-      // 1. Client sends request without payment
-      // 2. Server returns 402 with payment details
-      // 3. Client makes payment (Solana transaction)
-      // 4. Client resends request with X-PAYMENT header containing transaction signature
-      // 5. Server verifies payment and processes request
-      
+    mutationFn: async (signature?: string) => {
       // Generate unique identifier for this payment
       const userId = `user_${Math.random().toString(36).substr(2, 9)}`;
       const walletAddress = `${userId.slice(0, 8)}...${Date.now().toString().slice(-4)}`;
@@ -49,46 +62,46 @@ export default function Home() {
         roundId: jackpotData?.roundId,
       };
       
+      // If signature provided, submit with payment
+      if (signature) {
+        return await apiRequest("POST", "/api/entries", {
+          ...entryData,
+          transactionSignature: signature,
+        }, {
+          'X-PAYMENT': signature
+        });
+      }
+      
+      // Step 1: Initial request without payment (will trigger 402)
       try {
-        // Step 1: Try to submit entry without payment (will get 402 response)
         return await apiRequest("POST", "/api/entries", entryData);
       } catch (error: any) {
         // Step 2: Check if we got 402 Payment Required
         if (error.message?.includes('402')) {
-          // x402 Payment Protocol Step 3: Make payment
-          // PRODUCTION TODO: Implement actual Solana payment here
-          // - Parse payment details from 402 response
-          // - Create Solana Pay transaction or direct SOL transfer
-          // - Wait for transaction confirmation
-          // - Get real transaction signature
-          // Example using Solana Pay:
-          // const paymentDetails = JSON.parse(error.message);
-          // const { signature } = await createPayment({
-          //   recipient: paymentDetails.payment.address,
-          //   amount: parseFloat(paymentDetails.payment.amount),
-          //   currency: paymentDetails.payment.currency
-          // });
-          
-          // For demo: Simulate x402 payment transaction
-          const transactionSignature = `x402_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
-          
-          // Wait briefly to simulate payment processing
-          await new Promise(resolve => setTimeout(resolve, 300));
-          
-          // Step 4: Resend request with X-PAYMENT header and transaction signature
-          return await apiRequest("POST", "/api/entries", {
-            ...entryData,
-            transactionSignature, // Include transaction signature in body for schema validation
-          }, {
-            'X-PAYMENT': transactionSignature
-          });
+          // Parse payment details from error message
+          try {
+            const errorData = JSON.parse(error.message.substring(error.message.indexOf('{')));
+            if (errorData.payment) {
+              setPaymentDetails(errorData.payment);
+              setShowPaymentModal(true);
+              // Return null to prevent showing error toast
+              return null;
+            }
+          } catch (parseError) {
+            // If parsing fails, throw the original error
+          }
         }
-        
-        // If not a 402 error, rethrow
         throw error;
       }
     },
-    onSuccess: () => {
+    onSuccess: (data) => {
+      // If data is null, payment modal was shown (don't show success yet)
+      if (!data) return;
+      
+      // Close payment modal if open
+      setShowPaymentModal(false);
+      setTransactionSignature("");
+      
       toast({
         title: "Entry Confirmed!",
         description: "You're in the jackpot. Good luck!",
@@ -145,12 +158,172 @@ export default function Home() {
   const odds = entryCount > 0 ? `1 in ${entryCount}` : "—";
 
   const handleEnterJackpot = () => {
-    // Trigger x402 payment and entry submission
-    enterMutation.mutate();
+    // Trigger x402 payment flow (will show payment modal on 402 response)
+    enterMutation.mutate(undefined);
+  };
+
+  const handleCopyAddress = () => {
+    if (paymentDetails?.address) {
+      navigator.clipboard.writeText(paymentDetails.address);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    }
+  };
+
+  const handleSubmitPayment = () => {
+    if (!transactionSignature.trim()) {
+      toast({
+        title: "Signature Required",
+        description: "Please enter a transaction signature",
+        variant: "destructive",
+      });
+      return;
+    }
+    
+    // Submit entry with transaction signature
+    enterMutation.mutate(transactionSignature);
+  };
+
+  const handleDemoPayment = () => {
+    // Generate mock x402 signature for demo mode
+    const mockSignature = `x402_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
+    setTransactionSignature(mockSignature);
+    toast({
+      title: "Demo Payment Generated",
+      description: "Mock transaction signature created for testing",
+    });
   };
 
   return (
     <div className="min-h-screen bg-background">
+      {/* x402 Payment Modal */}
+      <Dialog open={showPaymentModal} onOpenChange={setShowPaymentModal}>
+        <DialogContent className="sm:max-w-[550px]" data-testid="dialog-payment">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2">
+              <CreditCard className="w-5 h-5 text-primary" />
+              402 Payment Required
+            </DialogTitle>
+            <DialogDescription>
+              Send 0.01 SOL to the jackpot pool address to enter
+            </DialogDescription>
+          </DialogHeader>
+
+          <div className="space-y-6 py-4">
+            {/* Payment Details */}
+            <div className="space-y-4">
+              <div className="space-y-2">
+                <Label htmlFor="jackpot-address" className="text-sm font-medium">
+                  Jackpot Pool Address
+                </Label>
+                <div className="flex gap-2">
+                  <Input
+                    id="jackpot-address"
+                    value={paymentDetails?.address || ""}
+                    readOnly
+                    className="font-mono text-sm"
+                    data-testid="input-jackpot-address"
+                  />
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="icon"
+                    onClick={handleCopyAddress}
+                    data-testid="button-copy-address"
+                  >
+                    {copied ? (
+                      <Check className="w-4 h-4 text-green-500" />
+                    ) : (
+                      <Copy className="w-4 h-4" />
+                    )}
+                  </Button>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <Label className="text-sm font-medium">Amount</Label>
+                  <div className="px-3 py-2 bg-muted rounded-md font-mono text-sm" data-testid="text-payment-amount">
+                    {paymentDetails?.amount} {paymentDetails?.currency}
+                  </div>
+                </div>
+                <div className="space-y-2">
+                  <Label className="text-sm font-medium">Network</Label>
+                  <div className="px-3 py-2 bg-muted rounded-md text-sm" data-testid="text-payment-network">
+                    {paymentDetails?.network}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Instructions */}
+            <div className="bg-muted/50 rounded-lg p-4 space-y-2">
+              <div className="flex items-start gap-2">
+                <AlertCircle className="w-5 h-5 text-muted-foreground mt-0.5 flex-shrink-0" />
+                <div className="space-y-1 text-sm">
+                  <p className="font-medium">Payment Instructions:</p>
+                  <ol className="list-decimal list-inside space-y-1 text-muted-foreground">
+                    <li>Send exactly 0.01 SOL to the address above</li>
+                    <li>Wait for transaction confirmation</li>
+                    <li>Paste the transaction signature below</li>
+                    <li>Click Submit to complete entry</li>
+                  </ol>
+                </div>
+              </div>
+            </div>
+
+            {/* Transaction Signature Input */}
+            <div className="space-y-2">
+              <Label htmlFor="tx-signature" className="text-sm font-medium">
+                Transaction Signature
+              </Label>
+              <Input
+                id="tx-signature"
+                placeholder="Enter Solana transaction signature"
+                value={transactionSignature}
+                onChange={(e) => setTransactionSignature(e.target.value)}
+                className="font-mono text-sm"
+                data-testid="input-transaction-signature"
+              />
+            </div>
+
+            {/* Demo Mode Helper */}
+            <div className="flex items-center justify-between p-3 bg-yellow-500/10 border border-yellow-500/20 rounded-lg">
+              <div className="flex items-center gap-2 text-sm">
+                <Shield className="w-4 h-4 text-yellow-600" />
+                <span className="text-yellow-600 font-medium">Demo Mode Active</span>
+              </div>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={handleDemoPayment}
+                data-testid="button-demo-payment"
+              >
+                Generate Mock Signature
+              </Button>
+            </div>
+          </div>
+
+          <DialogFooter>
+            <Button
+              variant="outline"
+              onClick={() => setShowPaymentModal(false)}
+              data-testid="button-cancel-payment"
+            >
+              Cancel
+            </Button>
+            <Button
+              onClick={handleSubmitPayment}
+              disabled={!transactionSignature.trim() || enterMutation.isPending}
+              data-testid="button-submit-payment"
+            >
+              {enterMutation.isPending ? "Verifying..." : "Submit Payment"}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
       {/* Winner celebration overlay with confetti */}
       {showConfetti && (
         <>
