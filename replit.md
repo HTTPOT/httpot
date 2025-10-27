@@ -15,13 +15,16 @@ x402 Jackpot is a Solana-based lottery application using the **x402 HTTP Payment
 ├── client/
 │   ├── src/
 │   │   ├── pages/
-│   │   │   ├── home.tsx          # Main landing page with all jackpot features
+│   │   │   ├── home.tsx          # Main landing page with jackpot features
+│   │   │   ├── how-it-works.tsx  # Dedicated informational page explaining x402, Solana, and lottery mechanics
 │   │   │   └── not-found.tsx     # 404 page
+│   │   ├── components/
+│   │   │   ├── navigation.tsx    # Shared navigation header with routing
+│   │   │   └── ui/               # Shadcn UI components
 │   │   ├── lib/
 │   │   │   ├── wallet-context.tsx # Simulated Solana wallet provider
 │   │   │   └── queryClient.ts     # TanStack Query configuration
-│   │   ├── components/ui/         # Shadcn UI components
-│   │   ├── App.tsx                # Root component with providers
+│   │   ├── App.tsx                # Root component with providers and routes
 │   │   └── index.css              # Global styles with design tokens
 ├── server/
 │   ├── routes.ts                  # API endpoints for jackpot operations
@@ -41,6 +44,8 @@ x402 Jackpot is a Solana-based lottery application using the **x402 HTTP Payment
 5. **Recent Entries Feed**: Auto-updating list of verified blockchain entries
 6. **Winner Announcements**: Real payouts with verifiable Solana transaction signatures
 7. **Provably Fair**: Winner selected using Solana blockhash for verifiable randomness
+8. **Navigation System**: Dedicated header with Home and How It Works page links using wouter routing
+9. **Informational Page**: Comprehensive "How It Works" page explaining x402 protocol, Solana integration, security features, and lottery mechanics
 
 ### Technical Features
 1. **x402 Protocol Handshake**: 402 Payment Required → Payment → X-PAYMENT Header Verification
@@ -220,6 +225,15 @@ See `design_guidelines.md` for comprehensive design documentation.
 7. Observe winner announcement and pool reset
 
 ## Recent Changes
+
+### Phase 5: UI Navigation & Informational Pages (October 27, 2025)
+- Created dedicated "How It Works" page at /how-it-works with comprehensive documentation
+- Added Navigation component with links to Home and How It Works pages using wouter routing
+- Removed "How It Works" accordion section from homepage (content moved to dedicated page)
+- Improved homepage UI: reduced padding, cleaner layout, enhanced visual hierarchy
+- Fixed nested anchor tag issues in navigation for proper HTML structure
+- Updated footer links to use wouter's Link component for client-side routing
+- Added better section headings with descriptions throughout homepage
 
 ### Phase 4: Persistent Wallet & Auto-Draw Timer (October 27, 2025)
 - Implemented persistent jackpot pool wallet: keypair stored in JACKPOT_POOL_SECRET_KEY environment variable (base64 encoded)
