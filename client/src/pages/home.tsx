@@ -379,17 +379,17 @@ export default function Home() {
       <Navigation />
 
       {/* Hero Section */}
-      <section className="relative pt-32 pb-24 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-primary/20 via-chart-2/20 to-chart-3/20" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-primary/10 via-transparent to-transparent" />
+      <section className="relative pt-32 pb-20 overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-chart-2/10 to-chart-3/10" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-primary/5 via-transparent to-transparent" />
         
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <Badge className="mb-6 text-sm px-4 py-1.5" variant="secondary" data-testid="badge-live">
+        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <Badge className="mb-8 text-sm px-4 py-1.5" variant="secondary" data-testid="badge-live">
             <div className="w-2 h-2 bg-green-500 rounded-full mr-2 animate-pulse" />
             Live Now
           </Badge>
           
-          <h2 className="text-6xl sm:text-8xl lg:text-9xl font-black mb-6 tabular-nums bg-gradient-to-br from-foreground via-foreground to-foreground/70 bg-clip-text text-transparent">
+          <h2 className="text-7xl sm:text-8xl lg:text-9xl font-black mb-4 tabular-nums bg-gradient-to-br from-foreground via-foreground to-foreground/60 bg-clip-text text-transparent">
             {isJackpotLoading ? (
               <span className="opacity-50">0.00 SOL</span>
             ) : (
@@ -397,29 +397,29 @@ export default function Home() {
             )}
           </h2>
           
-          <p className="text-xl sm:text-2xl text-muted-foreground mb-12 max-w-2xl mx-auto">
+          <p className="text-lg sm:text-xl text-muted-foreground mb-10">
             Current Jackpot Pool
           </p>
 
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-8">
             <Button
               size="lg"
-              className="text-lg px-8 py-6 h-auto gap-3 shadow-lg hover:shadow-xl transition-shadow"
+              className="text-lg px-10 py-7 h-auto gap-3 shadow-lg hover:shadow-xl transition-all"
               disabled={enterMutation.isPending}
               onClick={handleEnterJackpot}
               data-testid="button-enter-jackpot"
             >
               <Trophy className="w-5 h-5" />
-              {enterMutation.isPending ? "Processing Payment..." : "Enter Jackpot"}
-              <Badge variant="secondary" className="ml-2">0.01 SOL</Badge>
+              {enterMutation.isPending ? "Processing..." : "Enter Jackpot"}
+              <Badge variant="secondary" className="ml-1 px-2.5">0.01 SOL</Badge>
             </Button>
             
-            {/* Admin button for testing - would be removed in production */}
+            {/* Admin button for testing */}
             {entryCount > 0 && (
               <Button
                 size="lg"
                 variant="outline"
-                className="text-lg px-8 py-6 h-auto gap-3"
+                className="text-lg px-8 py-7 h-auto gap-2"
                 disabled={drawWinnerMutation.isPending}
                 onClick={() => drawWinnerMutation.mutate()}
                 data-testid="button-draw-winner"
@@ -429,20 +429,20 @@ export default function Home() {
             )}
           </div>
 
-          <p className="text-sm text-muted-foreground">
+          <p className="text-sm text-muted-foreground max-w-md mx-auto">
             {enterMutation.isPending ? (
               "Processing your x402 payment..."
             ) : (
-              "Click above to enter the jackpot via x402 payment"
+              "Instant blockchain payment • Provably fair • Auto-draw every 15 minutes"
             )}
           </p>
         </div>
       </section>
 
       {/* Stats Dashboard */}
-      <section className="py-16 bg-card/50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <section className="py-12 bg-card/30">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
             <Card className="p-6 text-center hover-elevate">
               <Coins className="w-8 h-8 mx-auto mb-4 text-primary" />
               <div className="text-4xl font-bold tabular-nums mb-2" data-testid="text-total-pool">
@@ -497,9 +497,12 @@ export default function Home() {
       </section>
 
       {/* Live Entries Feed */}
-      <section className="py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h3 className="text-3xl font-bold mb-8 text-center">Recent Entries</h3>
+      <section className="py-12">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-8">
+            <h3 className="text-3xl font-bold mb-2">Recent Entries</h3>
+            <p className="text-muted-foreground">Latest blockchain-verified jackpot entries</p>
+          </div>
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {isEntriesLoading ? (
@@ -535,9 +538,12 @@ export default function Home() {
       </section>
 
       {/* Recent Winners */}
-      <section className="py-16 bg-card/50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h3 className="text-3xl font-bold mb-8 text-center">Recent Winners</h3>
+      <section className="py-12 bg-card/30">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-8">
+            <h3 className="text-3xl font-bold mb-2">Recent Winners</h3>
+            <p className="text-muted-foreground">Real payouts, verified on Solana</p>
+          </div>
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {isWinnersLoading ? (
@@ -585,9 +591,12 @@ export default function Home() {
       </section>
 
       {/* FAQ */}
-      <section className="py-16 bg-card/50">
+      <section className="py-12">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h3 className="text-3xl font-bold mb-8 text-center">Frequently Asked Questions</h3>
+          <div className="text-center mb-10">
+            <h3 className="text-3xl font-bold mb-2">Frequently Asked Questions</h3>
+            <p className="text-muted-foreground">Everything you need to know</p>
+          </div>
           
           <Accordion type="single" collapsible className="space-y-4">
             <AccordionItem value="item-1" className="bg-card border rounded-md px-6">
@@ -667,9 +676,9 @@ export default function Home() {
               <ul className="space-y-2 text-sm text-muted-foreground">
                 <li>
                   <Link href="/how-it-works">
-                    <a className="hover:text-foreground transition-colors" data-testid="link-how-it-works">
+                    <div className="hover:text-foreground transition-colors cursor-pointer" data-testid="link-how-it-works">
                       How It Works
-                    </a>
+                    </div>
                   </Link>
                 </li>
                 <li>
