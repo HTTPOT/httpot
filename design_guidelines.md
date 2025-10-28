@@ -1,4 +1,4 @@
-# Design Guidelines: x402 Jackpot - Solana Lottery Platform
+# Design Guidelines: HTTPOT - Solana Lottery Platform
 
 ## Design Approach
 

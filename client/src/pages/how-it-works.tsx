@@ -16,7 +16,7 @@ export default function HowItWorks() {
           </Badge>
           
           <h1 className="text-4xl font-bold mb-3">
-            How x402 Jackpot Works
+            How HTTPOT Works
           </h1>
           
           <p className="text-lg text-muted-foreground max-w-3xl">
@@ -133,7 +133,7 @@ export default function HowItWorks() {
                 </h2>
                 <Card className="p-6 not-prose">
                   <p className="text-muted-foreground mb-4">
-                    x402 Jackpot is a decentralized lottery built on the Solana blockchain. Users pay exactly 0.01 SOL to enter a shared jackpot pool. Every 15 minutes, the system automatically selects one random winner who receives the entire pool. The winner selection uses Solana's blockhash for provably fair, verifiable randomness.
+                    HTTPOT is a decentralized lottery built on the Solana blockchain. Users pay exactly 0.01 SOL to enter a shared jackpot pool. Every 15 minutes, the system automatically selects one random winner who receives the entire pool. The winner selection uses Solana's blockhash for provably fair, verifiable randomness.
                   </p>
                   <div className="grid md:grid-cols-3 gap-4">
                     <div className="flex items-start gap-3">

@@ -65,7 +65,7 @@ const REQUIRED_SPL_TOKEN_MINT = process.env.REQUIRED_SPL_TOKEN_MINT;
 const REQUIRED_TOKEN_BALANCE = process.env.REQUIRED_TOKEN_BALANCE ? parseInt(process.env.REQUIRED_TOKEN_BALANCE) : 0;
 
 console.log("=".repeat(80));
-console.log("🎰 x402 Jackpot - Solana Blockchain Integration");
+console.log("🎰 HTTPOT - Solana Blockchain Integration");
 console.log("=".repeat(80));
 console.log(`Network: ${SOLANA_NETWORK}`);
 console.log(`Jackpot Pool Address: ${JACKPOT_WALLET_ADDRESS}`);

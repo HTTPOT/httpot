@@ -1,5 +1,5 @@
 import { Link, useLocation } from "wouter";
-import { Sparkles, CreditCard } from "lucide-react";
+import { CreditCard } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 
@@ -11,11 +11,8 @@ export function Navigation() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           <Link href="/">
-            <div className="flex items-center gap-3 hover-elevate rounded-md px-3 py-2 -ml-3 cursor-pointer" data-testid="link-home">
-              <div className="w-10 h-10 bg-gradient-to-br from-primary via-chart-2 to-chart-3 rounded-md flex items-center justify-center">
-                <Sparkles className="w-6 h-6 text-white" />
-              </div>
-              <h1 className="text-2xl font-bold">x402 Jackpot</h1>
+            <div className="hover-elevate rounded-md px-3 py-2 -ml-3 cursor-pointer" data-testid="link-home">
+              <h1 className="text-2xl font-bold">HTTPOT</h1>
             </div>
           </Link>
 

@@ -1,7 +1,7 @@
-# x402 Jackpot - Solana Lottery Platform
+# HTTPOT - Solana Lottery Platform
 
 ## Overview
-x402 Jackpot is a Solana-based lottery application leveraging the x402 HTTP Payment Protocol for instant micropayments. Users enter a jackpot pool by paying 0.01 SOL, verified via blockchain. A single winner is selected using provably fair Solana blockhash randomness and instantly receives the entire pool. The project aims to provide a transparent, instant, and secure lottery experience on the Solana blockchain with a focus on ease of use and provable fairness.
+HTTPOT is a Solana-based lottery application leveraging the x402 HTTP Payment Protocol for instant micropayments. Users enter a jackpot pool by paying 0.01 SOL, verified via blockchain. A single winner is selected using provably fair Solana blockhash randomness and instantly receives the entire pool. The project aims to provide a transparent, instant, and secure lottery experience on the Solana blockchain with a focus on ease of use and provable fairness.
 
 ## User Preferences
 I prefer detailed explanations.
