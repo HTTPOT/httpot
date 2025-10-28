@@ -18,8 +18,8 @@ export function RetroMonitor({ children }: RetroMonitorProps) {
           background: '#2a2a2a',
         }}
       >
-        {/* Inner dark bezel */}
-        <div className="absolute inset-2 rounded-lg overflow-hidden bg-black">
+        {/* Inner dark bezel - no gap, fills completely */}
+        <div className="absolute inset-0 overflow-hidden bg-black">
           {/* Screen with subtle CRT glow */}
           <div 
             className="w-full h-full overflow-y-auto overflow-x-hidden"
