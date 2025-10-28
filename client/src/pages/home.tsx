@@ -1,4 +1,4 @@
-import { TrendingUp, Sparkles, Trophy, Clock, Users, Coins, CreditCard, Copy, Check, AlertCircle, Shield } from "lucide-react";
+import { TrendingUp, Sparkles, Trophy, Clock, Users, Coins, CreditCard, Copy, Check, AlertCircle, Shield, XCircle, Info, Lock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -28,10 +28,21 @@ interface PaymentDetails {
   network: string;
 }
 
+interface ErrorDetails {
+  error: string;
+  message: string;
+  hint?: string;
+  required?: number;
+  current?: number;
+  tokenMint?: string;
+}
+
 export default function Home() {
   const { toast } = useToast();
   const [showConfetti, setShowConfetti] = useState(false);
   const [showPaymentModal, setShowPaymentModal] = useState(false);
+  const [showErrorDialog, setShowErrorDialog] = useState(false);
+  const [errorDetails, setErrorDetails] = useState<ErrorDetails | null>(null);
   const [paymentDetails, setPaymentDetails] = useState<PaymentDetails | null>(null);
   const [transactionSignature, setTransactionSignature] = useState("");
   const [copied, setCopied] = useState(false);
@@ -116,11 +127,42 @@ export default function Home() {
       queryClient.invalidateQueries({ queryKey: ["/api/entries/recent"] });
     },
     onError: (error: any) => {
-      toast({
-        title: "Entry Failed",
-        description: error.message || "Failed to enter jackpot. Please try again.",
-        variant: "destructive",
-      });
+      // Parse structured error from backend
+      try {
+        const errorMessage = error.message || "";
+        
+        // Try to extract JSON error details from the message
+        let errorData: ErrorDetails | null = null;
+        
+        // Check if error message contains JSON
+        const jsonMatch = errorMessage.match(/\{[\s\S]*\}/);
+        if (jsonMatch) {
+          try {
+            errorData = JSON.parse(jsonMatch[0]);
+          } catch (e) {
+            // Not valid JSON
+          }
+        }
+        
+        // If we couldn't parse JSON, create a simple error object
+        if (!errorData) {
+          errorData = {
+            error: "Entry Failed",
+            message: errorMessage || "Failed to enter jackpot. Please try again.",
+          };
+        }
+        
+        // Show detailed error dialog
+        setErrorDetails(errorData);
+        setShowErrorDialog(true);
+      } catch (e) {
+        // Fallback to simple toast
+        toast({
+          title: "Entry Failed",
+          description: error.message || "Failed to enter jackpot. Please try again.",
+          variant: "destructive",
+        });
+      }
     },
   });
 
@@ -332,6 +374,177 @@ export default function Home() {
               data-testid="button-submit-payment"
             >
               {enterMutation.isPending ? "Verifying..." : "Submit Payment"}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      {/* Error Dialog with Better Explanations */}
+      <Dialog open={showErrorDialog} onOpenChange={setShowErrorDialog}>
+        <DialogContent className="sm:max-w-[600px]" data-testid="dialog-error">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2">
+              <XCircle className="w-5 h-5 text-destructive" />
+              {errorDetails?.error || "Entry Failed"}
+            </DialogTitle>
+          </DialogHeader>
+
+          <div className="space-y-4 py-4">
+            {/* Main Error Message */}
+            <Card className="p-4 border-destructive/20 bg-destructive/5">
+              <div className="flex gap-3">
+                <AlertCircle className="w-5 h-5 text-destructive flex-shrink-0 mt-0.5" />
+                <div className="space-y-2 flex-1">
+                  <p className="text-sm font-medium">{errorDetails?.message}</p>
+                </div>
+              </div>
+            </Card>
+
+            {/* Token Balance Details (if token error) */}
+            {errorDetails?.required !== undefined && (
+              <Card className="p-4 border-primary/20 bg-primary/5">
+                <div className="space-y-3">
+                  <div className="flex items-center gap-2">
+                    <Lock className="w-4 h-4 text-primary" />
+                    <p className="text-sm font-semibold text-primary">Token Requirement</p>
+                  </div>
+                  <div className="space-y-2 text-sm">
+                    <div className="flex justify-between">
+                      <span className="text-muted-foreground">Required Balance:</span>
+                      <span className="font-mono font-semibold">{errorDetails.required.toLocaleString()} tokens</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-muted-foreground">Your Balance:</span>
+                      <span className="font-mono font-semibold">{errorDetails.current?.toLocaleString() || '0'} tokens</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-muted-foreground">Shortfall:</span>
+                      <span className="font-mono font-semibold text-destructive">
+                        {((errorDetails.required || 0) - (errorDetails.current || 0)).toLocaleString()} tokens
+                      </span>
+                    </div>
+                  </div>
+                  {errorDetails.tokenMint && (
+                    <div className="pt-2 border-t border-border">
+                      <p className="text-xs text-muted-foreground mb-1">Token Mint Address:</p>
+                      <code className="text-xs bg-background px-2 py-1 rounded block break-all font-mono">
+                        {errorDetails.tokenMint}
+                      </code>
+                    </div>
+                  )}
+                </div>
+              </Card>
+            )}
+
+            {/* Helpful Hint */}
+            {errorDetails?.hint && (
+              <Card className="p-4 border-chart-2/20 bg-chart-2/5">
+                <div className="flex gap-3">
+                  <Info className="w-5 h-5 text-chart-2 flex-shrink-0 mt-0.5" />
+                  <div>
+                    <p className="text-sm font-medium text-chart-2 mb-1">How to Fix</p>
+                    <p className="text-sm text-muted-foreground">{errorDetails.hint}</p>
+                  </div>
+                </div>
+              </Card>
+            )}
+
+            {/* Common Solutions */}
+            <div className="bg-muted/50 rounded-lg p-4">
+              <p className="text-sm font-medium mb-2">Common Solutions:</p>
+              <ul className="space-y-2 text-sm text-muted-foreground">
+                {errorDetails?.error?.includes("Transaction not found") && (
+                  <>
+                    <li className="flex gap-2">
+                      <span className="text-primary">•</span>
+                      <span>Wait a few seconds for the transaction to confirm on the blockchain</span>
+                    </li>
+                    <li className="flex gap-2">
+                      <span className="text-primary">•</span>
+                      <span>Check that you copied the complete transaction signature</span>
+                    </li>
+                  </>
+                )}
+                {errorDetails?.error?.includes("Transaction already used") && (
+                  <>
+                    <li className="flex gap-2">
+                      <span className="text-primary">•</span>
+                      <span>This transaction has already been used for an entry</span>
+                    </li>
+                    <li className="flex gap-2">
+                      <span className="text-primary">•</span>
+                      <span>Send a new payment of 0.01 SOL to enter again</span>
+                    </li>
+                  </>
+                )}
+                {errorDetails?.error?.includes("Wrapped SOL") && (
+                  <>
+                    <li className="flex gap-2">
+                      <span className="text-primary">•</span>
+                      <span>Open your wallet and find "wSOL" in your token list</span>
+                    </li>
+                    <li className="flex gap-2">
+                      <span className="text-primary">•</span>
+                      <span>Click on wSOL → Manage → Unwrap to convert to native SOL</span>
+                    </li>
+                    <li className="flex gap-2">
+                      <span className="text-primary">•</span>
+                      <span>Then send native SOL (not from your wSOL token account)</span>
+                    </li>
+                  </>
+                )}
+                {errorDetails?.error?.includes("No valid transfer") && (
+                  <>
+                    <li className="flex gap-2">
+                      <span className="text-primary">•</span>
+                      <span>Ensure you sent exactly 0.01 SOL (not more, not less)</span>
+                    </li>
+                    <li className="flex gap-2">
+                      <span className="text-primary">•</span>
+                      <span>Verify the payment was sent to the correct jackpot address</span>
+                    </li>
+                    <li className="flex gap-2">
+                      <span className="text-primary">•</span>
+                      <span>Make sure you sent native SOL, not wrapped SOL or other tokens</span>
+                    </li>
+                  </>
+                )}
+                {errorDetails?.required !== undefined && (
+                  <>
+                    <li className="flex gap-2">
+                      <span className="text-primary">•</span>
+                      <span>You need to acquire more tokens to meet the minimum balance requirement</span>
+                    </li>
+                    <li className="flex gap-2">
+                      <span className="text-primary">•</span>
+                      <span>Check that you're using the correct wallet that holds the tokens</span>
+                    </li>
+                    <li className="flex gap-2">
+                      <span className="text-primary">•</span>
+                      <span>Visit <Link href="/how-it-works" className="text-primary hover:underline">How It Works</Link> to learn more about token requirements</span>
+                    </li>
+                  </>
+                )}
+              </ul>
+            </div>
+          </div>
+
+          <DialogFooter>
+            <Button
+              variant="outline"
+              onClick={() => setShowErrorDialog(false)}
+              data-testid="button-close-error"
+            >
+              Close
+            </Button>
+            <Button
+              onClick={() => {
+                setShowErrorDialog(false);
+                handleEnterJackpot();
+              }}
+              data-testid="button-try-again"
+            >
+              Try Again
             </Button>
           </DialogFooter>
         </DialogContent>
