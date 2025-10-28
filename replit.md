@@ -21,6 +21,7 @@ The design follows a premium lottery aesthetic with purple/blue/cyan gradients, 
 **Technical Implementations & Feature Specifications:**
 - **x402 Payment Protocol**: HTTP-based payment flow without requiring direct wallet connection UI for initial payment.
 - **Blockchain Verification**: All payments are verified on the Solana blockchain for amount (exactly 0.01 SOL), recipient, and confirmation status, including robust replay attack protection and instruction-level validation (e.g., verifying `SystemProgram.transfer` instruction and exact lamport amount).
+- **SPL Token Gating**: Entry verification includes checking if the sender wallet holds a minimum SPL token balance (configured via `REQUIRED_SPL_TOKEN_MINT` and `REQUIRED_TOKEN_BALANCE` environment variables). Currently set to require 500,000 tokens of mint address `3g5HGDWjKhX622BDS8PPXtHHHZTxQqPGmq2TJ9fppump`.
 - **Provably Fair Randomness**: Winner selection uses Solana blockhash for verifiable, deterministic randomness.
 - **Automated Payouts**: Winners receive SOL directly from the pool keypair via blockchain transfer.
 - **Real-time Updates**: Data refreshes every 3-5 seconds using TanStack Query.
