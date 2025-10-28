@@ -1,5 +1,6 @@
 import { useLocation } from "wouter";
 import { CreditCard, Minus, Square, X } from "lucide-react";
+import { SiX } from "react-icons/si";
 import { Badge } from "@/components/ui/badge";
 
 export function WindowsHeader() {
@@ -111,21 +112,38 @@ export function WindowsHeader() {
           </button>
         </div>
 
-        <Badge 
-          variant="secondary" 
-          className="h-6 gap-1 px-2 font-mono text-xs"
-          style={{
-            background: '#c0c0c0',
-            border: '1px solid',
-            borderColor: '#ffffff #000000 #000000 #ffffff',
-            boxShadow: 'inset 1px 1px 0 #dfdfdf, inset -1px -1px 0 #808080',
-            color: '#000000',
-          }}
-          data-testid="badge-x402-protocol"
-        >
-          <CreditCard className="w-3 h-3" />
-          x402
-        </Badge>
+        <div className="flex items-center gap-1">
+          <a
+            href="https://x.com/httpotsolana"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center w-6 h-6 transition-none cursor-pointer"
+            style={{
+              background: '#c0c0c0',
+              border: '1px solid',
+              borderColor: '#ffffff #000000 #000000 #ffffff',
+              boxShadow: 'inset 1px 1px 0 #dfdfdf, inset -1px -1px 0 #808080',
+            }}
+            data-testid="link-twitter"
+          >
+            <SiX className="w-3 h-3 text-black" />
+          </a>
+          <Badge 
+            variant="secondary" 
+            className="h-6 gap-1 px-2 font-mono text-xs"
+            style={{
+              background: '#c0c0c0',
+              border: '1px solid',
+              borderColor: '#ffffff #000000 #000000 #ffffff',
+              boxShadow: 'inset 1px 1px 0 #dfdfdf, inset -1px -1px 0 #808080',
+              color: '#000000',
+            }}
+            data-testid="badge-x402-protocol"
+          >
+            <CreditCard className="w-3 h-3" />
+            x402
+          </Badge>
+        </div>
       </div>
     </div>
   );
