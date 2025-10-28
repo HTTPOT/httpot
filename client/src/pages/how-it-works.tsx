@@ -220,7 +220,7 @@ export default function HowItWorks() {
                           <code>{`{
   "error": "Payment Required",
   "payment": {
-    "address": "DLiciyuupw23xrtkDhLGXu3GUWjn3C3kQoJsHBe4CiDR",
+    "address": "6PH4LUjtDF21JBM5YH9eqrHWHeiPQYhnahVRphoukPEC",
     "amount": "0.05",
     "currency": "SOL",
     "chain": "solana",
@@ -320,7 +320,7 @@ export default function HowItWorks() {
                       <div>
                         <p className="font-semibold text-sm mb-1">Recipient Verification</p>
                         <p className="text-sm text-muted-foreground">
-                          Confirms the payment was sent to the correct jackpot pool address: <code className="text-xs bg-muted px-1.5 py-0.5 rounded">DLiciyuupw23xrtkDhLGXu3GUWjn3C3kQoJsHBe4CiDR</code>
+                          Confirms the payment was sent to the correct jackpot pool address: <code className="text-xs bg-muted px-1.5 py-0.5 rounded">6PH4LUjtDF21JBM5YH9eqrHWHeiPQYhnahVRphoukPEC</code>
                         </p>
                       </div>
                     </div>

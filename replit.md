@@ -16,11 +16,12 @@ Do not make changes to the file `Y`.
 The application uses a **React + TypeScript** frontend with Wouter, TanStack Query, Tailwind CSS, and Shadcn UI. The backend is an **Express.js + TypeScript** server utilizing the `@solana/web3.js` SDK. **PostgreSQL with Drizzle ORM** serves as the persistent database. The core blockchain integration is with **Solana (mainnet)**, implementing the **x402 HTTP Payment Protocol** (RFC 402).
 
 **UI/UX Decisions:**
-The design follows a premium lottery aesthetic with purple/blue/cyan gradients, Inter and JetBrains Mono typography, consistent spacing, custom Shadcn UI components, and subtle animations (e.g., confetti on winner announcement). A responsive, mobile-first approach is employed.
+The design follows an ASCII/terminal aesthetic with white (#FFFFFF) text on black background, JetBrains Mono monospace typography, clean centered layouts, and minimal design without clutter. The loading screen features HTTPOT ASCII art with subtitle "THE FIRST x402 JACKPOT VIA PAYAI FACILITATOR" and a simple white loading bar that auto-transitions to the home page. Emphasizes the PAYAI facilitator and x402 protocol prominently throughout the interface.
 
 **Technical Implementations & Feature Specifications:**
 - **x402 Payment Protocol**: HTTP-based payment flow without requiring direct wallet connection UI for initial payment.
 - **Blockchain Verification**: All payments are verified on the Solana blockchain for amount (exactly 0.05 SOL), recipient, and confirmation status, including robust replay attack protection and instruction-level validation (e.g., verifying `SystemProgram.transfer` instruction and exact lamport amount).
+- **Jackpot Pool Wallet**: All entries are sent to the jackpot pool address `6PH4LUjtDF21JBM5YH9eqrHWHeiPQYhnahVRphoukPEC` (derived from the `JACKPOT_POOL_SECRET_KEY` environment variable).
 - **SPL Token Gating**: Entry verification includes checking if the sender wallet holds a minimum SPL token balance (configured via `REQUIRED_SPL_TOKEN_MINT` and `REQUIRED_TOKEN_BALANCE` environment variables). Currently set to require 500,000 tokens of mint address `3g5HGDWjKhX622BDS8PPXtHHHZTxQqPGmq2TJ9fppump`.
 - **Provably Fair Randomness**: Winner selection uses Solana blockhash for verifiable, deterministic randomness.
 - **Automated Payouts**: Winners receive SOL directly from the pool keypair via blockchain transfer.
