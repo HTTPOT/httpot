@@ -72,8 +72,17 @@ export default function Home() {
   useEffect(() => {
     const interval = setInterval(() => {
       setLocalTimeRemaining((prev) => {
-        if (prev <= 0) return 0;
-        return prev - 1000; // Decrease by 1 second
+        const newValue = prev - 1000; // Decrease by 1 second
+        
+        // When timer hits 0, force refetch after brief delay
+        if (prev > 0 && newValue <= 0) {
+          setTimeout(() => {
+            queryClient.invalidateQueries({ queryKey: ["/api/jackpot/current"] });
+            queryClient.invalidateQueries({ queryKey: ["/api/entries/recent"] });
+          }, 2000); // Wait 2 seconds for backend to process draw
+        }
+        
+        return Math.max(0, newValue);
       });
     }, 1000);
 
