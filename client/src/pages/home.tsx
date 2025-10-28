@@ -285,22 +285,27 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen bg-black p-4 sm:p-8">
-      <div className="max-w-7xl mx-auto border-4 border-white bg-black min-h-[calc(100vh-2rem)] sm:min-h-[calc(100vh-4rem)]">
-        {/* Terminal Header Bar */}
-        <div className="border-b-4 border-white bg-white text-black px-4 py-2 font-mono text-xs flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <div className="flex gap-1">
-              <div className="w-3 h-3 bg-black border border-black"></div>
-              <div className="w-3 h-3 bg-black border border-black"></div>
-              <div className="w-3 h-3 bg-black border border-black"></div>
+    <div className="min-h-screen bg-gray-800 p-4 sm:p-8 lg:p-12">
+      {/* CRT Monitor Frame */}
+      <div className="max-w-7xl mx-auto bg-gray-900 rounded-3xl p-6 shadow-2xl">
+        {/* Monitor Bezel */}
+        <div className="bg-black rounded-2xl p-1 shadow-inner">
+          {/* CRT Screen with curve effect */}
+          <div className="bg-black rounded-xl overflow-hidden shadow-[inset_0_0_60px_rgba(255,255,255,0.1)] min-h-[calc(100vh-8rem)]">
+            {/* Terminal Title Bar */}
+            <div className="bg-gray-800 px-4 py-2 font-mono text-xs text-white flex items-center justify-between border-b border-gray-700">
+              <div className="flex items-center gap-3">
+                <div className="flex gap-1.5">
+                  <div className="w-3 h-3 rounded-full bg-red-500"></div>
+                  <div className="w-3 h-3 rounded-full bg-yellow-500"></div>
+                  <div className="w-3 h-3 rounded-full bg-green-500"></div>
+                </div>
+                <span className="font-bold">HTTPOT@MAINNET:~$</span>
+              </div>
+              <span className="text-gray-400">TERMINAL v1.0</span>
             </div>
-            <span className="font-bold">HTTPOT TERMINAL v1.0</span>
-          </div>
-          <span>MAINNET</span>
-        </div>
 
-        <div className="bg-background">
+            <div className="bg-black">
           {/* x402 Payment Modal */}
           <Dialog open={showPaymentModal} onOpenChange={setShowPaymentModal}>
         <DialogContent className="sm:max-w-[480px]" data-testid="dialog-payment">
@@ -909,6 +914,8 @@ export default function Home() {
         </div>
       </footer>
 
+            </div>
+          </div>
         </div>
       </div>
     </div>
