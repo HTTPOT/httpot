@@ -7,6 +7,7 @@ import Home from "@/pages/home";
 import HowItWorks from "@/pages/how-it-works";
 import NotFound from "@/pages/not-found";
 import { LoadingScreen } from "@/components/loading-screen";
+import { RetroMonitor } from "@/components/retro-monitor";
 import { useEffect, useState } from "react";
 
 function Router() {
@@ -36,10 +37,10 @@ function App() {
         {isLoading ? (
           <LoadingScreen onComplete={handleLoadingComplete} />
         ) : (
-          <>
+          <RetroMonitor>
             <Toaster />
             <Router />
-          </>
+          </RetroMonitor>
         )}
       </TooltipProvider>
     </QueryClientProvider>

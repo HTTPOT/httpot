@@ -285,15 +285,15 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-800 p-4 sm:p-8 lg:p-12">
-      {/* CRT Monitor Frame */}
-      <div className="max-w-7xl mx-auto bg-gray-900 rounded-3xl p-6 shadow-2xl">
-        {/* Monitor Bezel */}
-        <div className="bg-black rounded-2xl p-1 shadow-inner">
-          {/* CRT Screen with curve effect */}
-          <div className="bg-black rounded-xl overflow-hidden shadow-[inset_0_0_60px_rgba(255,255,255,0.1)] min-h-[calc(100vh-8rem)]">
+    <div className="min-h-screen bg-gradient-to-b from-gray-700 via-gray-600 to-gray-700 p-4 sm:p-8 lg:p-12">
+      {/* Old White Computer Frame */}
+      <div className="max-w-7xl mx-auto bg-gradient-to-b from-gray-100 via-gray-50 to-gray-200 rounded-2xl p-8 shadow-2xl border-4 border-gray-300">
+        {/* Computer Screen Bezel */}
+        <div className="bg-gray-800 rounded-xl p-2 shadow-inner">
+          {/* Screen Container - Fixed Height */}
+          <div className="bg-black rounded-lg overflow-hidden shadow-[inset_0_0_60px_rgba(255,255,255,0.1)] h-[calc(100vh-12rem)] flex flex-col">
             {/* Terminal Title Bar with Navigation */}
-            <div className="bg-gray-800 px-4 py-2 font-mono text-xs text-white flex items-center justify-between border-b border-gray-700">
+            <div className="bg-gray-800 px-4 py-2 font-mono text-xs text-white flex items-center justify-between border-b border-gray-700 flex-shrink-0">
               <div className="flex items-center gap-3">
                 <div className="flex gap-1.5">
                   <div className="w-3 h-3 rounded-full bg-red-500"></div>
@@ -330,7 +330,8 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="bg-black">
+            {/* Scrollable Content Area */}
+            <div className="bg-black overflow-y-auto flex-1">
           {/* x402 Payment Modal */}
           <Dialog open={showPaymentModal} onOpenChange={setShowPaymentModal}>
         <DialogContent className="sm:max-w-[480px]" data-testid="dialog-payment">
