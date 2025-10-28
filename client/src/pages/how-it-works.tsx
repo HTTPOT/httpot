@@ -391,7 +391,7 @@ export default function HowItWorks() {
                         <div>
                           <p className="font-semibold mb-1">Required Token: $HTTPOT</p>
                           <code className="text-xs bg-muted px-2 py-1 rounded block break-all">
-                            B3mE4bqCV1arx8K5CyaKkjEPXPyQ3S8w88M3J2vvcvbB
+                            J772QWnwibMA9nbXrpAdQYzoyQ6sKKcQSJqM8q8EodtB
                           </code>
                         </div>
                         <div>
