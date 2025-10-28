@@ -34,14 +34,16 @@ function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
-        {isLoading ? (
-          <LoadingScreen onComplete={handleLoadingComplete} />
-        ) : (
-          <RetroMonitor>
-            <Toaster />
-            <Router />
-          </RetroMonitor>
-        )}
+        <RetroMonitor>
+          {isLoading ? (
+            <LoadingScreen onComplete={handleLoadingComplete} />
+          ) : (
+            <>
+              <Toaster />
+              <Router />
+            </>
+          )}
+        </RetroMonitor>
       </TooltipProvider>
     </QueryClientProvider>
   );
