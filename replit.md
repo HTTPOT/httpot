@@ -22,7 +22,7 @@ The design follows an ASCII/terminal aesthetic with white (#FFFFFF) text on blac
 - **x402 Payment Protocol**: HTTP-based payment flow without requiring direct wallet connection UI for initial payment.
 - **Blockchain Verification**: All payments are verified on the Solana blockchain for amount (exactly 0.05 SOL), recipient, and confirmation status, including robust replay attack protection and instruction-level validation (e.g., verifying `SystemProgram.transfer` instruction and exact lamport amount).
 - **Jackpot Pool Wallet**: All entries are sent to the jackpot pool address `6PH4LUjtDF21JBM5YH9eqrHWHeiPQYhnahVRphoukPEC` (derived from the `JACKPOT_POOL_SECRET_KEY` environment variable).
-- **SPL Token Gating**: Entry verification includes checking if the sender wallet holds a minimum SPL token balance (configured via `REQUIRED_SPL_TOKEN_MINT` and `REQUIRED_TOKEN_BALANCE` environment variables). Currently set to require 500,000 tokens of mint address `3g5HGDWjKhX622BDS8PPXtHHHZTxQqPGmq2TJ9fppump`.
+- **SPL Token Gating**: Entry verification includes checking if the sender wallet holds a minimum SPL token balance (configured via `REQUIRED_SPL_TOKEN_MINT` and `REQUIRED_TOKEN_BALANCE` environment variables). Currently set to require 500,000 tokens of mint address `B3mE4bqCV1arx8K5CyaKkjEPXPyQ3S8w88M3J2vvcvbB`.
 - **Provably Fair Randomness**: Winner selection uses Solana blockhash for verifiable, deterministic randomness.
 - **Automated Payouts**: Winners receive SOL directly from the pool keypair via blockchain transfer.
 - **Real-time Updates**: Data refreshes every 3-5 seconds using TanStack Query.
