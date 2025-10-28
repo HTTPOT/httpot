@@ -345,6 +345,19 @@ export default function Home() {
               </div>
             </div>
 
+            {/* Token Requirement Notice */}
+            <div className="bg-primary/5 border border-primary/20 rounded-lg p-4">
+              <div className="flex items-start gap-2">
+                <Shield className="w-5 h-5 text-primary mt-0.5 flex-shrink-0" />
+                <div className="space-y-1 text-sm">
+                  <p className="font-semibold text-primary">Token Requirement</p>
+                  <p className="text-muted-foreground">
+                    Your wallet must hold at least <span className="font-semibold text-foreground">500,000 $HTTPOT</span> tokens to enter. Token balance is verified on-chain after payment.
+                  </p>
+                </div>
+              </div>
+            </div>
+
             {/* Instructions */}
             <div className="bg-muted/50 rounded-lg p-4 space-y-2">
               <div className="flex items-start gap-2">
@@ -352,7 +365,8 @@ export default function Home() {
                 <div className="space-y-1 text-sm">
                   <p className="font-medium">Payment Instructions:</p>
                   <ol className="list-decimal list-inside space-y-1 text-muted-foreground">
-                    <li>Send exactly 0.05 SOL to the address above</li>
+                    <li>Ensure you hold 500,000+ $HTTPOT tokens</li>
+                    <li>Send exactly 0.05 SOL (native) to the address above</li>
                     <li>Wait for transaction confirmation</li>
                     <li>Paste the transaction signature below</li>
                     <li>Click Submit to complete entry</li>

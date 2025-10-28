@@ -251,9 +251,9 @@ export default function HowItWorks() {
                         6
                       </div>
                       <div>
-                        <h4 className="font-semibold mb-2">Token Balance Verification</h4>
+                        <h4 className="font-semibold mb-2">$HTTPOT Token Balance Verification</h4>
                         <p className="text-sm text-muted-foreground">
-                          System checks if your wallet holds the required SPL token balance. Once both payment and token requirements are met, your entry is created.
+                          System checks if your wallet holds at least 500,000 $HTTPOT tokens. Once both payment and token requirements are met, your entry is created.
                         </p>
                       </div>
                     </div>
@@ -349,36 +349,36 @@ export default function HowItWorks() {
                   </div>
                 </Card>
 
-                <h3 id="token-gating" className="text-xl font-semibold mb-4">SPL Token Requirement (Token-Gating)</h3>
+                <h3 id="token-gating" className="text-xl font-semibold mb-4">$HTTPOT Token Requirement (Token-Gating)</h3>
                 <Card className="p-6 not-prose border-primary/20 bg-primary/5">
                   <div className="flex gap-3">
                     <Shield className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
                     <div>
-                      <p className="font-semibold mb-2 text-primary">Token Holders Only</p>
+                      <p className="font-semibold mb-2 text-primary">$HTTPOT Token Holders Only</p>
                       <p className="text-sm text-muted-foreground mb-3">
-                        To enter the jackpot, your wallet must hold a minimum balance of the required SPL token. This ensures only community members can participate.
+                        To enter the jackpot, your wallet must hold a minimum balance of 500,000 $HTTPOT tokens. This ensures only community members can participate.
                       </p>
                       <div className="bg-background rounded-lg p-4 space-y-3 text-sm">
                         <div>
-                          <p className="font-semibold mb-1">Required Token</p>
+                          <p className="font-semibold mb-1">Required Token: $HTTPOT</p>
                           <code className="text-xs bg-muted px-2 py-1 rounded block break-all">
                             3g5HGDWjKhX622BDS8PPXtHHHZTxQqPGmq2TJ9fppump
                           </code>
                         </div>
                         <div>
                           <p className="font-semibold mb-1">Minimum Balance</p>
-                          <p className="text-muted-foreground">500,000 tokens</p>
+                          <p className="text-muted-foreground">500,000 $HTTPOT tokens</p>
                         </div>
                         <div className="border-t border-border pt-3">
                           <p className="font-semibold mb-2">How It Works</p>
                           <div className="space-y-2 text-muted-foreground">
                             <div className="flex gap-2">
                               <span className="text-primary">•</span>
-                              <span>After verifying your 0.05 SOL payment, the system checks your wallet's token balance</span>
+                              <span>After verifying your 0.05 SOL payment, the system checks your wallet's $HTTPOT token balance</span>
                             </div>
                             <div className="flex gap-2">
                               <span className="text-primary">•</span>
-                              <span>If you hold at least 500,000 tokens, your entry is approved</span>
+                              <span>If you hold at least 500,000 $HTTPOT tokens, your entry is approved</span>
                             </div>
                             <div className="flex gap-2">
                               <span className="text-primary">•</span>
