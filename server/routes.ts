@@ -286,49 +286,98 @@ export async function registerRoutes(app: Express): Promise<Server> {
           const instructions = message.compiledInstructions;
           const senderPubkey = accountKeys.get(0); // Index 0 is always fee payer
           
-          // Find SystemProgram.transfer instruction to jackpot pool
+          // Find SystemProgram.transfer or Token Program transfer to jackpot pool
           const SYSTEM_PROGRAM_ID = "11111111111111111111111111111111";
+          const TOKEN_PROGRAM_ID = "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA";
           const jackpotPoolPubkey = new PublicKey(JACKPOT_WALLET_ADDRESS);
+          const REQUIRED_LAMPORTS = 10_000_000; // 0.01 SOL = 10,000,000 lamports
           
           let transferFound = false;
           let transferAmount = 0;
           let transferSender: PublicKey | null = null;
+          let transferType = '';
           
           for (const instruction of instructions) {
             // Get program ID for this instruction
             const programIdPubkey = accountKeys.get(instruction.programIdIndex);
-            if (!programIdPubkey || programIdPubkey.toBase58() !== SYSTEM_PROGRAM_ID) {
-              continue; // Not a SystemProgram instruction
+            if (!programIdPubkey) continue;
+            
+            const programId = programIdPubkey.toBase58();
+            
+            // Check for SystemProgram.transfer (native SOL)
+            if (programId === SYSTEM_PROGRAM_ID) {
+              // SystemProgram.transfer has at least 2 accounts: [from, to]
+              if (instruction.accountKeyIndexes.length < 2) {
+                continue;
+              }
+              
+              const fromPubkey = accountKeys.get(instruction.accountKeyIndexes[0]);
+              const toPubkey = accountKeys.get(instruction.accountKeyIndexes[1]);
+              
+              // Check if this is a transfer to the jackpot pool
+              if (toPubkey && toPubkey.equals(jackpotPoolPubkey)) {
+                // Decode the transfer instruction data
+                // SystemProgram.transfer format: [u32 instruction_index, u64 lamports]
+                const data = Buffer.from(instruction.data);
+                if (data.length >= 12) {
+                  const instructionType = data.readUInt32LE(0);
+                  if (instructionType === 2) { // 2 = Transfer instruction
+                    const lamports = Number(data.readBigUInt64LE(4));
+                    
+                    if (lamports === REQUIRED_LAMPORTS) {
+                      transferAmount = lamports / LAMPORTS_PER_SOL;
+                      transferSender = fromPubkey || null;
+                      transferFound = true;
+                      transferType = 'native SOL';
+                      break;
+                    }
+                  }
+                }
+              }
             }
-            
-            // SystemProgram.transfer has 3 accounts: [from, to, (optional) program]
-            if (instruction.accountKeyIndexes.length < 2) {
-              continue; // Not enough accounts for a transfer
-            }
-            
-            const fromPubkey = accountKeys.get(instruction.accountKeyIndexes[0]);
-            const toPubkey = accountKeys.get(instruction.accountKeyIndexes[1]);
-            
-            // Check if this is a transfer to the jackpot pool
-            if (toPubkey && toPubkey.equals(jackpotPoolPubkey)) {
-              // Decode the transfer instruction data (Uint8Array)
-              // SystemProgram.transfer instruction format: [u32 instruction_index, u64 lamports]
+            // Check for Token Program transfer (wSOL or SPL tokens)
+            else if (programId === TOKEN_PROGRAM_ID) {
+              // Token Program Transfer/TransferChecked: [source, destination, authority]
+              if (instruction.accountKeyIndexes.length < 3) {
+                continue;
+              }
+              
               const data = Buffer.from(instruction.data);
-              if (data.length >= 12) {
-                const instructionType = data.readUInt32LE(0);
-                if (instructionType === 2) { // 2 = Transfer instruction
-                  const lamports = Number(data.readBigUInt64LE(4));
+              if (data.length < 1) continue;
+              
+              const instructionType = data[0];
+              
+              // 3 = Transfer, 12 = TransferChecked
+              if (instructionType === 3 || instructionType === 12) {
+                // For transfer verification, check post-balances to see if jackpot received tokens
+                // SPL Token transfers go to associated token accounts, not directly to wallet
+                // We need to check if the jackpot address received the token value
+                
+                const preBalances = transaction.meta.preTokenBalances || [];
+                const postBalances = transaction.meta.postTokenBalances || [];
+                
+                // Find token balance changes for accounts owned by jackpot pool
+                for (const postBalance of postBalances) {
+                  const preBalance = preBalances.find(b => b.accountIndex === postBalance.accountIndex);
+                  const preAmount = preBalance ? Number(preBalance.uiTokenAmount.amount) : 0;
+                  const postAmount = Number(postBalance.uiTokenAmount.amount);
+                  const amountReceived = postAmount - preAmount;
                   
-                  // SECURITY: Compare exact lamports to prevent underpayment
-                  // 0.01 SOL = 10,000,000 lamports (strict equality)
-                  const REQUIRED_LAMPORTS = 10_000_000;
-                  if (lamports === REQUIRED_LAMPORTS) {
-                    transferAmount = lamports / LAMPORTS_PER_SOL;
-                    transferSender = fromPubkey || null;
+                  // Check if this account is owned by the jackpot pool
+                  const tokenAccountPubkey = accountKeys.get(postBalance.accountIndex);
+                  
+                  // Verify the amount received is exactly 10,000,000 units (0.01 wSOL/tokens)
+                  if (amountReceived === REQUIRED_LAMPORTS && postBalance.owner === JACKPOT_WALLET_ADDRESS) {
+                    // Extract sender from authority (index 2 in transfer instruction)
+                    transferSender = accountKeys.get(instruction.accountKeyIndexes[2]) || null;
+                    transferAmount = amountReceived / LAMPORTS_PER_SOL;
                     transferFound = true;
+                    transferType = `SPL token (${postBalance.uiTokenAmount.uiAmount} ${postBalance.mint})`;
                     break;
                   }
                 }
+                
+                if (transferFound) break;
               }
             }
           }
@@ -336,12 +385,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
           if (!transferFound) {
             return res.status(400).json({ 
               error: "No valid transfer found",
-              message: `Transaction must contain a SystemProgram.transfer of exactly 0.01 SOL (10,000,000 lamports) to ${JACKPOT_WALLET_ADDRESS}`
+              message: `Transaction must contain a transfer of exactly 0.01 SOL (10,000,000 lamports) to ${JACKPOT_WALLET_ADDRESS}. Accepts both native SOL (SystemProgram) and wrapped SOL (Token Program).`
             });
           }
           
           senderAddress = transferSender?.toBase58() || senderPubkey?.toBase58() || 'Unknown';
-          console.log(`[x402] ✅ Payment verified: SystemProgram.transfer of ${transferAmount} SOL from ${senderAddress} to ${JACKPOT_WALLET_ADDRESS}`);
+          console.log(`[x402] ✅ Payment verified: ${transferType} transfer of ${transferAmount} SOL from ${senderAddress} to ${JACKPOT_WALLET_ADDRESS}`);
           
         } catch (error) {
           console.error('[x402] Blockchain verification error:', error);
