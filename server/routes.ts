@@ -69,7 +69,7 @@ console.log("🎰 HTTPOT - Solana Blockchain Integration");
 console.log("=".repeat(80));
 console.log(`Network: ${SOLANA_NETWORK}`);
 console.log(`Jackpot Pool Address: ${JACKPOT_WALLET_ADDRESS}`);
-console.log(`Entry Amount: 0.01 SOL`);
+console.log(`Entry Amount: 0.05 SOL`);
 console.log(`Auto-Draw: Every 15 minutes`);
 if (REQUIRED_SPL_TOKEN_MINT && REQUIRED_TOKEN_BALANCE > 0) {
   console.log(`Token Requirement: ${REQUIRED_TOKEN_BALANCE.toLocaleString()} tokens of ${REQUIRED_SPL_TOKEN_MINT}`);
@@ -288,10 +288,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
         // x402 Protocol Step 2: Return 402 Payment Required with real Solana payment details
         return res.status(402).json({
           error: "Payment Required",
-          message: "x402 payment protocol: Send 0.01 SOL to the address below, then submit the transaction signature in X-PAYMENT header",
+          message: "x402 payment protocol: Send 0.05 SOL to the address below, then submit the transaction signature in X-PAYMENT header",
           payment: {
             address: JACKPOT_WALLET_ADDRESS,
-            amount: "0.01",
+            amount: "0.05",
             currency: "SOL",
             chain: "solana",
             network: SOLANA_NETWORK.includes('devnet') ? 'devnet' : 'mainnet-beta',
@@ -369,7 +369,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
           const SYSTEM_PROGRAM_ID = "11111111111111111111111111111111";
           const TOKEN_PROGRAM_ID = "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA";
           const jackpotPoolPubkey = new PublicKey(JACKPOT_WALLET_ADDRESS);
-          const REQUIRED_LAMPORTS = 10_000_000; // 0.01 SOL = 10,000,000 lamports
+          const REQUIRED_LAMPORTS = 50_000_000; // 0.05 SOL = 50,000,000 lamports
           
           let transferFound = false;
           let transferAmount = 0;
@@ -450,7 +450,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
           if (!transferFound) {
             return res.status(400).json({ 
               error: "No valid transfer found",
-              message: `Transaction must contain a native SOL transfer of exactly 0.01 SOL (10,000,000 lamports) to ${JACKPOT_WALLET_ADDRESS}. Wrapped SOL (wSOL) is NOT accepted - please send native SOL only.`
+              message: `Transaction must contain a native SOL transfer of exactly 0.05 SOL (50,000,000 lamports) to ${JACKPOT_WALLET_ADDRESS}. Wrapped SOL (wSOL) is NOT accepted - please send native SOL only.`
             });
           }
           
@@ -490,7 +490,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Parse entry data from request body (use sender address from verified transaction)
       const entryData = {
         walletAddress: senderAddress || req.body.walletAddress,
-        amount: "0.01",
+        amount: "0.05",
         transactionSignature,
         roundId: req.body.roundId,
       };
@@ -514,7 +514,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       });
 
       // Update round totals
-      const entryAmount = 0.01;
+      const entryAmount = 0.05;
       const newTotal = parseFloat(currentRound.totalPool) + entryAmount;
       await storage.updateRound(currentRound.id, {
         totalPool: newTotal.toFixed(9), // Keep precision for SOL amounts

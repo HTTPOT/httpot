@@ -79,7 +79,7 @@ export default function Home() {
       
       const entryData = {
         walletAddress,
-        amount: "0.01",
+        amount: "0.05",
         roundId: jackpotData?.roundId,
       };
       
@@ -276,7 +276,7 @@ export default function Home() {
               402 Payment Required
             </DialogTitle>
             <DialogDescription>
-              Send 0.01 SOL to the jackpot pool address to enter
+              Send 0.05 SOL to the jackpot pool address to enter
             </DialogDescription>
           </DialogHeader>
 
@@ -334,7 +334,7 @@ export default function Home() {
                 <div className="space-y-1 text-sm">
                   <p className="font-medium">Payment Instructions:</p>
                   <ol className="list-decimal list-inside space-y-1 text-muted-foreground">
-                    <li>Send exactly 0.01 SOL to the address above</li>
+                    <li>Send exactly 0.05 SOL to the address above</li>
                     <li>Wait for transaction confirmation</li>
                     <li>Paste the transaction signature below</li>
                     <li>Click Submit to complete entry</li>
@@ -472,7 +472,7 @@ export default function Home() {
                     </li>
                     <li className="flex gap-2">
                       <span className="text-primary">•</span>
-                      <span>Send a new payment of 0.01 SOL to enter again</span>
+                      <span>Send a new payment of 0.05 SOL to enter again</span>
                     </li>
                   </>
                 )}
@@ -496,7 +496,7 @@ export default function Home() {
                   <>
                     <li className="flex gap-2">
                       <span className="text-primary">•</span>
-                      <span>Ensure you sent exactly 0.01 SOL (not more, not less)</span>
+                      <span>Ensure you sent exactly 0.05 SOL (not more, not less)</span>
                     </li>
                     <li className="flex gap-2">
                       <span className="text-primary">•</span>
@@ -647,7 +647,7 @@ export default function Home() {
             >
               <Trophy className="w-5 h-5" />
               {enterMutation.isPending ? "Processing..." : "Enter Jackpot"}
-              <Badge variant="secondary" className="ml-1 px-2.5">0.01 SOL</Badge>
+              <Badge variant="secondary" className="ml-1 px-2.5">0.05 SOL</Badge>
             </Button>
           </div>
 
@@ -746,7 +746,7 @@ export default function Home() {
                   <div className="text-xs text-muted-foreground flex items-center gap-2">
                     <span>{new Date(entry.timestamp).toLocaleTimeString()}</span>
                     <span>•</span>
-                    <span>0.01 SOL</span>
+                    <span>0.05 SOL</span>
                   </div>
                 </Card>
               ))

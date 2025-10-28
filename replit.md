@@ -1,7 +1,7 @@
 # HTTPOT - Solana Lottery Platform
 
 ## Overview
-HTTPOT is a Solana-based lottery application leveraging the x402 HTTP Payment Protocol for instant micropayments. Users enter a jackpot pool by paying 0.01 SOL, verified via blockchain. A single winner is selected using provably fair Solana blockhash randomness and instantly receives the entire pool. The project aims to provide a transparent, instant, and secure lottery experience on the Solana blockchain with a focus on ease of use and provable fairness.
+HTTPOT is a Solana-based lottery application leveraging the x402 HTTP Payment Protocol for instant micropayments. Users enter a jackpot pool by paying 0.05 SOL, verified via blockchain. A single winner is selected using provably fair Solana blockhash randomness and instantly receives the entire pool. The project aims to provide a transparent, instant, and secure lottery experience on the Solana blockchain with a focus on ease of use and provable fairness.
 
 ## User Preferences
 I prefer detailed explanations.
@@ -20,7 +20,7 @@ The design follows a premium lottery aesthetic with purple/blue/cyan gradients, 
 
 **Technical Implementations & Feature Specifications:**
 - **x402 Payment Protocol**: HTTP-based payment flow without requiring direct wallet connection UI for initial payment.
-- **Blockchain Verification**: All payments are verified on the Solana blockchain for amount (exactly 0.01 SOL), recipient, and confirmation status, including robust replay attack protection and instruction-level validation (e.g., verifying `SystemProgram.transfer` instruction and exact lamport amount).
+- **Blockchain Verification**: All payments are verified on the Solana blockchain for amount (exactly 0.05 SOL), recipient, and confirmation status, including robust replay attack protection and instruction-level validation (e.g., verifying `SystemProgram.transfer` instruction and exact lamport amount).
 - **SPL Token Gating**: Entry verification includes checking if the sender wallet holds a minimum SPL token balance (configured via `REQUIRED_SPL_TOKEN_MINT` and `REQUIRED_TOKEN_BALANCE` environment variables). Currently set to require 500,000 tokens of mint address `3g5HGDWjKhX622BDS8PPXtHHHZTxQqPGmq2TJ9fppump`.
 - **Provably Fair Randomness**: Winner selection uses Solana blockhash for verifiable, deterministic randomness.
 - **Automated Payouts**: Winners receive SOL directly from the pool keypair via blockchain transfer.

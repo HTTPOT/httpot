@@ -133,14 +133,14 @@ export default function HowItWorks() {
                 </h2>
                 <Card className="p-6 not-prose">
                   <p className="text-muted-foreground mb-4">
-                    HTTPOT is a decentralized lottery built on the Solana blockchain. Users pay exactly 0.01 SOL to enter a shared jackpot pool. Every 15 minutes, the system automatically selects one random winner who receives the entire pool. The winner selection uses Solana's blockhash for provably fair, verifiable randomness.
+                    HTTPOT is a decentralized lottery built on the Solana blockchain. Users pay exactly 0.05 SOL to enter a shared jackpot pool. Every 15 minutes, the system automatically selects one random winner who receives the entire pool. The winner selection uses Solana's blockhash for provably fair, verifiable randomness.
                   </p>
                   <div className="grid md:grid-cols-3 gap-4">
                     <div className="flex items-start gap-3">
                       <Coins className="w-5 h-5 text-chart-1 flex-shrink-0 mt-0.5" />
                       <div>
                         <p className="font-semibold text-sm">Entry Cost</p>
-                        <p className="text-sm text-muted-foreground">0.01 SOL (native only)</p>
+                        <p className="text-sm text-muted-foreground">0.05 SOL (native only)</p>
                       </div>
                     </div>
                     <div className="flex items-start gap-3">
@@ -200,7 +200,7 @@ export default function HowItWorks() {
   "error": "Payment Required",
   "payment": {
     "address": "DLiciyuupw23xrtkDhLGXu3GUWjn3C3kQoJsHBe4CiDR",
-    "amount": "0.01",
+    "amount": "0.05",
     "currency": "SOL",
     "chain": "solana",
     "network": "mainnet-beta"
@@ -217,7 +217,7 @@ export default function HowItWorks() {
                       <div>
                         <h4 className="font-semibold mb-2">Send Payment</h4>
                         <p className="text-sm text-muted-foreground">
-                          Transfer exactly 0.01 SOL (native) to the provided address using any Solana wallet (Phantom, Solflare, etc.). The transaction is recorded on the blockchain.
+                          Transfer exactly 0.05 SOL (native) to the provided address using any Solana wallet (Phantom, Solflare, etc.). The transaction is recorded on the blockchain.
                         </p>
                       </div>
                     </div>
@@ -289,7 +289,7 @@ export default function HowItWorks() {
                       <div>
                         <p className="font-semibold text-sm mb-1">Exact Amount Validation</p>
                         <p className="text-sm text-muted-foreground">
-                          System verifies exactly 10,000,000 lamports (0.01 SOL). Underpayment or overpayment is rejected. Instruction-level parsing ensures the transfer amount matches requirements.
+                          System verifies exactly 50,000,000 lamports (0.05 SOL). Underpayment or overpayment is rejected. Instruction-level parsing ensures the transfer amount matches requirements.
                         </p>
                       </div>
                     </div>
@@ -374,7 +374,7 @@ export default function HowItWorks() {
                           <div className="space-y-2 text-muted-foreground">
                             <div className="flex gap-2">
                               <span className="text-primary">•</span>
-                              <span>After verifying your 0.01 SOL payment, the system checks your wallet's token balance</span>
+                              <span>After verifying your 0.05 SOL payment, the system checks your wallet's token balance</span>
                             </div>
                             <div className="flex gap-2">
                               <span className="text-primary">•</span>
@@ -476,7 +476,7 @@ const winner = entries[winnerIndex];`}</code>
                       </div>
                       <div className="flex items-center gap-2">
                         <ChevronRight className="w-4 h-4" />
-                        <span>Users enter by sending 0.01 SOL, pool grows with each entry</span>
+                        <span>Users enter by sending 0.05 SOL, pool grows with each entry</span>
                       </div>
                       <div className="flex items-center gap-2">
                         <ChevronRight className="w-4 h-4" />
@@ -508,7 +508,7 @@ const winner = entries[winnerIndex];`}</code>
                       <span className="text-primary font-bold">1.</span>
                       <div>
                         <p className="font-medium mb-1">Calculate Payout Amount</p>
-                        <p className="text-muted-foreground">Total pool amount (0.01 SOL × number of entries)</p>
+                        <p className="text-muted-foreground">Total pool amount (0.05 SOL × number of entries)</p>
                       </div>
                     </div>
                     <div className="flex gap-2">
@@ -587,7 +587,7 @@ const signature = await sendAndConfirmTransaction(
                       <div className="bg-muted rounded-lg p-3 text-xs font-mono space-y-1">
                         <div><span className="text-chart-1">id</span> <span className="text-muted-foreground">varchar</span> (primary key)</div>
                         <div><span className="text-chart-1">walletAddress</span> <span className="text-muted-foreground">text</span> (sender address)</div>
-                        <div><span className="text-chart-1">amount</span> <span className="text-muted-foreground">decimal</span> (0.01 SOL)</div>
+                        <div><span className="text-chart-1">amount</span> <span className="text-muted-foreground">decimal</span> (0.05 SOL)</div>
                         <div><span className="text-chart-1">transactionSignature</span> <span className="text-muted-foreground">text</span> (Solana tx sig)</div>
                         <div><span className="text-chart-1">roundId</span> <span className="text-muted-foreground">varchar</span> (foreign key to rounds)</div>
                         <div><span className="text-chart-1">timestamp</span> <span className="text-muted-foreground">timestamp</span></div>
