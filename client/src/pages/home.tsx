@@ -690,10 +690,10 @@ export default function Home() {
       )}
 
       {/* Hero Section */}
-      <section className="relative pt-16 pb-24 overflow-hidden bg-black">
+      <section className="relative pt-10 pb-16 overflow-hidden bg-black">
         <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* ASCII Art Header */}
-          <div className="mb-12 text-center">
+          <div className="mb-8 text-center">
             <pre className="font-mono text-white leading-tight text-sm inline-block">{`
 ██╗  ██╗████████╗████████╗██████╗  ██████╗ ████████╗
 ██║  ██║╚══██╔══╝╚══██╔══╝██╔══██╗██╔═══██╗╚══██╔══╝
@@ -712,7 +712,7 @@ export default function Home() {
             </Badge>
           </div>
           
-          <div className="mb-12 border-4 border-white bg-black p-8">
+          <div className="mb-8 border-4 border-white bg-black p-6">
             <div className="text-center">
               <div className="text-xs text-white mb-2 font-mono tracking-widest">╔═ CURRENT JACKPOT POOL ═╗</div>
               <div className="text-6xl sm:text-7xl lg:text-8xl font-bold tabular-nums tracking-tight text-white my-6">
@@ -727,7 +727,7 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-10">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8">
             <Button
               size="lg"
               className="text-base px-12 py-6 h-auto gap-3 font-semibold font-mono bg-white text-black hover:bg-white/90 border-2 border-white"
