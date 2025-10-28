@@ -657,12 +657,16 @@ export default function Home() {
       {/* Hero Section */}
       <section className="relative pt-32 pb-24 overflow-hidden bg-black">
         <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Terminal Header */}
+          {/* ASCII Art Header */}
           <div className="mb-12 text-center">
-            <h1 className="text-6xl font-bold text-primary font-mono mb-4 tracking-wider">
-              HTTPOT
-            </h1>
-            <p className="text-xs text-primary/70 font-mono tracking-wide">FIRST x402 LOTTERY ON SOLANA VIA PAYAI</p>
+            <pre className="font-mono text-primary leading-tight text-sm inline-block">{`
+ _   _ _____ _____ ____   ___ _____ 
+| | | |_   _|_   _|  _ \\ / _ \\_   _|
+| |_| | | |   | | | |_) | | | || |  
+|  _  | | |   | | |  __/| |_| || |  
+|_| |_| |_|   |_| |_|    \\___/ |_|  
+`}</pre>
+            <p className="text-xs text-primary/70 font-mono mt-2 tracking-wide">FIRST x402 LOTTERY ON SOLANA VIA PAYAI</p>
           </div>
 
           <div className="text-center mb-8">
