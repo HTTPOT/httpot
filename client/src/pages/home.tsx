@@ -365,6 +365,23 @@ export default function Home() {
               </div>
             </div>
 
+            {/* Instructions */}
+            <div className="bg-muted/50 rounded p-2">
+              <div className="flex items-start gap-1.5">
+                <AlertCircle className="w-3.5 h-3.5 text-muted-foreground mt-0.5 flex-shrink-0" />
+                <div className="text-xs">
+                  <p className="font-medium mb-1">Payment Instructions:</p>
+                  <ol className="list-decimal list-inside space-y-0.5 text-muted-foreground">
+                    <li>Ensure you hold 500,000+ $HTTPOT tokens</li>
+                    <li>Send exactly 0.05 SOL (native) to the address above</li>
+                    <li>Wait for transaction confirmation</li>
+                    <li>Paste the transaction signature below</li>
+                    <li>Click Submit to complete entry</li>
+                  </ol>
+                </div>
+              </div>
+            </div>
+
             {/* Transaction Signature Input */}
             <div className="space-y-1.5">
               <Label htmlFor="tx-signature" className="text-xs font-medium">
@@ -378,9 +395,6 @@ export default function Home() {
                 className="font-mono text-xs h-8"
                 data-testid="input-transaction-signature"
               />
-              <p className="text-xs text-muted-foreground">
-                Send 0.05 SOL (native) to address above, then paste signature
-              </p>
             </div>
           </div>
 
