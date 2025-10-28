@@ -167,9 +167,30 @@ export default function HowItWorks() {
                   <Code2 className="w-7 h-7 text-chart-2" />
                   x402 Payment Protocol
                 </h2>
-                <p className="text-muted-foreground mb-6">
+                <p className="text-muted-foreground mb-4">
                   The x402 protocol is an HTTP-based payment system built on RFC 402 (Payment Required). It enables instant micropayments without complex wallet integrations through a simple challenge-response flow.
                 </p>
+
+                <Card className="p-4 not-prose mb-6 bg-primary/5 border-primary/20">
+                  <div className="flex items-start gap-3">
+                    <Zap className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
+                    <div>
+                      <p className="text-sm text-foreground">
+                        <span className="font-semibold">Powered by PAYAI Facilitator:</span> Our x402 payment infrastructure is facilitated by{" "}
+                        <a 
+                          href="https://x.com/PayAINetwork" 
+                          target="_blank" 
+                          rel="noopener noreferrer"
+                          className="text-primary hover:underline font-medium"
+                          data-testid="link-payai"
+                        >
+                          PAYAI Network
+                        </a>
+                        , enabling seamless blockchain payments for HTTPOT.
+                      </p>
+                    </div>
+                  </div>
+                </Card>
 
                 <h3 id="entry-process" className="text-xl font-semibold mb-4">Entry Process</h3>
                 <Card className="p-6 not-prose mb-6">

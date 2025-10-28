@@ -850,6 +850,26 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Footer */}
+      <footer className="py-8 border-t">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center">
+            <p className="text-xs text-muted-foreground">
+              x402 payments powered by{" "}
+              <a 
+                href="https://x.com/PayAINetwork" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="text-primary hover:underline font-medium"
+                data-testid="link-payai-footer"
+              >
+                PAYAI Network
+              </a>
+            </p>
+          </div>
+        </div>
+      </footer>
+
     </div>
   );
 }
