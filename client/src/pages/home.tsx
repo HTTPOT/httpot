@@ -12,6 +12,7 @@ import { apiRequest, queryClient } from "@/lib/queryClient";
 import { useState, useEffect } from "react";
 import { Navigation } from "@/components/navigation";
 import { Link } from "wouter";
+import { AsciiBox } from "@/components/ascii-box";
 
 interface JackpotData {
   totalPool: number;
@@ -654,139 +655,167 @@ export default function Home() {
       <Navigation />
 
       {/* Hero Section */}
-      <section className="relative pt-32 pb-24 overflow-hidden border-b">
-        <div className="absolute inset-0 bg-gradient-to-b from-primary/[0.03] to-transparent" />
-        
-        <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <Badge className="mb-10 text-sm px-4 py-1.5 border shadow-sm" variant="secondary" data-testid="badge-live">
-            <div className="w-2 h-2 bg-green-500 rounded-full mr-2 animate-pulse" />
-            Live Now
-          </Badge>
+      <section className="relative pt-32 pb-24 overflow-hidden bg-black">
+        <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          {/* ASCII Art Header */}
+          <div className="mb-12 font-mono text-primary flex justify-center overflow-x-auto">
+            <pre className="leading-tight text-xs">
+{`╔═══════════════════════════════════════════════════════════════════════╗
+║                                                                       ║
+║       ██╗  ██╗████████╗████████╗██████╗  ██████╗ ████████╗          ║
+║       ██║  ██║╚══██╔══╝╚══██╔══╝██╔══██╗██╔═══██╗╚══██╔══╝          ║
+║       ███████║   ██║      ██║   ██████╔╝██║   ██║   ██║             ║
+║       ██╔══██║   ██║      ██║   ██╔═══╝ ██║   ██║   ██║             ║
+║       ██║  ██║   ██║      ██║   ██║     ╚██████╔╝   ██║             ║
+║       ╚═╝  ╚═╝   ╚═╝      ╚═╝   ╚═╝      ╚═════╝    ╚═╝             ║
+║                                                                       ║
+║              FIRST x402 LOTTERY ON SOLANA VIA PAYAI                  ║
+║                                                                       ║
+╚═══════════════════════════════════════════════════════════════════════╝`}
+            </pre>
+          </div>
+
+          <div className="text-center mb-8">
+            <Badge className="text-sm px-4 py-1.5 border-primary bg-primary/10 text-primary font-mono" data-testid="badge-live">
+              <div className="w-2 h-2 bg-primary rounded-full mr-2 animate-pulse" />
+              ■ SYSTEM ONLINE
+            </Badge>
+          </div>
           
-          <div className="mb-6">
-            <div className="text-xs uppercase tracking-wide text-muted-foreground mb-4 font-semibold">Current Jackpot Pool</div>
-            <h2 className="text-6xl sm:text-7xl lg:text-8xl font-bold mb-2 tabular-nums tracking-tight">
-              {isJackpotLoading ? (
-                <span className="opacity-50">0.00 SOL</span>
-              ) : (
-                <span data-testid="text-jackpot-amount">{totalPool.toFixed(2)} SOL</span>
-              )}
-            </h2>
+          <div className="mb-12 border-4 border-primary bg-black p-8">
+            <div className="text-center">
+              <div className="text-xs text-primary mb-2 font-mono tracking-widest">╔═ CURRENT JACKPOT POOL ═╗</div>
+              <div className="text-6xl sm:text-7xl lg:text-8xl font-bold tabular-nums tracking-tight text-primary my-6">
+                {isJackpotLoading ? (
+                  <span className="opacity-50 animate-pulse">0.00</span>
+                ) : (
+                  <span data-testid="text-jackpot-amount">{totalPool.toFixed(2)}</span>
+                )}
+              </div>
+              <div className="text-2xl font-mono text-primary mb-2">SOL</div>
+              <div className="text-xs text-primary font-mono tracking-widest">╚═══════════════════════╝</div>
+            </div>
           </div>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-10">
             <Button
               size="lg"
-              className="text-base px-12 py-6 h-auto gap-3 font-semibold"
+              className="text-base px-12 py-6 h-auto gap-3 font-semibold font-mono bg-primary text-black hover:bg-primary/90 border-2 border-primary"
               disabled={enterMutation.isPending}
               onClick={handleEnterJackpot}
               data-testid="button-enter-jackpot"
             >
-              {enterMutation.isPending ? "Processing..." : "Enter Jackpot"}
-              <Badge variant="secondary" className="ml-2 px-3 py-0.5 text-xs font-bold">0.05 SOL</Badge>
+              {enterMutation.isPending ? "■ PROCESSING..." : "▸ ENTER JACKPOT"}
+              <Badge variant="secondary" className="ml-2 px-3 py-0.5 text-xs font-bold bg-black text-primary border border-primary">0.05 SOL</Badge>
             </Button>
           </div>
 
-          <p className="text-sm text-muted-foreground max-w-lg mx-auto leading-relaxed">
-            {enterMutation.isPending ? (
-              "Processing your x402 payment..."
-            ) : (
-              "Click to pay 0.05 SOL and enter the jackpot. Winner automatically selected every 15 minutes."
-            )}
-          </p>
+          <div className="text-center">
+            <p className="text-sm text-primary max-w-2xl mx-auto leading-relaxed font-mono border border-primary/30 bg-primary/5 p-4">
+              {enterMutation.isPending 
+                ? "> PROCESSING X402 PAYMENT PROTOCOL..."
+                : "> ENTRY: 0.05 SOL • TOKEN-GATED • AUTO-DRAW: 15 MIN • PROVABLY FAIR"
+              }
+            </p>
+          </div>
         </div>
       </section>
 
       {/* Stats Dashboard */}
-      <section className="py-16 bg-muted/30">
+      <section className="py-16 bg-black border-t-4 border-primary">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-8 font-mono text-primary text-sm">
+            ═══════════════════ SYSTEM STATUS ═══════════════════
+          </div>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
-            <div className="text-center">
-              <div className="text-xs uppercase tracking-wide text-muted-foreground mb-3 font-semibold">Total Pool</div>
-              <div className="text-3xl font-bold tabular-nums mb-1" data-testid="text-total-pool">
+            <div className="text-center border-2 border-primary bg-primary/5 p-6">
+              <div className="text-xs tracking-wide text-primary mb-3 font-bold font-mono">[ TOTAL POOL ]</div>
+              <div className="text-3xl font-bold tabular-nums mb-1 text-primary" data-testid="text-total-pool">
                 {isJackpotLoading ? (
-                  <div className="h-9 bg-muted rounded animate-pulse" />
+                  <div className="h-9 bg-primary/20 animate-pulse" />
                 ) : (
                   `${totalPool.toFixed(2)}`
                 )}
               </div>
-              <div className="text-xs text-muted-foreground font-medium">SOL</div>
+              <div className="text-xs text-primary font-medium font-mono">SOL</div>
             </div>
 
-            <div className="text-center">
-              <div className="text-xs uppercase tracking-wide text-muted-foreground mb-3 font-semibold">Total Entries</div>
-              <div className="text-3xl font-bold tabular-nums mb-1" data-testid="text-total-entries">
+            <div className="text-center border-2 border-primary bg-primary/5 p-6">
+              <div className="text-xs tracking-wide text-primary mb-3 font-bold font-mono">[ ENTRIES ]</div>
+              <div className="text-3xl font-bold tabular-nums mb-1 text-primary" data-testid="text-total-entries">
                 {isJackpotLoading ? (
-                  <div className="h-9 bg-muted rounded animate-pulse" />
+                  <div className="h-9 bg-primary/20 animate-pulse" />
                 ) : (
                   entryCount
                 )}
               </div>
-              <div className="text-xs text-muted-foreground font-medium">Participants</div>
+              <div className="text-xs text-primary font-medium font-mono">PARTICIPANTS</div>
             </div>
 
-            <div className="text-center">
-              <div className="text-xs uppercase tracking-wide text-muted-foreground mb-3 font-semibold">Win Odds</div>
-              <div className="text-3xl font-bold mb-1" data-testid="text-odds">
+            <div className="text-center border-2 border-primary bg-primary/5 p-6">
+              <div className="text-xs tracking-wide text-primary mb-3 font-bold font-mono">[ WIN ODDS ]</div>
+              <div className="text-3xl font-bold mb-1 text-primary" data-testid="text-odds">
                 {isJackpotLoading ? (
-                  <div className="h-9 bg-muted rounded animate-pulse" />
+                  <div className="h-9 bg-primary/20 animate-pulse" />
                 ) : (
                   odds
                 )}
               </div>
-              <div className="text-xs text-muted-foreground font-medium">Chance</div>
+              <div className="text-xs text-primary font-medium font-mono">CHANCE</div>
             </div>
 
-            <div className="text-center">
-              <div className="text-xs uppercase tracking-wide text-muted-foreground mb-3 font-semibold">Next Draw</div>
-              <div className="text-3xl font-bold tabular-nums mb-1" data-testid="text-time-to-draw">
+            <div className="text-center border-2 border-primary bg-primary/5 p-6">
+              <div className="text-xs tracking-wide text-primary mb-3 font-bold font-mono">[ NEXT DRAW ]</div>
+              <div className="text-3xl font-bold tabular-nums mb-1 text-primary" data-testid="text-time-to-draw">
                 {isJackpotLoading ? (
-                  <div className="h-9 bg-muted rounded animate-pulse" />
+                  <div className="h-9 bg-primary/20 animate-pulse" />
                 ) : localTimeRemaining > 0 ? (
                   formatTimeRemaining(localTimeRemaining)
                 ) : (
                   "Drawing..."
                 )}
               </div>
-              <div className="text-xs text-muted-foreground font-medium">Time Remaining</div>
+              <div className="text-xs text-primary font-medium font-mono">TIME LEFT</div>
             </div>
           </div>
         </div>
       </section>
 
       {/* Live Entries Feed */}
-      <section className="py-16 border-b">
+      <section className="py-16 bg-black border-t-4 border-primary">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mb-12">
-            <h3 className="text-2xl font-bold mb-2">Recent Entries</h3>
-            <p className="text-sm text-muted-foreground">Latest blockchain-verified jackpot entries</p>
+          <div className="mb-12 text-center">
+            <div className="font-mono text-primary text-sm mb-4">
+              ═══════════════════ RECENT ENTRIES ═══════════════════
+            </div>
+            <p className="text-xs text-primary/70 font-mono">{"> Latest blockchain-verified jackpot entries"}</p>
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {isEntriesLoading ? (
               Array.from({ length: 6 }).map((_, i) => (
-                <Card key={i} className="p-4 animate-pulse">
-                  <div className="h-4 bg-muted rounded w-3/4 mb-2" />
-                  <div className="h-3 bg-muted rounded w-1/2" />
-                </Card>
+                <div key={i} className="border-2 border-primary/30 bg-primary/5 p-4 animate-pulse">
+                  <div className="h-4 bg-primary/20 w-3/4 mb-2" />
+                  <div className="h-3 bg-primary/20 w-1/2" />
+                </div>
               ))
             ) : recentEntries && recentEntries.length > 0 ? (
               recentEntries.slice(0, 6).map((entry: any, i: number) => (
-                <Card key={i} className="p-5 hover-elevate" data-testid={`card-entry-${i}`}>
+                <div key={i} className="border-2 border-primary bg-primary/5 p-5 hover-elevate font-mono" data-testid={`card-entry-${i}`}>
                   <div className="flex items-center justify-between mb-3">
-                    <code className="text-sm font-mono font-semibold" data-testid={`text-wallet-${i}`}>
+                    <code className="text-sm text-primary font-semibold" data-testid={`text-wallet-${i}`}>
                       {entry.walletAddress?.slice(0, 6)}...{entry.walletAddress?.slice(-6)}
                     </code>
                   </div>
-                  <div className="flex items-center justify-between text-xs text-muted-foreground">
+                  <div className="flex items-center justify-between text-xs text-primary/70">
                     <span>{new Date(entry.timestamp).toLocaleTimeString()}</span>
-                    <span className="font-semibold">0.05 SOL</span>
+                    <span className="font-semibold text-primary">0.05 SOL</span>
                   </div>
-                </Card>
+                </div>
               ))
             ) : (
-              <div className="col-span-full text-center py-16 text-muted-foreground">
-                No entries yet. Be the first to enter!
+              <div className="col-span-full text-center py-16 text-primary font-mono border-2 border-primary/30 bg-primary/5">
+                {"> NO ENTRIES YET • BE THE FIRST TO ENTER"}
               </div>
             )}
           </div>
@@ -794,39 +823,39 @@ export default function Home() {
       </section>
 
       {/* Recent Winners */}
-      <section className="py-16 bg-muted/30">
+      <section className="py-16 bg-black border-t-4 border-primary">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mb-12">
-            <h3 className="text-2xl font-bold mb-2">Recent Winners</h3>
-            <p className="text-sm text-muted-foreground">Real payouts, verified on Solana</p>
+          <div className="mb-12 text-center">
+            <div className="font-mono text-primary text-sm mb-4">
+              ═══════════════════ RECENT WINNERS ═══════════════════
+            </div>
+            <p className="text-xs text-primary/70 font-mono">{"> Real payouts • Verified on Solana blockchain"}</p>
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {isWinnersLoading ? (
               Array.from({ length: 3 }).map((_, i) => (
-                <Card key={i} className="p-6 animate-pulse">
-                  <div className="h-6 bg-muted rounded w-3/4 mb-3" />
-                  <div className="h-4 bg-muted rounded w-1/2 mb-2" />
-                  <div className="h-3 bg-muted rounded w-2/3" />
-                </Card>
+                <div key={i} className="border-2 border-primary/30 bg-primary/5 p-6 animate-pulse">
+                  <div className="h-6 bg-primary/20 w-3/4 mb-3" />
+                  <div className="h-4 bg-primary/20 w-1/2 mb-2" />
+                  <div className="h-3 bg-primary/20 w-2/3" />
+                </div>
               ))
             ) : recentWinners && recentWinners.length > 0 ? (
               recentWinners.slice(0, 3).map((winner: any, i: number) => (
-                <Card key={i} className="p-6 hover-elevate" data-testid={`card-winner-${i}`}>
+                <div key={i} className="border-2 border-primary bg-primary/5 p-6 hover-elevate font-mono" data-testid={`card-winner-${i}`}>
                   <div className="flex items-center gap-2 mb-4">
-                    <div className="h-8 w-8 rounded-full bg-primary/10 flex items-center justify-center">
-                      <Trophy className="w-4 h-4 text-primary" />
-                    </div>
-                    <h4 className="font-semibold text-sm text-muted-foreground">Winner</h4>
+                    <div className="text-primary text-xl">▲</div>
+                    <h4 className="font-semibold text-sm text-primary">[ WINNER ]</h4>
                   </div>
-                  <code className="text-sm font-mono font-semibold block mb-4" data-testid={`text-winner-wallet-${i}`}>
+                  <code className="text-sm font-mono font-semibold block mb-4 text-primary" data-testid={`text-winner-wallet-${i}`}>
                     {winner.walletAddress?.slice(0, 8)}...{winner.walletAddress?.slice(-8)}
                   </code>
-                  <div className="text-3xl font-bold mb-4 tabular-nums" data-testid={`text-winner-amount-${i}`}>
+                  <div className="text-3xl font-bold mb-4 tabular-nums text-primary" data-testid={`text-winner-amount-${i}`}>
                     {parseFloat(winner.amount).toFixed(2)} SOL
                   </div>
                   <div className="flex items-center justify-between">
-                    <div className="text-xs text-muted-foreground">
+                    <div className="text-xs text-primary/70">
                       {new Date(winner.timestamp).toLocaleDateString()}
                     </div>
                     <a
@@ -836,14 +865,14 @@ export default function Home() {
                       className="text-xs text-primary hover:underline font-medium"
                       data-testid={`link-explorer-${i}`}
                     >
-                      View TX →
+                      VIEW TX →
                     </a>
                   </div>
-                </Card>
+                </div>
               ))
             ) : (
-              <div className="col-span-full text-center py-16 text-muted-foreground">
-                No winners yet. Be the first!
+              <div className="col-span-full text-center py-16 text-primary font-mono border-2 border-primary/30 bg-primary/5">
+                {"> NO WINNERS YET • BE THE FIRST"}
               </div>
             )}
           </div>
@@ -851,16 +880,16 @@ export default function Home() {
       </section>
 
       {/* Footer */}
-      <footer className="py-8 border-t">
+      <footer className="py-8 bg-black border-t-4 border-primary">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
-            <p className="text-xs text-muted-foreground">
-              x402 payments powered by{" "}
+            <p className="text-xs text-primary font-mono">
+              {"> x402 payments powered by "}
               <a 
                 href="https://x.com/PayAINetwork" 
                 target="_blank" 
                 rel="noopener noreferrer"
-                className="text-primary hover:underline font-medium"
+                className="text-primary hover:underline font-bold"
                 data-testid="link-payai-footer"
               >
                 PAYAI Network
