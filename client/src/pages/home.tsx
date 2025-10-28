@@ -615,115 +615,112 @@ export default function Home() {
       <Navigation />
 
       {/* Hero Section */}
-      <section className="relative pt-32 pb-20 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-chart-2/10 to-chart-3/10" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-primary/5 via-transparent to-transparent" />
+      <section className="relative pt-32 pb-24 overflow-hidden border-b">
+        <div className="absolute inset-0 bg-gradient-to-b from-primary/[0.03] to-transparent" />
         
-        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <Badge className="mb-8 text-sm px-4 py-1.5" variant="secondary" data-testid="badge-live">
+        <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <Badge className="mb-10 text-sm px-4 py-1.5 border shadow-sm" variant="secondary" data-testid="badge-live">
             <div className="w-2 h-2 bg-green-500 rounded-full mr-2 animate-pulse" />
             Live Now
           </Badge>
           
-          <h2 className="text-7xl sm:text-8xl lg:text-9xl font-black mb-4 tabular-nums bg-gradient-to-br from-foreground via-foreground to-foreground/60 bg-clip-text text-transparent">
-            {isJackpotLoading ? (
-              <span className="opacity-50">0.00 SOL</span>
-            ) : (
-              <span data-testid="text-jackpot-amount">{totalPool.toFixed(2)} SOL</span>
-            )}
-          </h2>
-          
-          <p className="text-lg sm:text-xl text-muted-foreground mb-10">
-            Current Jackpot Pool
-          </p>
+          <div className="mb-6">
+            <div className="text-xs uppercase tracking-wide text-muted-foreground mb-4 font-semibold">Current Jackpot Pool</div>
+            <h2 className="text-6xl sm:text-7xl lg:text-8xl font-bold mb-2 tabular-nums tracking-tight">
+              {isJackpotLoading ? (
+                <span className="opacity-50">0.00 SOL</span>
+              ) : (
+                <span data-testid="text-jackpot-amount">{totalPool.toFixed(2)} SOL</span>
+              )}
+            </h2>
+          </div>
 
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-8">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-10">
             <Button
               size="lg"
-              className="text-lg px-10 py-7 h-auto gap-3 shadow-lg hover:shadow-xl transition-all"
+              className="text-base px-12 py-6 h-auto gap-3 font-semibold"
               disabled={enterMutation.isPending}
               onClick={handleEnterJackpot}
               data-testid="button-enter-jackpot"
             >
-              <Trophy className="w-5 h-5" />
               {enterMutation.isPending ? "Processing..." : "Enter Jackpot"}
-              <Badge variant="secondary" className="ml-1 px-2.5">0.05 SOL</Badge>
+              <Badge variant="secondary" className="ml-2 px-3 py-0.5 text-xs font-bold">0.05 SOL</Badge>
             </Button>
           </div>
 
-          <p className="text-sm text-muted-foreground max-w-md mx-auto">
+          <p className="text-sm text-muted-foreground max-w-lg mx-auto leading-relaxed">
             {enterMutation.isPending ? (
               "Processing your x402 payment..."
             ) : (
-              "Instant blockchain payment • Provably fair • Auto-draw every 15 minutes"
+              "Instant blockchain payment • Provably fair • Automatic draw every 15 minutes"
             )}
           </p>
         </div>
       </section>
 
       {/* Stats Dashboard */}
-      <section className="py-12 bg-card/30">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            <Card className="p-6 text-center hover-elevate">
-              <Coins className="w-8 h-8 mx-auto mb-4 text-primary" />
-              <div className="text-4xl font-bold tabular-nums mb-2" data-testid="text-total-pool">
+      <section className="py-16 bg-muted/30">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="text-center">
+              <div className="text-xs uppercase tracking-wide text-muted-foreground mb-3 font-semibold">Total Pool</div>
+              <div className="text-3xl font-bold tabular-nums mb-1" data-testid="text-total-pool">
                 {isJackpotLoading ? (
-                  <div className="h-10 bg-muted rounded animate-pulse" />
+                  <div className="h-9 bg-muted rounded animate-pulse" />
                 ) : (
                   `${totalPool.toFixed(2)}`
                 )}
               </div>
-              <div className="text-sm text-muted-foreground">Total Pool (SOL)</div>
-            </Card>
+              <div className="text-xs text-muted-foreground font-medium">SOL</div>
+            </div>
 
-            <Card className="p-6 text-center hover-elevate">
-              <Users className="w-8 h-8 mx-auto mb-4 text-chart-2" />
-              <div className="text-4xl font-bold tabular-nums mb-2" data-testid="text-total-entries">
+            <div className="text-center">
+              <div className="text-xs uppercase tracking-wide text-muted-foreground mb-3 font-semibold">Total Entries</div>
+              <div className="text-3xl font-bold tabular-nums mb-1" data-testid="text-total-entries">
                 {isJackpotLoading ? (
-                  <div className="h-10 bg-muted rounded animate-pulse" />
+                  <div className="h-9 bg-muted rounded animate-pulse" />
                 ) : (
                   entryCount
                 )}
               </div>
-              <div className="text-sm text-muted-foreground">Total Entries</div>
-            </Card>
+              <div className="text-xs text-muted-foreground font-medium">Participants</div>
+            </div>
 
-            <Card className="p-6 text-center hover-elevate">
-              <TrendingUp className="w-8 h-8 mx-auto mb-4 text-chart-3" />
-              <div className="text-4xl font-bold mb-2" data-testid="text-odds">
+            <div className="text-center">
+              <div className="text-xs uppercase tracking-wide text-muted-foreground mb-3 font-semibold">Win Odds</div>
+              <div className="text-3xl font-bold mb-1" data-testid="text-odds">
                 {isJackpotLoading ? (
-                  <div className="h-10 bg-muted rounded animate-pulse" />
+                  <div className="h-9 bg-muted rounded animate-pulse" />
                 ) : (
                   odds
                 )}
               </div>
-              <div className="text-sm text-muted-foreground">Odds to Win</div>
-            </Card>
+              <div className="text-xs text-muted-foreground font-medium">Chance</div>
+            </div>
 
-            <Card className="p-6 text-center hover-elevate">
-              <Clock className="w-8 h-8 mx-auto mb-4 text-chart-4" />
-              <div className="text-4xl font-bold tabular-nums mb-2" data-testid="text-time-to-draw">
+            <div className="text-center">
+              <div className="text-xs uppercase tracking-wide text-muted-foreground mb-3 font-semibold">Next Draw</div>
+              <div className="text-3xl font-bold tabular-nums mb-1" data-testid="text-time-to-draw">
                 {isJackpotLoading ? (
-                  <div className="h-10 bg-muted rounded animate-pulse" />
+                  <div className="h-9 bg-muted rounded animate-pulse" />
                 ) : timeRemaining > 0 ? (
                   formatTimeRemaining(timeRemaining)
                 ) : (
                   "Drawing..."
                 )}
               </div>
-              <div className="text-sm text-muted-foreground">Next Auto-Draw</div>
-            </Card>
+              <div className="text-xs text-muted-foreground font-medium">Time Remaining</div>
+            </div>
           </div>
         </div>
       </section>
 
       {/* Live Entries Feed */}
-      <section className="py-12">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-8">
-            <h3 className="text-3xl font-bold mb-2">Recent Entries</h3>
-            <p className="text-muted-foreground">Latest blockchain-verified jackpot entries</p>
+      <section className="py-16 border-b">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="mb-12">
+            <h3 className="text-2xl font-bold mb-2">Recent Entries</h3>
+            <p className="text-sm text-muted-foreground">Latest blockchain-verified jackpot entries</p>
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -736,22 +733,20 @@ export default function Home() {
               ))
             ) : recentEntries && recentEntries.length > 0 ? (
               recentEntries.slice(0, 6).map((entry: any, i: number) => (
-                <Card key={i} className="p-4 backdrop-blur-sm bg-card/50 hover-elevate" data-testid={`card-entry-${i}`}>
-                  <div className="flex items-center justify-between mb-2">
-                    <code className="text-sm font-mono text-foreground" data-testid={`text-wallet-${i}`}>
-                      {entry.walletAddress?.slice(0, 4)}...{entry.walletAddress?.slice(-4)}
+                <Card key={i} className="p-5 hover-elevate" data-testid={`card-entry-${i}`}>
+                  <div className="flex items-center justify-between mb-3">
+                    <code className="text-sm font-mono font-semibold" data-testid={`text-wallet-${i}`}>
+                      {entry.walletAddress?.slice(0, 6)}...{entry.walletAddress?.slice(-6)}
                     </code>
-                    <Badge variant="secondary" className="text-xs">Entry #{i + 1}</Badge>
                   </div>
-                  <div className="text-xs text-muted-foreground flex items-center gap-2">
+                  <div className="flex items-center justify-between text-xs text-muted-foreground">
                     <span>{new Date(entry.timestamp).toLocaleTimeString()}</span>
-                    <span>•</span>
-                    <span>0.05 SOL</span>
+                    <span className="font-semibold">0.05 SOL</span>
                   </div>
                 </Card>
               ))
             ) : (
-              <div className="col-span-full text-center py-12 text-muted-foreground">
+              <div className="col-span-full text-center py-16 text-muted-foreground">
                 No entries yet. Be the first to enter!
               </div>
             )}
@@ -760,11 +755,11 @@ export default function Home() {
       </section>
 
       {/* Recent Winners */}
-      <section className="py-12 bg-card/30">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-8">
-            <h3 className="text-3xl font-bold mb-2">Recent Winners</h3>
-            <p className="text-muted-foreground">Real payouts, verified on Solana</p>
+      <section className="py-16 bg-muted/30">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="mb-12">
+            <h3 className="text-2xl font-bold mb-2">Recent Winners</h3>
+            <p className="text-sm text-muted-foreground">Real payouts, verified on Solana</p>
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -780,31 +775,35 @@ export default function Home() {
               recentWinners.slice(0, 3).map((winner: any, i: number) => (
                 <Card key={i} className="p-6 hover-elevate" data-testid={`card-winner-${i}`}>
                   <div className="flex items-center gap-2 mb-4">
-                    <Trophy className="w-6 h-6 text-chart-4" />
-                    <h4 className="font-bold text-lg">Winner</h4>
+                    <div className="h-8 w-8 rounded-full bg-primary/10 flex items-center justify-center">
+                      <Trophy className="w-4 h-4 text-primary" />
+                    </div>
+                    <h4 className="font-semibold text-sm text-muted-foreground">Winner</h4>
                   </div>
-                  <code className="text-sm font-mono block mb-3" data-testid={`text-winner-wallet-${i}`}>
-                    {winner.walletAddress?.slice(0, 6)}...{winner.walletAddress?.slice(-6)}
+                  <code className="text-sm font-mono font-semibold block mb-4" data-testid={`text-winner-wallet-${i}`}>
+                    {winner.walletAddress?.slice(0, 8)}...{winner.walletAddress?.slice(-8)}
                   </code>
-                  <div className="text-2xl font-bold mb-3 tabular-nums text-primary" data-testid={`text-winner-amount-${i}`}>
+                  <div className="text-3xl font-bold mb-4 tabular-nums" data-testid={`text-winner-amount-${i}`}>
                     {parseFloat(winner.amount).toFixed(2)} SOL
                   </div>
-                  <div className="text-xs text-muted-foreground mb-3">
-                    {new Date(winner.timestamp).toLocaleDateString()}
+                  <div className="flex items-center justify-between">
+                    <div className="text-xs text-muted-foreground">
+                      {new Date(winner.timestamp).toLocaleDateString()}
+                    </div>
+                    <a
+                      href={`https://solscan.io/tx/${winner.transactionSignature}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-xs text-primary hover:underline font-medium"
+                      data-testid={`link-explorer-${i}`}
+                    >
+                      View TX →
+                    </a>
                   </div>
-                  <a
-                    href={`https://solscan.io/tx/${winner.transactionSignature}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-sm text-primary hover:underline"
-                    data-testid={`link-explorer-${i}`}
-                  >
-                    View on Solscan →
-                  </a>
                 </Card>
               ))
             ) : (
-              <div className="col-span-full text-center py-12 text-muted-foreground">
+              <div className="col-span-full text-center py-16 text-muted-foreground">
                 No winners yet. Be the first!
               </div>
             )}
