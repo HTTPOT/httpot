@@ -294,7 +294,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
             amount: "0.05",
             currency: "SOL",
             chain: "solana",
-            network: SOLANA_NETWORK.includes('devnet') ? 'devnet' : 'mainnet-beta',
+            network: SOLANA_NETWORK.includes('devnet') ? 'Devnet' : 'Mainnet',
             protocol: "x402",
           },
         });
