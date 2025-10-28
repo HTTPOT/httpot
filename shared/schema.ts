@@ -58,3 +58,17 @@ export const insertWinnerSchema = createInsertSchema(winners).omit({
 
 export type InsertWinner = z.infer<typeof insertWinnerSchema>;
 export type Winner = typeof winners.$inferSelect;
+
+// Used transaction signatures (prevent replay attacks across all rounds)
+export const usedSignatures = pgTable("used_signatures", {
+  signature: text("signature").primaryKey(),
+  usedAt: timestamp("used_at").notNull().defaultNow(),
+  roundId: varchar("round_id").notNull(),
+});
+
+export const insertUsedSignatureSchema = createInsertSchema(usedSignatures).omit({
+  usedAt: true,
+});
+
+export type InsertUsedSignature = z.infer<typeof insertUsedSignatureSchema>;
+export type UsedSignature = typeof usedSignatures.$inferSelect;

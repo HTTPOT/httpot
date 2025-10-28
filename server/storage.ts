@@ -1,5 +1,7 @@
-import { type Entry, type InsertEntry, type Round, type InsertRound, type Winner, type InsertWinner } from "@shared/schema";
+import { type Entry, type InsertEntry, type Round, type InsertRound, type Winner, type InsertWinner, entries, rounds, winners, usedSignatures } from "@shared/schema";
 import { randomUUID } from "crypto";
+import { db } from "./db";
+import { eq, desc } from "drizzle-orm";
 
 export interface IStorage {
   // Entry operations
@@ -19,88 +21,82 @@ export interface IStorage {
   getRecentWinners(limit?: number): Promise<Winner[]>;
 }
 
-export class MemStorage implements IStorage {
-  private entries: Map<string, Entry>;
-  private rounds: Map<string, Round>;
-  private winners: Map<string, Winner>;
-  private usedSignatures: Set<string>; // Track used transaction signatures to prevent replay attacks
-
-  constructor() {
-    this.entries = new Map();
-    this.rounds = new Map();
-    this.winners = new Map();
-    this.usedSignatures = new Set();
-    
-    // Create initial round
-    const initialRound: Round = {
-      id: randomUUID(),
-      totalPool: "0",
-      entryCount: 0,
-      status: "active",
-      winnerAddress: null,
-      winnerTransactionSignature: null,
-      createdAt: new Date(),
-      completedAt: null,
-    };
-    this.rounds.set(initialRound.id, initialRound);
-  }
-
+export class DatabaseStorage implements IStorage {
   async createEntry(insertEntry: InsertEntry): Promise<Entry> {
     const id = randomUUID();
-    const entry: Entry = {
-      ...insertEntry,
-      id,
-      timestamp: new Date(),
-    };
-    this.entries.set(id, entry);
+    const [entry] = await db
+      .insert(entries)
+      .values({
+        ...insertEntry,
+        id,
+      })
+      .returning();
     
     // Mark transaction signature as used to prevent replay attacks
-    this.usedSignatures.add(insertEntry.transactionSignature);
+    await db
+      .insert(usedSignatures)
+      .values({
+        signature: insertEntry.transactionSignature,
+        roundId: insertEntry.roundId,
+      })
+      .onConflictDoNothing();
     
     return entry;
   }
 
   async isTransactionSignatureUsed(signature: string): Promise<boolean> {
-    return this.usedSignatures.has(signature);
+    const [result] = await db
+      .select()
+      .from(usedSignatures)
+      .where(eq(usedSignatures.signature, signature))
+      .limit(1);
+    return !!result;
   }
 
   async getEntriesByRound(roundId: string): Promise<Entry[]> {
-    return Array.from(this.entries.values())
-      .filter((entry) => entry.roundId === roundId)
-      .sort((a, b) => b.timestamp.getTime() - a.timestamp.getTime());
+    return await db
+      .select()
+      .from(entries)
+      .where(eq(entries.roundId, roundId))
+      .orderBy(desc(entries.timestamp));
   }
 
   async getRecentEntries(limit: number = 10): Promise<Entry[]> {
-    return Array.from(this.entries.values())
-      .sort((a, b) => b.timestamp.getTime() - a.timestamp.getTime())
-      .slice(0, limit);
+    return await db
+      .select()
+      .from(entries)
+      .orderBy(desc(entries.timestamp))
+      .limit(limit);
   }
 
   async getCurrentRound(): Promise<Round | undefined> {
-    return Array.from(this.rounds.values()).find(
-      (round) => round.status === "active"
-    );
+    const [round] = await db
+      .select()
+      .from(rounds)
+      .where(eq(rounds.status, "active"))
+      .limit(1);
+    return round || undefined;
   }
 
   async createRound(insertRound: InsertRound): Promise<Round> {
     const id = randomUUID();
-    const round: Round = {
-      ...insertRound,
-      id,
-      createdAt: new Date(),
-      completedAt: null,
-    };
-    this.rounds.set(id, round);
+    const [round] = await db
+      .insert(rounds)
+      .values({
+        ...insertRound,
+        id,
+      })
+      .returning();
     return round;
   }
 
   async updateRound(id: string, updates: Partial<Round>): Promise<Round | undefined> {
-    const round = this.rounds.get(id);
-    if (!round) return undefined;
-    
-    const updatedRound = { ...round, ...updates };
-    this.rounds.set(id, updatedRound);
-    return updatedRound;
+    const [round] = await db
+      .update(rounds)
+      .set(updates)
+      .where(eq(rounds.id, id))
+      .returning();
+    return round || undefined;
   }
 
   async completeRound(id: string, winnerAddress: string | null, transactionSignature: string | null): Promise<Round | undefined> {
@@ -114,20 +110,23 @@ export class MemStorage implements IStorage {
 
   async createWinner(insertWinner: InsertWinner): Promise<Winner> {
     const id = randomUUID();
-    const winner: Winner = {
-      ...insertWinner,
-      id,
-      timestamp: new Date(),
-    };
-    this.winners.set(id, winner);
+    const [winner] = await db
+      .insert(winners)
+      .values({
+        ...insertWinner,
+        id,
+      })
+      .returning();
     return winner;
   }
 
   async getRecentWinners(limit: number = 10): Promise<Winner[]> {
-    return Array.from(this.winners.values())
-      .sort((a, b) => b.timestamp.getTime() - a.timestamp.getTime())
-      .slice(0, limit);
+    return await db
+      .select()
+      .from(winners)
+      .orderBy(desc(winners.timestamp))
+      .limit(limit);
   }
 }
 
-export const storage = new MemStorage();
+export const storage = new DatabaseStorage();

@@ -165,6 +165,30 @@ async function checkAndDrawWinner() {
   }
 }
 
+// Initialize database: Ensure initial round exists
+async function initializeDatabase() {
+  try {
+    const currentRound = await storage.getCurrentRound();
+    if (!currentRound) {
+      console.log('[INIT] No active round found, creating initial round...');
+      await storage.createRound({
+        totalPool: "0",
+        entryCount: 0,
+        status: "active",
+      });
+      console.log('[INIT] Initial round created');
+    } else {
+      console.log(`[INIT] Active round found: ${currentRound.id} (${currentRound.entryCount} entries, ${currentRound.totalPool} SOL)`);
+    }
+  } catch (error) {
+    console.error('[INIT] Failed to initialize database:', error);
+    throw error;
+  }
+}
+
+// Initialize on startup
+await initializeDatabase();
+
 // Start auto-draw timer (check every minute)
 setInterval(checkAndDrawWinner, 60 * 1000);
 
