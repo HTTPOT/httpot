@@ -285,9 +285,24 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen bg-background">
-      {/* x402 Payment Modal */}
-      <Dialog open={showPaymentModal} onOpenChange={setShowPaymentModal}>
+    <div className="min-h-screen bg-black p-4 sm:p-8">
+      <div className="max-w-7xl mx-auto border-4 border-white bg-black min-h-[calc(100vh-2rem)] sm:min-h-[calc(100vh-4rem)]">
+        {/* Terminal Header Bar */}
+        <div className="border-b-4 border-white bg-white text-black px-4 py-2 font-mono text-xs flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <div className="flex gap-1">
+              <div className="w-3 h-3 bg-black border border-black"></div>
+              <div className="w-3 h-3 bg-black border border-black"></div>
+              <div className="w-3 h-3 bg-black border border-black"></div>
+            </div>
+            <span className="font-bold">HTTPOT TERMINAL v1.0</span>
+          </div>
+          <span>MAINNET</span>
+        </div>
+
+        <div className="bg-background">
+          {/* x402 Payment Modal */}
+          <Dialog open={showPaymentModal} onOpenChange={setShowPaymentModal}>
         <DialogContent className="sm:max-w-[480px]" data-testid="dialog-payment">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
@@ -894,6 +909,8 @@ export default function Home() {
         </div>
       </footer>
 
+        </div>
+      </div>
     </div>
   );
 }
