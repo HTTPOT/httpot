@@ -31,20 +31,86 @@ export default function HowItWorks() {
           {/* Sidebar TOC */}
           <aside className="hidden lg:block w-64 flex-shrink-0">
             <div className="sticky top-20">
-              <h3 className="text-sm font-semibold mb-4">On this page</h3>
-              <nav className="space-y-2 text-sm">
-                <a href="#overview" className="block text-muted-foreground hover:text-foreground">Overview</a>
-                <a href="#x402-protocol" className="block text-muted-foreground hover:text-foreground">x402 Payment Protocol</a>
-                <a href="#entry-process" className="block text-muted-foreground hover:text-foreground pl-3">Entry Process</a>
-                <a href="#verification" className="block text-muted-foreground hover:text-foreground">Blockchain Verification</a>
-                <a href="#security" className="block text-muted-foreground hover:text-foreground pl-3">Security Features</a>
-                <a href="#native-sol" className="block text-muted-foreground hover:text-foreground pl-3">Native SOL Requirement</a>
-                <a href="#winner-selection" className="block text-muted-foreground hover:text-foreground">Winner Selection</a>
-                <a href="#randomness" className="block text-muted-foreground hover:text-foreground pl-3">Provably Fair Randomness</a>
-                <a href="#auto-draw" className="block text-muted-foreground hover:text-foreground pl-3">Auto-Draw System</a>
-                <a href="#payouts" className="block text-muted-foreground hover:text-foreground">Payouts</a>
-                <a href="#database" className="block text-muted-foreground hover:text-foreground">Database Architecture</a>
-                <a href="#technical" className="block text-muted-foreground hover:text-foreground">Technical Details</a>
+              <h3 className="text-sm font-semibold mb-4 text-foreground">On this page</h3>
+              <nav className="space-y-1 text-sm border-l border-border">
+                <a 
+                  href="#overview" 
+                  className="block py-1.5 px-4 -ml-px border-l-2 border-transparent text-muted-foreground hover:text-foreground hover:border-muted-foreground transition-colors"
+                >
+                  Overview
+                </a>
+                
+                <a 
+                  href="#x402-protocol" 
+                  className="block py-1.5 px-4 -ml-px border-l-2 border-transparent text-muted-foreground hover:text-foreground hover:border-muted-foreground transition-colors"
+                >
+                  x402 Payment Protocol
+                </a>
+                <a 
+                  href="#entry-process" 
+                  className="block py-1 pl-8 pr-4 text-muted-foreground/80 hover:text-foreground transition-colors"
+                >
+                  Entry Process
+                </a>
+                
+                <a 
+                  href="#verification" 
+                  className="block py-1.5 px-4 -ml-px border-l-2 border-transparent text-muted-foreground hover:text-foreground hover:border-muted-foreground transition-colors"
+                >
+                  Blockchain Verification
+                </a>
+                <a 
+                  href="#security" 
+                  className="block py-1 pl-8 pr-4 text-muted-foreground/80 hover:text-foreground transition-colors"
+                >
+                  Security Features
+                </a>
+                <a 
+                  href="#native-sol" 
+                  className="block py-1 pl-8 pr-4 text-muted-foreground/80 hover:text-foreground transition-colors"
+                >
+                  Native SOL Requirement
+                </a>
+                
+                <a 
+                  href="#winner-selection" 
+                  className="block py-1.5 px-4 -ml-px border-l-2 border-transparent text-muted-foreground hover:text-foreground hover:border-muted-foreground transition-colors"
+                >
+                  Winner Selection
+                </a>
+                <a 
+                  href="#randomness" 
+                  className="block py-1 pl-8 pr-4 text-muted-foreground/80 hover:text-foreground transition-colors"
+                >
+                  Provably Fair Randomness
+                </a>
+                <a 
+                  href="#auto-draw" 
+                  className="block py-1 pl-8 pr-4 text-muted-foreground/80 hover:text-foreground transition-colors"
+                >
+                  Auto-Draw System
+                </a>
+                
+                <a 
+                  href="#payouts" 
+                  className="block py-1.5 px-4 -ml-px border-l-2 border-transparent text-muted-foreground hover:text-foreground hover:border-muted-foreground transition-colors"
+                >
+                  Payouts
+                </a>
+                
+                <a 
+                  href="#database" 
+                  className="block py-1.5 px-4 -ml-px border-l-2 border-transparent text-muted-foreground hover:text-foreground hover:border-muted-foreground transition-colors"
+                >
+                  Database Architecture
+                </a>
+                
+                <a 
+                  href="#technical" 
+                  className="block py-1.5 px-4 -ml-px border-l-2 border-transparent text-muted-foreground hover:text-foreground hover:border-muted-foreground transition-colors"
+                >
+                  Technical Details
+                </a>
               </nav>
             </div>
           </aside>
