@@ -358,6 +358,19 @@ export default function Home() {
               </div>
             </div>
 
+            {/* Important Disclaimer */}
+            <div className="bg-destructive/5 border border-destructive/20 rounded-lg p-4">
+              <div className="flex items-start gap-2">
+                <AlertCircle className="w-5 h-5 text-destructive mt-0.5 flex-shrink-0" />
+                <div className="space-y-1 text-sm">
+                  <p className="font-semibold text-destructive">Important Warning</p>
+                  <p className="text-muted-foreground">
+                    If you send payment without holding the required tokens, your entry will be <span className="font-semibold text-foreground">rejected</span> and your <span className="font-semibold text-foreground">0.05 SOL will be added to the jackpot pool</span>. Verify your token balance before sending payment.
+                  </p>
+                </div>
+              </div>
+            </div>
+
             {/* Instructions */}
             <div className="bg-muted/50 rounded-lg p-4 space-y-2">
               <div className="flex items-start gap-2">

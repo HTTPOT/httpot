@@ -1,4 +1,4 @@
-import { Shield, Zap, CheckCircle2, Clock, Coins, Lock, Database, Code2, ChevronRight } from "lucide-react";
+import { Shield, Zap, CheckCircle2, Clock, Coins, Lock, Database, Code2, ChevronRight, AlertCircle } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Navigation } from "@/components/navigation";
@@ -389,6 +389,15 @@ export default function HowItWorks() {
                               <span>Token check happens on-chain using Solana's SPL token program</span>
                             </div>
                           </div>
+                        </div>
+                        <div className="border-t border-destructive/20 pt-3 mt-3 bg-destructive/5 rounded-lg p-3">
+                          <p className="font-semibold mb-2 text-destructive flex items-center gap-2">
+                            <AlertCircle className="w-4 h-4" />
+                            Important Warning
+                          </p>
+                          <p className="text-sm text-muted-foreground">
+                            If you send 0.05 SOL without holding the required 500,000 $HTTPOT tokens, your entry will be <strong>rejected</strong> and your <strong>funds will be added to the jackpot pool</strong>. Always verify your token balance before sending payment.
+                          </p>
                         </div>
                       </div>
                     </div>
