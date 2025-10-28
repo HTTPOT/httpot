@@ -33,6 +33,7 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
 ██║  ██║   ██║      ██║   ██║     ╚██████╔╝   ██║   
 ╚═╝  ╚═╝   ╚═╝      ╚═╝   ╚═╝      ╚═════╝    ╚═╝   
 `}</pre>
+        <p className="text-xs text-white/70 font-mono mt-4 tracking-wide">THE FIRST x402 JACKPOT VIA PAYAI FACILITATOR</p>
       </div>
 
       <div className="w-full max-w-md">
