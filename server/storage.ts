@@ -62,9 +62,17 @@ export class DatabaseStorage implements IStorage {
   }
 
   async getRecentEntries(limit: number = 10): Promise<Entry[]> {
+    // Get current active round
+    const currentRound = await this.getCurrentRound();
+    if (!currentRound) {
+      return [];
+    }
+    
+    // Only return entries from the current round (resets after each draw)
     return await db
       .select()
       .from(entries)
+      .where(eq(entries.roundId, currentRound.id))
       .orderBy(desc(entries.timestamp))
       .limit(limit);
   }
