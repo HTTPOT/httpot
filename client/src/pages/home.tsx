@@ -656,10 +656,10 @@ export default function Home() {
       )}
 
       {/* Hero Section */}
-      <section className="relative pt-10 pb-16 overflow-hidden bg-black">
+      <section className="relative pt-4 pb-8 overflow-hidden bg-black">
         <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* ASCII Art Header */}
-          <div className="mb-8 text-center">
+          <div className="mb-4 text-center">
             <pre className="font-mono text-white leading-tight text-sm inline-block">{`
 ██╗  ██╗████████╗████████╗██████╗  ██████╗ ████████╗
 ██║  ██║╚══██╔══╝╚══██╔══╝██╔══██╗██╔═══██╗╚══██╔══╝
@@ -668,32 +668,32 @@ export default function Home() {
 ██║  ██║   ██║      ██║   ██║     ╚██████╔╝   ██║   
 ╚═╝  ╚═╝   ╚═╝      ╚═╝   ╚═╝      ╚═════╝    ╚═╝   
 `}</pre>
-            <p className="text-xs text-white/70 font-mono mt-3 tracking-wide">FIRST x402 LOTTERY ON SOLANA VIA PAYAI</p>
+            <p className="text-xs text-white/70 font-mono mt-2 tracking-wide">FIRST x402 LOTTERY ON SOLANA VIA PAYAI</p>
           </div>
 
-          <div className="text-center mb-8">
+          <div className="text-center mb-4">
             <Badge className="text-sm px-4 py-1.5 border-white bg-white/10 text-white font-mono" data-testid="badge-live">
               <div className="w-2 h-2 bg-white rounded-full mr-2 animate-pulse" />
               ■ SYSTEM ONLINE
             </Badge>
           </div>
           
-          <div className="mb-8 border-4 border-white bg-black p-6">
+          <div className="mb-4 border-4 border-white bg-black p-4">
             <div className="text-center">
-              <div className="text-xs text-white mb-2 font-mono tracking-widest">╔═ CURRENT JACKPOT POOL ═╗</div>
-              <div className="text-6xl sm:text-7xl lg:text-8xl font-bold tabular-nums tracking-tight text-white my-6">
+              <div className="text-xs text-white mb-1 font-mono tracking-widest">╔═ CURRENT JACKPOT POOL ═╗</div>
+              <div className="text-5xl sm:text-6xl lg:text-7xl font-bold tabular-nums tracking-tight text-white my-4">
                 {isJackpotLoading ? (
                   <span className="opacity-50 animate-pulse">0.00</span>
                 ) : (
                   <span data-testid="text-jackpot-amount">{totalPool.toFixed(2)}</span>
                 )}
               </div>
-              <div className="text-2xl font-mono text-white mb-2">SOL</div>
+              <div className="text-xl font-mono text-white mb-1">SOL</div>
               <div className="text-xs text-white font-mono tracking-widest">╚═══════════════════════╝</div>
             </div>
           </div>
 
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-4">
             <Button
               size="lg"
               className="text-base px-12 py-6 h-auto gap-3 font-semibold font-mono bg-white text-black hover:bg-white/90 border-2 border-white"
@@ -707,7 +707,7 @@ export default function Home() {
           </div>
 
           <div className="text-center">
-            <p className="text-sm text-white max-w-2xl mx-auto leading-relaxed font-mono border border-white/30 bg-white/5 p-4">
+            <p className="text-xs sm:text-sm text-white max-w-2xl mx-auto leading-relaxed font-mono border border-white/30 bg-white/5 p-3">
               {enterMutation.isPending 
                 ? "> PROCESSING X402 PAYMENT PROTOCOL..."
                 : "> ENTRY: 0.05 SOL • TOKEN-GATED • AUTO-DRAW: 15 MIN • PROVABLY FAIR"
