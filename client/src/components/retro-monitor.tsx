@@ -4,20 +4,32 @@ interface RetroMonitorProps {
 
 export function RetroMonitor({ children }: RetroMonitorProps) {
   return (
-    <div className="fixed inset-0 p-4 sm:p-8 bg-gradient-to-br from-slate-300 via-slate-200 to-slate-300">
-      {/* Single monitor frame with scrollable content */}
+    <div 
+      className="fixed inset-0 overflow-hidden"
+      style={{
+        background: 'linear-gradient(145deg, #f5f5dc 0%, #e8e8d0 50%, #d5d5c0 100%)',
+      }}
+    >
+      {/* Vintage computer monitor bezel/frame */}
       <div 
-        className="w-full h-full rounded-lg shadow-2xl p-6 sm:p-10 overflow-hidden"
+        className="absolute inset-4 sm:inset-8 rounded-xl overflow-hidden"
         style={{
-          background: 'linear-gradient(145deg, #f5f5dc 0%, #e8e8d0 50%, #d5d5c0 100%)',
-          boxShadow: 'inset 0 2px 8px rgba(0,0,0,0.15), 0 8px 32px rgba(0,0,0,0.3)',
+          boxShadow: 'inset 0 4px 12px rgba(0,0,0,0.2), 0 8px 32px rgba(0,0,0,0.4)',
+          background: '#2a2a2a',
         }}
       >
-        <div 
-          className="w-full h-full overflow-y-auto overflow-x-hidden"
-          data-testid="monitor-screen"
-        >
-          {children}
+        {/* Inner dark bezel */}
+        <div className="absolute inset-2 rounded-lg overflow-hidden bg-black">
+          {/* Screen with subtle CRT glow */}
+          <div 
+            className="w-full h-full overflow-y-auto overflow-x-hidden"
+            data-testid="monitor-screen"
+            style={{
+              boxShadow: 'inset 0 0 60px rgba(100,255,100,0.05)',
+            }}
+          >
+            {children}
+          </div>
         </div>
       </div>
     </div>

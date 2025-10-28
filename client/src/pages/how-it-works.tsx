@@ -8,53 +8,47 @@ export default function HowItWorks() {
   const [location] = useLocation();
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-gray-700 via-gray-600 to-gray-700 p-4 sm:p-8 lg:p-12">
-      {/* Old White Computer Frame */}
-      <div className="max-w-7xl mx-auto bg-gradient-to-b from-gray-100 via-gray-50 to-gray-200 rounded-2xl p-8 shadow-2xl border-4 border-gray-300">
-        {/* Computer Screen Bezel */}
-        <div className="bg-gray-800 rounded-xl p-2 shadow-inner">
-          {/* Screen Container - Fixed Height */}
-          <div className="bg-black rounded-lg overflow-hidden shadow-[inset_0_0_60px_rgba(255,255,255,0.1)] h-[calc(100vh-12rem)] flex flex-col">
-            {/* Terminal Title Bar with Navigation */}
-            <div className="bg-gray-800 px-4 py-2 font-mono text-xs text-white flex items-center justify-between border-b border-gray-700 flex-shrink-0">
-              <div className="flex items-center gap-3">
-                <div className="flex gap-1.5">
-                  <div className="w-3 h-3 rounded-full bg-red-500"></div>
-                  <div className="w-3 h-3 rounded-full bg-yellow-500"></div>
-                  <div className="w-3 h-3 rounded-full bg-green-500"></div>
-                </div>
-                <span className="font-bold">HTTPOT@MAINNET:~$</span>
-              </div>
-              
-              {/* Navigation Buttons */}
-              <div className="flex items-center gap-2">
-                <Button 
-                  asChild
-                  variant={location === "/" ? "secondary" : "ghost"} 
-                  size="sm"
-                  className="h-7 font-mono text-xs"
-                  data-testid="button-nav-home"
-                >
-                  <Link href="/">{location === "/" ? "► HOME" : "HOME"}</Link>
-                </Button>
-                <Button 
-                  asChild
-                  variant={location === "/how-it-works" ? "secondary" : "ghost"}
-                  size="sm"
-                  className="h-7 font-mono text-xs"
-                  data-testid="button-nav-how-it-works"
-                >
-                  <Link href="/how-it-works">{location === "/how-it-works" ? "► HOW IT WORKS" : "HOW IT WORKS"}</Link>
-                </Button>
-                <Badge variant="secondary" className="h-7 gap-1 px-2 font-mono text-xs" data-testid="badge-x402-protocol">
-                  <CreditCard className="w-3 h-3" />
-                  x402
-                </Badge>
-              </div>
-            </div>
+    <div className="min-h-screen bg-black">
+      {/* Terminal Title Bar with Navigation */}
+      <div className="bg-gray-800 px-4 py-2 font-mono text-xs text-white flex items-center justify-between border-b border-gray-700 sticky top-0 z-10">
+        <div className="flex items-center gap-3">
+          <div className="flex gap-1.5">
+            <div className="w-3 h-3 rounded-full bg-red-500"></div>
+            <div className="w-3 h-3 rounded-full bg-yellow-500"></div>
+            <div className="w-3 h-3 rounded-full bg-green-500"></div>
+          </div>
+          <span className="font-bold">HTTPOT@MAINNET:~$</span>
+        </div>
+        
+        {/* Navigation Buttons */}
+        <div className="flex items-center gap-2">
+          <Button 
+            asChild
+            variant={location === "/" ? "secondary" : "ghost"} 
+            size="sm"
+            className="h-7 font-mono text-xs"
+            data-testid="button-nav-home"
+          >
+            <Link href="/">{location === "/" ? "► HOME" : "HOME"}</Link>
+          </Button>
+          <Button 
+            asChild
+            variant={location === "/how-it-works" ? "secondary" : "ghost"}
+            size="sm"
+            className="h-7 font-mono text-xs"
+            data-testid="button-nav-how-it-works"
+          >
+            <Link href="/how-it-works">{location === "/how-it-works" ? "► HOW IT WORKS" : "HOW IT WORKS"}</Link>
+          </Button>
+          <Badge variant="secondary" className="h-7 gap-1 px-2 font-mono text-xs" data-testid="badge-x402-protocol">
+            <CreditCard className="w-3 h-3" />
+            x402
+          </Badge>
+        </div>
+      </div>
 
-            {/* Scrollable Content Area */}
-            <div className="bg-black overflow-y-auto flex-1">
+      {/* Scrollable Content Area */}
+      <div className="bg-black overflow-y-auto flex-1">
       
       {/* Hero Section */}
       <section className="relative pt-20 pb-12 border-b">
@@ -771,9 +765,6 @@ const signature = await sendAndConfirmTransaction(
           </main>
         </div>
       </div>
-            </div>
-          </div>
-        </div>
       </div>
     </div>
   );

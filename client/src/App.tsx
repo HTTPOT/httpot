@@ -14,7 +14,8 @@ function Router() {
   return (
     <Switch>
       <Route path="/" component={Home} />
-      <Route path="/how-it-works" component={HowItWorks} />
+      {/* Temporarily disabled while fixing structure */}
+      {/* <Route path="/how-it-works" component={HowItWorks} /> */}
       <Route component={NotFound} />
     </Switch>
   );
