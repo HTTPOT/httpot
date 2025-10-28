@@ -659,13 +659,13 @@ export default function Home() {
         <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* ASCII Art Header */}
           <div className="mb-12 text-center">
-            <pre className="font-mono text-primary leading-tight text-lg inline-block">{`██╗  ██╗████████╗████████╗██████╗  ██████╗ ████████╗
+            <pre className="font-mono text-primary leading-tight text-xs inline-block">{`██╗  ██╗████████╗████████╗██████╗  ██████╗ ████████╗
 ██║  ██║╚══██╔══╝╚══██╔══╝██╔══██╗██╔═══██╗╚══██╔══╝
 ███████║   ██║      ██║   ██████╔╝██║   ██║   ██║   
 ██╔══██║   ██║      ██║   ██╔═══╝ ██║   ██║   ██║   
 ██║  ██║   ██║      ██║   ██║     ╚██████╔╝   ██║   
 ╚═╝  ╚═╝   ╚═╝      ╚═╝   ╚═╝      ╚═════╝    ╚═╝`}</pre>
-            <p className="text-sm text-primary/70 font-mono mt-6 tracking-wide">FIRST x402 LOTTERY ON SOLANA VIA PAYAI</p>
+            <p className="text-xs text-primary/70 font-mono mt-4 tracking-wide">FIRST x402 LOTTERY ON SOLANA VIA PAYAI</p>
           </div>
 
           <div className="text-center mb-8">
