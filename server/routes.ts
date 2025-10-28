@@ -12,6 +12,7 @@ import {
   Transaction,
   sendAndConfirmTransaction
 } from "@solana/web3.js";
+import { getAccount, getAssociatedTokenAddress } from "@solana/spl-token";
 
 // Initialize Solana connection (using devnet for testing, switch to mainnet-beta for production)
 const SOLANA_NETWORK = process.env.SOLANA_NETWORK || "https://api.devnet.solana.com";
@@ -59,6 +60,10 @@ if (process.env.JACKPOT_POOL_SECRET_KEY) {
 
 const JACKPOT_WALLET_ADDRESS = jackpotPoolKeypair.publicKey.toBase58();
 
+// SPL Token gating configuration
+const REQUIRED_SPL_TOKEN_MINT = process.env.REQUIRED_SPL_TOKEN_MINT;
+const REQUIRED_TOKEN_BALANCE = process.env.REQUIRED_TOKEN_BALANCE ? parseInt(process.env.REQUIRED_TOKEN_BALANCE) : 0;
+
 console.log("=".repeat(80));
 console.log("🎰 x402 Jackpot - Solana Blockchain Integration");
 console.log("=".repeat(80));
@@ -66,10 +71,59 @@ console.log(`Network: ${SOLANA_NETWORK}`);
 console.log(`Jackpot Pool Address: ${JACKPOT_WALLET_ADDRESS}`);
 console.log(`Entry Amount: 0.01 SOL`);
 console.log(`Auto-Draw: Every 15 minutes`);
+if (REQUIRED_SPL_TOKEN_MINT && REQUIRED_TOKEN_BALANCE > 0) {
+  console.log(`Token Requirement: ${REQUIRED_TOKEN_BALANCE.toLocaleString()} tokens of ${REQUIRED_SPL_TOKEN_MINT}`);
+}
 console.log("=".repeat(80));
 
 // Auto-draw configuration
 const AUTO_DRAW_INTERVAL_MS = 15 * 60 * 1000; // 15 minutes
+
+// SPL Token verification helper function
+async function verifyTokenBalance(walletAddress: string): Promise<{ hasEnoughTokens: boolean; balance: number; error?: string }> {
+  try {
+    // Skip token verification if not configured
+    if (!REQUIRED_SPL_TOKEN_MINT || REQUIRED_TOKEN_BALANCE <= 0) {
+      return { hasEnoughTokens: true, balance: 0 };
+    }
+
+    const ownerPubkey = new PublicKey(walletAddress);
+    const mintPubkey = new PublicKey(REQUIRED_SPL_TOKEN_MINT);
+
+    // Get the associated token account address
+    const tokenAccountAddress = await getAssociatedTokenAddress(
+      mintPubkey,
+      ownerPubkey
+    );
+
+    // Get token account info
+    const tokenAccount = await getAccount(connection, tokenAccountAddress);
+    const balance = Number(tokenAccount.amount);
+
+    console.log(`[TOKEN-GATE] Wallet ${walletAddress} has ${balance.toLocaleString()} tokens (requires ${REQUIRED_TOKEN_BALANCE.toLocaleString()})`);
+
+    return {
+      hasEnoughTokens: balance >= REQUIRED_TOKEN_BALANCE,
+      balance: balance
+    };
+  } catch (error: any) {
+    // If account doesn't exist, user has 0 tokens
+    if (error.name === 'TokenAccountNotFoundError' || error.message?.includes('could not find account')) {
+      console.log(`[TOKEN-GATE] Wallet ${walletAddress} has no token account (0 tokens)`);
+      return {
+        hasEnoughTokens: false,
+        balance: 0
+      };
+    }
+    
+    console.error('[TOKEN-GATE] Error verifying token balance:', error);
+    return {
+      hasEnoughTokens: false,
+      balance: 0,
+      error: error.message || 'Failed to verify token balance'
+    };
+  }
+}
 
 // Auto-draw timer function
 async function checkAndDrawWinner() {
@@ -410,6 +464,27 @@ export async function registerRoutes(app: Express): Promise<Server> {
             message: "Could not verify transaction on Solana blockchain"
           });
         }
+      }
+
+      // x402 Protocol Step 5: Verify SPL token balance (token-gating)
+      if (!ENABLE_DEMO_MODE || !paymentHeader.startsWith('x402_')) {
+        const tokenVerification = await verifyTokenBalance(senderAddress);
+        
+        if (!tokenVerification.hasEnoughTokens) {
+          if (tokenVerification.error) {
+            console.error(`[TOKEN-GATE] Verification error for ${senderAddress}:`, tokenVerification.error);
+          }
+          
+          return res.status(403).json({
+            error: "Insufficient token balance",
+            message: `You must hold at least ${REQUIRED_TOKEN_BALANCE.toLocaleString()} tokens to enter the jackpot. Your current balance: ${tokenVerification.balance.toLocaleString()} tokens.`,
+            required: REQUIRED_TOKEN_BALANCE,
+            current: tokenVerification.balance,
+            tokenMint: REQUIRED_SPL_TOKEN_MINT,
+          });
+        }
+        
+        console.log(`[TOKEN-GATE] ✅ Token requirement met for ${senderAddress}`);
       }
 
       // Parse entry data from request body (use sender address from verified transaction)
