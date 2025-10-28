@@ -128,7 +128,7 @@ export default function HowItWorks() {
               {/* Overview */}
               <section id="overview" className="mb-12">
                 <h2 className="text-3xl font-bold mb-4 flex items-center gap-3">
-                  <Zap className="w-7 h-7 text-primary" />
+                  <Zap className="w-7 h-7 text-white" />
                   Overview
                 </h2>
                 <Card className="p-6 not-prose">
@@ -171,9 +171,9 @@ export default function HowItWorks() {
                   The x402 protocol is an HTTP-based payment system built on RFC 402 (Payment Required). It enables instant micropayments without complex wallet integrations through a simple challenge-response flow.
                 </p>
 
-                <Card className="p-4 not-prose mb-6 bg-primary/5 border-primary/20">
+                <Card className="p-4 not-prose mb-6 bg-white/5 border-white/20">
                   <div className="flex items-start gap-3">
-                    <Zap className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
+                    <Zap className="w-5 h-5 text-white flex-shrink-0 mt-0.5" />
                     <div>
                       <p className="text-sm text-foreground">
                         <span className="font-semibold">Powered by PAYAI Facilitator:</span> Our x402 payment infrastructure is facilitated by{" "}
@@ -181,7 +181,7 @@ export default function HowItWorks() {
                           href="https://x.com/PayAINetwork" 
                           target="_blank" 
                           rel="noopener noreferrer"
-                          className="text-primary hover:underline font-medium"
+                          className="text-white hover:underline font-medium"
                           data-testid="link-payai"
                         >
                           PAYAI Network
@@ -196,7 +196,7 @@ export default function HowItWorks() {
                 <Card className="p-6 not-prose mb-6">
                   <div className="space-y-6">
                     <div className="flex gap-4">
-                      <div className="flex-shrink-0 w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center text-sm font-bold text-primary">
+                      <div className="flex-shrink-0 w-8 h-8 bg-white/10 rounded-full flex items-center justify-center text-sm font-bold text-white">
                         1
                       </div>
                       <div>
@@ -208,7 +208,7 @@ export default function HowItWorks() {
                     </div>
 
                     <div className="flex gap-4">
-                      <div className="flex-shrink-0 w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center text-sm font-bold text-primary">
+                      <div className="flex-shrink-0 w-8 h-8 bg-white/10 rounded-full flex items-center justify-center text-sm font-bold text-white">
                         2
                       </div>
                       <div>
@@ -232,7 +232,7 @@ export default function HowItWorks() {
                     </div>
 
                     <div className="flex gap-4">
-                      <div className="flex-shrink-0 w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center text-sm font-bold text-primary">
+                      <div className="flex-shrink-0 w-8 h-8 bg-white/10 rounded-full flex items-center justify-center text-sm font-bold text-white">
                         3
                       </div>
                       <div>
@@ -244,7 +244,7 @@ export default function HowItWorks() {
                     </div>
 
                     <div className="flex gap-4">
-                      <div className="flex-shrink-0 w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center text-sm font-bold text-primary">
+                      <div className="flex-shrink-0 w-8 h-8 bg-white/10 rounded-full flex items-center justify-center text-sm font-bold text-white">
                         4
                       </div>
                       <div>
@@ -256,7 +256,7 @@ export default function HowItWorks() {
                     </div>
 
                     <div className="flex gap-4">
-                      <div className="flex-shrink-0 w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center text-sm font-bold text-primary">
+                      <div className="flex-shrink-0 w-8 h-8 bg-white/10 rounded-full flex items-center justify-center text-sm font-bold text-white">
                         5
                       </div>
                       <div>
@@ -268,7 +268,7 @@ export default function HowItWorks() {
                     </div>
 
                     <div className="flex gap-4">
-                      <div className="flex-shrink-0 w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center text-sm font-bold text-primary">
+                      <div className="flex-shrink-0 w-8 h-8 bg-white/10 rounded-full flex items-center justify-center text-sm font-bold text-white">
                         6
                       </div>
                       <div>
@@ -371,11 +371,11 @@ export default function HowItWorks() {
                 </Card>
 
                 <h3 id="token-gating" className="text-xl font-semibold mb-4">$HTTPOT Token Requirement (Token-Gating)</h3>
-                <Card className="p-6 not-prose border-primary/20 bg-primary/5">
+                <Card className="p-6 not-prose border-white/20 bg-white/5">
                   <div className="flex gap-3">
-                    <Shield className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
+                    <Shield className="w-5 h-5 text-white flex-shrink-0 mt-0.5" />
                     <div>
-                      <p className="font-semibold mb-2 text-primary">$HTTPOT Token Holders Only</p>
+                      <p className="font-semibold mb-2 text-white">$HTTPOT Token Holders Only</p>
                       <p className="text-sm text-muted-foreground mb-3">
                         To enter the jackpot, your wallet must hold a minimum balance of 500,000 $HTTPOT tokens. This ensures only community members can participate.
                       </p>
@@ -394,19 +394,19 @@ export default function HowItWorks() {
                           <p className="font-semibold mb-2">How It Works</p>
                           <div className="space-y-2 text-muted-foreground">
                             <div className="flex gap-2">
-                              <span className="text-primary">•</span>
+                              <span className="text-white">•</span>
                               <span>After verifying your 0.05 SOL payment, the system checks your wallet's $HTTPOT token balance</span>
                             </div>
                             <div className="flex gap-2">
-                              <span className="text-primary">•</span>
+                              <span className="text-white">•</span>
                               <span>If you hold at least 500,000 $HTTPOT tokens, your entry is approved</span>
                             </div>
                             <div className="flex gap-2">
-                              <span className="text-primary">•</span>
+                              <span className="text-white">•</span>
                               <span>If your balance is below the requirement, entry is rejected with an error showing your current balance</span>
                             </div>
                             <div className="flex gap-2">
-                              <span className="text-primary">•</span>
+                              <span className="text-white">•</span>
                               <span>Token check happens on-chain using Solana's SPL token program</span>
                             </div>
                           </div>
@@ -467,8 +467,8 @@ const winner = entries[winnerIndex];`}</code>
                 <Card className="p-6 not-prose">
                   <div className="grid md:grid-cols-3 gap-6 mb-6">
                     <div className="text-center">
-                      <div className="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-3">
-                        <Clock className="w-7 h-7 text-primary" />
+                      <div className="w-14 h-14 bg-white/10 rounded-full flex items-center justify-center mx-auto mb-3">
+                        <Clock className="w-7 h-7 text-white" />
                       </div>
                       <h4 className="font-semibold mb-2 text-sm">Timer Check</h4>
                       <p className="text-xs text-muted-foreground">
@@ -535,28 +535,28 @@ const winner = entries[winnerIndex];`}</code>
                   <h4 className="font-semibold mb-4">Payout Process</h4>
                   <div className="space-y-3 text-sm">
                     <div className="flex gap-2">
-                      <span className="text-primary font-bold">1.</span>
+                      <span className="text-white font-bold">1.</span>
                       <div>
                         <p className="font-medium mb-1">Calculate Payout Amount</p>
                         <p className="text-muted-foreground">Total pool amount (0.05 SOL × number of entries)</p>
                       </div>
                     </div>
                     <div className="flex gap-2">
-                      <span className="text-primary font-bold">2.</span>
+                      <span className="text-white font-bold">2.</span>
                       <div>
                         <p className="font-medium mb-1">Create Transfer Transaction</p>
                         <p className="text-muted-foreground">System Program transfer from pool keypair to winner's address</p>
                       </div>
                     </div>
                     <div className="flex gap-2">
-                      <span className="text-primary font-bold">3.</span>
+                      <span className="text-white font-bold">3.</span>
                       <div>
                         <p className="font-medium mb-1">Send & Confirm</p>
                         <p className="text-muted-foreground">Transaction signed with pool private key and confirmed on blockchain</p>
                       </div>
                     </div>
                     <div className="flex gap-2">
-                      <span className="text-primary font-bold">4.</span>
+                      <span className="text-white font-bold">4.</span>
                       <div>
                         <p className="font-medium mb-1">Record Winner</p>
                         <p className="text-muted-foreground">Winner info and payout signature saved to database and displayed on homepage</p>
@@ -706,11 +706,11 @@ const signature = await sendAndConfirmTransaction(
                       <p className="font-medium mb-1">Verification</p>
                       <p className="text-muted-foreground">
                         View pool balance and transaction history on Solana explorers:
-                        <a href="https://solscan.io/account/DLiciyuupw23xrtkDhLGXu3GUWjn3C3kQoJsHBe4CiDR" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline ml-1">
+                        <a href="https://solscan.io/account/DLiciyuupw23xrtkDhLGXu3GUWjn3C3kQoJsHBe4CiDR" target="_blank" rel="noopener noreferrer" className="text-white hover:underline ml-1">
                           Solscan
                         </a>
                         {" | "}
-                        <a href="https://explorer.solana.com/address/DLiciyuupw23xrtkDhLGXu3GUWjn3C3kQoJsHBe4CiDR" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
+                        <a href="https://explorer.solana.com/address/DLiciyuupw23xrtkDhLGXu3GUWjn3C3kQoJsHBe4CiDR" target="_blank" rel="noopener noreferrer" className="text-white hover:underline">
                           Solana Explorer
                         </a>
                       </p>
