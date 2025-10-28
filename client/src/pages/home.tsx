@@ -752,7 +752,7 @@ export default function Home() {
       </section>
 
       {/* Stats Dashboard */}
-      <section className="py-16 bg-black border-t-4 border-white">
+      <section className="py-10 bg-black border-t-4 border-white">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-8 font-mono text-white text-sm">
             ═══════════════════ SYSTEM STATUS ═══════════════════
@@ -812,9 +812,9 @@ export default function Home() {
       </section>
 
       {/* Live Entries Feed */}
-      <section className="py-16 bg-black border-t-4 border-white">
+      <section className="py-10 bg-black border-t-4 border-white">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mb-12 text-center">
+          <div className="mb-8 text-center">
             <div className="font-mono text-white text-sm mb-4">
               ═══════════════════ RECENT ENTRIES ═══════════════════
             </div>
@@ -853,9 +853,9 @@ export default function Home() {
       </section>
 
       {/* Recent Winners */}
-      <section className="py-16 bg-black border-t-4 border-white">
+      <section className="py-10 bg-black border-t-4 border-white">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mb-12 text-center">
+          <div className="mb-8 text-center">
             <div className="font-mono text-white text-sm mb-4">
               ═══════════════════ RECENT WINNERS ═══════════════════
             </div>
@@ -910,7 +910,7 @@ export default function Home() {
       </section>
 
       {/* Footer */}
-      <footer className="py-8 bg-black border-t-4 border-white">
+      <footer className="py-6 bg-black border-t-4 border-white">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <p className="text-xs text-white font-mono">
