@@ -10,8 +10,7 @@ import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import { useState, useEffect } from "react";
-import { Navigation } from "@/components/navigation";
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
 import { AsciiBox } from "@/components/ascii-box";
 
 interface JackpotData {
@@ -45,6 +44,7 @@ interface WinnerData {
 
 export default function Home() {
   const { toast } = useToast();
+  const [location] = useLocation();
   const [showConfetti, setShowConfetti] = useState(false);
   const [winnerData, setWinnerData] = useState<WinnerData | null>(null);
   const [showPaymentModal, setShowPaymentModal] = useState(false);
@@ -292,7 +292,7 @@ export default function Home() {
         <div className="bg-black rounded-2xl p-1 shadow-inner">
           {/* CRT Screen with curve effect */}
           <div className="bg-black rounded-xl overflow-hidden shadow-[inset_0_0_60px_rgba(255,255,255,0.1)] min-h-[calc(100vh-8rem)]">
-            {/* Terminal Title Bar */}
+            {/* Terminal Title Bar with Navigation */}
             <div className="bg-gray-800 px-4 py-2 font-mono text-xs text-white flex items-center justify-between border-b border-gray-700">
               <div className="flex items-center gap-3">
                 <div className="flex gap-1.5">
@@ -302,7 +302,32 @@ export default function Home() {
                 </div>
                 <span className="font-bold">HTTPOT@MAINNET:~$</span>
               </div>
-              <span className="text-gray-400">TERMINAL v1.0</span>
+              
+              {/* Navigation Buttons */}
+              <div className="flex items-center gap-2">
+                <Button 
+                  asChild
+                  variant={location === "/" ? "secondary" : "ghost"} 
+                  size="sm"
+                  className="h-7 font-mono text-xs"
+                  data-testid="button-nav-home"
+                >
+                  <Link href="/">{location === "/" ? "► HOME" : "HOME"}</Link>
+                </Button>
+                <Button 
+                  asChild
+                  variant={location === "/how-it-works" ? "secondary" : "ghost"}
+                  size="sm"
+                  className="h-7 font-mono text-xs"
+                  data-testid="button-nav-how-it-works"
+                >
+                  <Link href="/how-it-works">{location === "/how-it-works" ? "► HOW IT WORKS" : "HOW IT WORKS"}</Link>
+                </Button>
+                <Badge variant="secondary" className="h-7 gap-1 px-2 font-mono text-xs" data-testid="badge-x402-protocol">
+                  <CreditCard className="w-3 h-3" />
+                  x402
+                </Badge>
+              </div>
             </div>
 
             <div className="bg-black">
@@ -672,10 +697,8 @@ export default function Home() {
         </>
       )}
 
-      <Navigation />
-
       {/* Hero Section */}
-      <section className="relative pt-32 pb-24 overflow-hidden bg-black">
+      <section className="relative pt-16 pb-24 overflow-hidden bg-black">
         <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* ASCII Art Header */}
           <div className="mb-12 text-center">
