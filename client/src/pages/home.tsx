@@ -656,35 +656,22 @@ export default function Home() {
 
       {/* Hero Section */}
       <section className="relative pt-32 pb-24 overflow-hidden bg-black">
-        <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* ASCII Art Header */}
-          <div className="mb-12 font-mono text-primary flex justify-center overflow-x-auto">
-            <pre className="leading-tight text-[10px]">
-{`╔═══════════════════════════════════════════════════════════════════════╗
-║                                                                       ║
-║      ██╗  ██╗████████╗████████╗██████╗  ██████╗ ████████╗             ║
-║      ██║  ██║╚══██╔══╝╚══██╔══╝██╔══██╗██╔═══██╗╚══██╔══╝             ║
-║      ███████║   ██║      ██║   ██████╔╝██║   ██║   ██║                ║
-║      ██╔══██║   ██║      ██║   ██╔═══╝ ██║   ██║   ██║                ║
-║      ██║  ██║   ██║      ██║   ██║     ╚██████╔╝   ██║                ║
-║      ╚═╝  ╚═╝   ╚═╝      ╚═╝   ╚═╝      ╚═════╝    ╚═╝                ║
-║                                                                       ║
-║             FIRST x402 LOTTERY ON SOLANA VIA PAYAI                    ║
-║                                                                       ║
-╚═══════════════════════════════════════════════════════════════════════╝`}
-            </pre>
+        <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <div className="mb-8">
+            <h1 className="text-5xl sm:text-6xl font-bold text-primary mb-4 font-mono">HTTPOT</h1>
+            <p className="text-sm text-primary/70 font-mono">FIRST x402 LOTTERY ON SOLANA VIA PAYAI</p>
           </div>
 
-          <div className="text-center mb-8">
+          <div className="mb-8">
             <Badge className="text-sm px-4 py-1.5 border-primary bg-primary/10 text-primary font-mono" data-testid="badge-live">
               <div className="w-2 h-2 bg-primary rounded-full mr-2 animate-pulse" />
               ■ SYSTEM ONLINE
             </Badge>
           </div>
           
-          <div className="mb-12 border-4 border-primary bg-black p-8">
+          <div className="mb-12 border-4 border-primary bg-black p-8 max-w-3xl mx-auto">
             <div className="text-center">
-              <div className="text-xs text-primary mb-2 font-mono tracking-widest">╔═ CURRENT JACKPOT POOL ═╗</div>
+              <div className="text-xs text-primary mb-4 font-mono tracking-widest uppercase">Current Jackpot Pool</div>
               <div className="text-6xl sm:text-7xl lg:text-8xl font-bold tabular-nums tracking-tight text-primary my-6">
                 {isJackpotLoading ? (
                   <span className="opacity-50 animate-pulse">0.00</span>
@@ -692,8 +679,7 @@ export default function Home() {
                   <span data-testid="text-jackpot-amount">{totalPool.toFixed(2)}</span>
                 )}
               </div>
-              <div className="text-2xl font-mono text-primary mb-2">SOL</div>
-              <div className="text-xs text-primary font-mono tracking-widest">╚═══════════════════════╝</div>
+              <div className="text-2xl font-mono text-primary">SOL</div>
             </div>
           </div>
 
