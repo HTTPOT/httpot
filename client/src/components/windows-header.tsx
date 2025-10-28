@@ -1,9 +1,13 @@
-import { Link, useLocation } from "wouter";
+import { useLocation } from "wouter";
 import { CreditCard, Minus, Square, X } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 
 export function WindowsHeader() {
-  const [location] = useLocation();
+  const [location, setLocation] = useLocation();
+
+  const handleNavigate = (path: string) => {
+    setLocation(path);
+  };
 
   return (
     <div className="sticky top-0 z-10 font-mono">
@@ -69,46 +73,42 @@ export function WindowsHeader() {
         }}
       >
         <div className="flex items-center gap-1">
-          <Link href="/">
-            <a
-              className="inline-flex items-center justify-center px-3 h-6 text-xs font-mono transition-none"
-              style={{
-                background: location === "/" ? '#ffffff' : '#c0c0c0',
-                border: location === "/" ? '2px solid' : '1px solid',
-                borderColor: location === "/" 
-                  ? '#000000 #ffffff #ffffff #000000'
-                  : '#ffffff #000000 #000000 #ffffff',
-                boxShadow: location === "/" 
-                  ? 'inset 1px 1px 0 #808080, inset -1px -1px 0 #dfdfdf'
-                  : 'inset 1px 1px 0 #dfdfdf, inset -1px -1px 0 #808080',
-                color: '#000000',
-                textDecoration: 'none',
-              }}
-              data-testid="button-nav-home"
-            >
-              {location === "/" ? "► HOME" : "HOME"}
-            </a>
-          </Link>
-          <Link href="/how-it-works">
-            <a
-              className="inline-flex items-center justify-center px-3 h-6 text-xs font-mono transition-none"
-              style={{
-                background: location === "/how-it-works" ? '#ffffff' : '#c0c0c0',
-                border: location === "/how-it-works" ? '2px solid' : '1px solid',
-                borderColor: location === "/how-it-works" 
-                  ? '#000000 #ffffff #ffffff #000000'
-                  : '#ffffff #000000 #000000 #ffffff',
-                boxShadow: location === "/how-it-works" 
-                  ? 'inset 1px 1px 0 #808080, inset -1px -1px 0 #dfdfdf'
-                  : 'inset 1px 1px 0 #dfdfdf, inset -1px -1px 0 #808080',
-                color: '#000000',
-                textDecoration: 'none',
-              }}
-              data-testid="button-nav-how-it-works"
-            >
-              {location === "/how-it-works" ? "► HOW IT WORKS" : "HOW IT WORKS"}
-            </a>
-          </Link>
+          <button
+            onClick={() => handleNavigate("/")}
+            className="inline-flex items-center justify-center px-3 h-6 text-xs font-mono transition-none cursor-pointer"
+            style={{
+              background: location === "/" ? '#ffffff' : '#c0c0c0',
+              border: location === "/" ? '2px solid' : '1px solid',
+              borderColor: location === "/" 
+                ? '#000000 #ffffff #ffffff #000000'
+                : '#ffffff #000000 #000000 #ffffff',
+              boxShadow: location === "/" 
+                ? 'inset 1px 1px 0 #808080, inset -1px -1px 0 #dfdfdf'
+                : 'inset 1px 1px 0 #dfdfdf, inset -1px -1px 0 #808080',
+              color: '#000000',
+            }}
+            data-testid="button-nav-home"
+          >
+            {location === "/" ? "► HOME" : "HOME"}
+          </button>
+          <button
+            onClick={() => handleNavigate("/how-it-works")}
+            className="inline-flex items-center justify-center px-3 h-6 text-xs font-mono transition-none cursor-pointer"
+            style={{
+              background: location === "/how-it-works" ? '#ffffff' : '#c0c0c0',
+              border: location === "/how-it-works" ? '2px solid' : '1px solid',
+              borderColor: location === "/how-it-works" 
+                ? '#000000 #ffffff #ffffff #000000'
+                : '#ffffff #000000 #000000 #ffffff',
+              boxShadow: location === "/how-it-works" 
+                ? 'inset 1px 1px 0 #808080, inset -1px -1px 0 #dfdfdf'
+                : 'inset 1px 1px 0 #dfdfdf, inset -1px -1px 0 #808080',
+              color: '#000000',
+            }}
+            data-testid="button-nav-how-it-works"
+          >
+            {location === "/how-it-works" ? "► HOW IT WORKS" : "HOW IT WORKS"}
+          </button>
         </div>
 
         <Badge 
