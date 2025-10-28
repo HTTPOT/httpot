@@ -137,17 +137,17 @@
   --elevate-1: rgba(255,255,255, .04);
   --elevate-2: rgba(255,255,255, .09);
 
-  --background: 240 6% 8%;
+  --background: 265 60% 4%;
 
-  --foreground: 240 5% 92%;
+  --foreground: 240 5% 96%;
 
-  --border: 240 5% 18%;
+  --border: 265 40% 14%;
 
-  --card: 240 5% 10%;
+  --card: 265 50% 8%;
 
-  --card-foreground: 240 4% 90%;
+  --card-foreground: 240 4% 96%;
 
-  --card-border: 240 5% 14%;
+  --card-border: 265 35% 16%;
 
   --sidebar: 240 5% 12%;
 
@@ -193,11 +193,15 @@
 
   --input: 240 5% 35%;
   --ring: 262 83% 58%;
-  --chart-1: 262 83% 68%;
-  --chart-2: 195 100% 62%;
-  --chart-3: 290 70% 68%;
-  --chart-4: 45 93% 67%;
-  --chart-5: 340 82% 68%;
+  --chart-1: 262 90% 65%;
+  --chart-2: 180 100% 55%;
+  --chart-3: 320 85% 60%;
+  --chart-4: 45 95% 65%;
+  --chart-5: 340 85% 65%;
+  
+  --neon-cyan: 180 100% 55%;
+  --neon-magenta: 320 85% 60%;
+  --neon-purple: 262 90% 65%;
 
   --shadow-2xs: 0px 1px 2px 0px hsl(0 0% 0% / 0.30);
   --shadow-xs: 0px 1px 3px 0px hsl(0 0% 0% / 0.35);
@@ -208,10 +212,10 @@
   --shadow-xl: 0px 20px 30px -10px hsl(0 0% 0% / 0.55), 0px 10px 20px -8px hsl(0 0% 0% / 0.50);
   --shadow-2xl: 0px 30px 50px -15px hsl(0 0% 0% / 0.60);
 
-  /* Gradient colors for hero background */
-  --gradient-from: 262 83% 58%;
-  --gradient-via: 195 100% 62%;
-  --gradient-to: 290 70% 68%;
+  /* Enhanced gradient colors for premium feel */
+  --gradient-from: 262 90% 65%;
+  --gradient-via: 180 100% 55%;
+  --gradient-to: 320 85% 60%;
 
   /* Fallback for older browsers */
   --sidebar-primary-border: hsl(var(--sidebar-primary));
@@ -293,6 +297,71 @@
 
   .animate-confetti {
     animation: confetti-fall linear forwards;
+  }
+
+  /* Animated gradient mesh background */
+  @keyframes gradient-shift {
+    0%, 100% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+  }
+
+  .animate-gradient {
+    background-size: 200% 200%;
+    animation: gradient-shift 8s ease infinite;
+  }
+
+  /* Glow effect for premium CTAs */
+  .glow-effect {
+    box-shadow: 0 0 20px hsl(var(--primary) / 0.5), 
+                0 0 40px hsl(var(--primary) / 0.3),
+                0 0 60px hsl(var(--primary) / 0.1);
+  }
+
+  .glow-effect-cyan {
+    box-shadow: 0 0 20px hsl(var(--neon-cyan) / 0.5), 
+                0 0 40px hsl(var(--neon-cyan) / 0.3);
+  }
+
+  /* Glassmorphism effect */
+  .glass {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  /* Count-up animation for numbers */
+  @keyframes count-up {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-count-up {
+    animation: count-up 0.8s ease-out forwards;
+  }
+
+  /* Pulse glow animation for live indicators */
+  @keyframes pulse-glow {
+    0%, 100% {
+      box-shadow: 0 0 10px hsl(var(--neon-cyan) / 0.5);
+    }
+    50% {
+      box-shadow: 0 0 20px hsl(var(--neon-cyan) / 0.8), 
+                  0 0 30px hsl(var(--neon-cyan) / 0.4);
+    }
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
   }
 
   /* Placeholder styling for contentEditable div */
