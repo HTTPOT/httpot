@@ -7,7 +7,7 @@ x402 Jackpot is a Solana-based lottery application using the **x402 HTTP Payment
 - **Frontend**: React + TypeScript, Wouter (routing), TanStack Query (data fetching), Tailwind CSS + Shadcn UI
 - **Backend**: Express.js + TypeScript with @solana/web3.js SDK
 - **Storage**: In-memory storage (MemStorage) for development
-- **Blockchain**: Solana (devnet for testing, mainnet-ready)
+- **Blockchain**: Solana (mainnet)
 - **Payment Protocol**: x402 (RFC 402 - Payment Required)
 
 ## Project Structure
@@ -193,8 +193,8 @@ See `design_guidelines.md` for comprehensive design documentation.
 - Winner selection using Solana blockhash for provable fairness
 
 ### Blockchain Integration
-- **Network**: Solana devnet (configurable via SOLANA_NETWORK env var)
-- **Pool Keypair**: Generated at startup (production: load from secure environment)
+- **Network**: Solana mainnet (configured via SOLANA_NETWORK secret)
+- **Pool Keypair**: Persistent across restarts (loaded from JACKPOT_POOL_SECRET_KEY)
 - **Verification**: @solana/web3.js SDK with instruction-level validation
 - **Security Features**:
   - Replay attack prevention (usedSignatures tracking)

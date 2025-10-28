@@ -253,7 +253,7 @@ export default function HowItWorks() {
             <div className="bg-muted/50 rounded-lg p-6 mb-6">
               <div className="flex items-center justify-between mb-2">
                 <span className="text-sm font-medium text-muted-foreground">Pool Address</span>
-                <Badge variant="secondary" data-testid="badge-network">Solana Devnet</Badge>
+                <Badge variant="secondary" data-testid="badge-network">Solana Mainnet</Badge>
               </div>
               <code className="text-sm font-mono block break-all">
                 DLiciyuupw23xrtkDhLGXu3GUWjn3C3kQoJsHBe4CiDR
