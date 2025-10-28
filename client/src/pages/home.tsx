@@ -341,23 +341,6 @@ export default function Home() {
                 data-testid="input-transaction-signature"
               />
             </div>
-
-            {/* Demo Mode Helper */}
-            <div className="flex items-center justify-between p-3 bg-yellow-500/10 border border-yellow-500/20 rounded-lg">
-              <div className="flex items-center gap-2 text-sm">
-                <Shield className="w-4 h-4 text-yellow-600" />
-                <span className="text-yellow-600 font-medium">Demo Mode Active</span>
-              </div>
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                onClick={handleDemoPayment}
-                data-testid="button-demo-payment"
-              >
-                Generate Mock Signature
-              </Button>
-            </div>
           </div>
 
           <DialogFooter>
@@ -626,20 +609,6 @@ export default function Home() {
               {enterMutation.isPending ? "Processing..." : "Enter Jackpot"}
               <Badge variant="secondary" className="ml-1 px-2.5">0.01 SOL</Badge>
             </Button>
-            
-            {/* Admin button for testing */}
-            {entryCount > 0 && (
-              <Button
-                size="lg"
-                variant="outline"
-                className="text-lg px-8 py-7 h-auto gap-2"
-                disabled={drawWinnerMutation.isPending}
-                onClick={() => drawWinnerMutation.mutate()}
-                data-testid="button-draw-winner"
-              >
-                {drawWinnerMutation.isPending ? "Drawing..." : "Draw Winner (Test)"}
-              </Button>
-            )}
           </div>
 
           <p className="text-sm text-muted-foreground max-w-md mx-auto">
