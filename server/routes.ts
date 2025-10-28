@@ -186,11 +186,12 @@ async function initializeDatabase() {
   }
 }
 
-// Initialize on startup
-await initializeDatabase();
-
-// Start auto-draw timer (check every minute)
-setInterval(checkAndDrawWinner, 60 * 1000);
+// Initialize on startup and start auto-draw timer
+(async () => {
+  await initializeDatabase();
+  // Start auto-draw timer (check every minute)
+  setInterval(checkAndDrawWinner, 60 * 1000);
+})();
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Get current jackpot information with time remaining

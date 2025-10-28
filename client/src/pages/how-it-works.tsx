@@ -1,8 +1,6 @@
-import { ArrowRight, Shield, Zap, CheckCircle2, Trophy, Sparkles, Clock, Coins, Lock, Workflow } from "lucide-react";
+import { Shield, Zap, CheckCircle2, Clock, Coins, Lock, Database, Code2, ChevronRight } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Link } from "wouter";
-import { Button } from "@/components/ui/button";
 import { Navigation } from "@/components/navigation";
 
 export default function HowItWorks() {
@@ -11,361 +9,560 @@ export default function HowItWorks() {
       <Navigation />
       
       {/* Hero Section */}
-      <section className="relative pt-32 pb-16 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-chart-2/10 to-chart-3/10" />
-        
-        <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <Badge className="mb-6 text-sm px-4 py-1.5" variant="secondary" data-testid="badge-page-category">
-            <Sparkles className="w-3 h-3 mr-2" />
-            Learn How It Works
+      <section className="relative pt-20 pb-12 border-b">
+        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <Badge className="mb-4 text-xs px-3 py-1" variant="secondary" data-testid="badge-page-category">
+            Documentation
           </Badge>
           
-          <h1 className="text-5xl sm:text-6xl font-black mb-6 bg-gradient-to-br from-foreground via-foreground to-foreground/70 bg-clip-text text-transparent">
-            Provably Fair Lottery on Solana
+          <h1 className="text-4xl font-bold mb-3">
+            How x402 Jackpot Works
           </h1>
           
-          <p className="text-xl text-muted-foreground mb-8 max-w-3xl mx-auto">
-            A transparent, blockchain-powered jackpot using the x402 HTTP payment protocol for instant micropayments and Solana for verifiable randomness.
+          <p className="text-lg text-muted-foreground max-w-3xl">
+            A transparent, blockchain-powered lottery using the x402 HTTP payment protocol for instant micropayments and Solana for verifiable randomness.
           </p>
-
-          <Button asChild size="lg" variant="outline" className="gap-2" data-testid="button-back-home">
-            <Link href="/">
-              Back to Jackpot
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </Button>
         </div>
       </section>
 
-      {/* x402 Payment Protocol */}
-      <section className="py-16 bg-card/30">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-3 mb-8">
-            <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center">
-              <Zap className="w-6 h-6 text-primary" />
+      {/* Main Content with Sidebar Layout */}
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div className="flex gap-12">
+          {/* Sidebar TOC */}
+          <aside className="hidden lg:block w-64 flex-shrink-0">
+            <div className="sticky top-20">
+              <h3 className="text-sm font-semibold mb-4">On this page</h3>
+              <nav className="space-y-2 text-sm">
+                <a href="#overview" className="block text-muted-foreground hover:text-foreground">Overview</a>
+                <a href="#x402-protocol" className="block text-muted-foreground hover:text-foreground">x402 Payment Protocol</a>
+                <a href="#entry-process" className="block text-muted-foreground hover:text-foreground pl-3">Entry Process</a>
+                <a href="#verification" className="block text-muted-foreground hover:text-foreground">Blockchain Verification</a>
+                <a href="#security" className="block text-muted-foreground hover:text-foreground pl-3">Security Features</a>
+                <a href="#native-sol" className="block text-muted-foreground hover:text-foreground pl-3">Native SOL Requirement</a>
+                <a href="#winner-selection" className="block text-muted-foreground hover:text-foreground">Winner Selection</a>
+                <a href="#randomness" className="block text-muted-foreground hover:text-foreground pl-3">Provably Fair Randomness</a>
+                <a href="#auto-draw" className="block text-muted-foreground hover:text-foreground pl-3">Auto-Draw System</a>
+                <a href="#payouts" className="block text-muted-foreground hover:text-foreground">Payouts</a>
+                <a href="#database" className="block text-muted-foreground hover:text-foreground">Database Architecture</a>
+                <a href="#technical" className="block text-muted-foreground hover:text-foreground">Technical Details</a>
+              </nav>
             </div>
-            <h2 className="text-3xl font-bold">x402 Payment Protocol</h2>
-          </div>
+          </aside>
 
-          <Card className="p-8 mb-8">
-            <p className="text-lg text-muted-foreground mb-6">
-              The x402 protocol is an HTTP-based payment system that allows instant micropayments without complex wallet integrations. Built on RFC 402 (Payment Required), it provides a simple challenge-response flow.
-            </p>
-
-            <div className="space-y-6">
-              <div className="flex gap-4">
-                <div className="flex-shrink-0 w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center text-sm font-bold text-primary">
-                  1
-                </div>
-                <div>
-                  <h3 className="font-semibold mb-2">Initial Request</h3>
-                  <p className="text-muted-foreground">
-                    When you click "Enter Jackpot", your browser sends a request to our server without payment information.
+          {/* Main Content */}
+          <main className="flex-1 min-w-0">
+            <div className="prose prose-slate dark:prose-invert max-w-none">
+              
+              {/* Overview */}
+              <section id="overview" className="mb-12">
+                <h2 className="text-3xl font-bold mb-4 flex items-center gap-3">
+                  <Zap className="w-7 h-7 text-primary" />
+                  Overview
+                </h2>
+                <Card className="p-6 not-prose">
+                  <p className="text-muted-foreground mb-4">
+                    x402 Jackpot is a decentralized lottery built on the Solana blockchain. Users pay exactly 0.01 SOL to enter a shared jackpot pool. Every 15 minutes, the system automatically selects one random winner who receives the entire pool. The winner selection uses Solana's blockhash for provably fair, verifiable randomness.
                   </p>
-                </div>
-              </div>
-
-              <div className="flex gap-4">
-                <div className="flex-shrink-0 w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center text-sm font-bold text-primary">
-                  2
-                </div>
-                <div>
-                  <h3 className="font-semibold mb-2">402 Payment Required</h3>
-                  <p className="text-muted-foreground">
-                    The server responds with a 402 status code and payment details: the jackpot pool address, amount (0.01 SOL), and network (Solana devnet).
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex gap-4">
-                <div className="flex-shrink-0 w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center text-sm font-bold text-primary">
-                  3
-                </div>
-                <div>
-                  <h3 className="font-semibold mb-2">Send Payment</h3>
-                  <p className="text-muted-foreground">
-                    You send exactly 0.01 SOL to the provided address using any Solana wallet (Phantom, Solflare, etc.). The payment is recorded on the blockchain.
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex gap-4">
-                <div className="flex-shrink-0 w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center text-sm font-bold text-primary">
-                  4
-                </div>
-                <div>
-                  <h3 className="font-semibold mb-2">Submit Transaction Signature</h3>
-                  <p className="text-muted-foreground">
-                    You paste your transaction signature into the payment modal and submit. The signature is sent in the X-PAYMENT header.
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex gap-4">
-                <div className="flex-shrink-0 w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center text-sm font-bold text-primary">
-                  5
-                </div>
-                <div>
-                  <h3 className="font-semibold mb-2">Blockchain Verification</h3>
-                  <p className="text-muted-foreground">
-                    Our server verifies your payment on the Solana blockchain, checking the recipient, amount, and confirmation status. Once verified, your entry is created.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </Card>
-        </div>
-      </section>
-
-      {/* Blockchain Security */}
-      <section className="py-16">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-3 mb-8">
-            <div className="w-12 h-12 bg-chart-2/10 rounded-lg flex items-center justify-center">
-              <Shield className="w-6 h-6 text-chart-2" />
-            </div>
-            <h2 className="text-3xl font-bold">Security & Verification</h2>
-          </div>
-
-          <div className="grid md:grid-cols-2 gap-6">
-            <Card className="p-6">
-              <Lock className="w-8 h-8 text-chart-2 mb-4" />
-              <h3 className="text-xl font-semibold mb-3">Instruction-Level Validation</h3>
-              <p className="text-muted-foreground mb-4">
-                Every transaction is parsed at the instruction level. We verify the SystemProgram.transfer instruction, decode the exact lamports amount, and ensure it matches exactly 0.01 SOL (10,000,000 lamports).
-              </p>
-              <ul className="space-y-2 text-sm text-muted-foreground">
-                <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-chart-2 mt-0.5 flex-shrink-0" />
-                  <span>Validates SystemProgram ID</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-chart-2 mt-0.5 flex-shrink-0" />
-                  <span>Strict lamports comparison (no tolerance)</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-chart-2 mt-0.5 flex-shrink-0" />
-                  <span>Extracts sender from transfer instruction</span>
-                </li>
-              </ul>
-            </Card>
-
-            <Card className="p-6">
-              <Shield className="w-8 h-8 text-chart-3 mb-4" />
-              <h3 className="text-xl font-semibold mb-3">Replay Attack Protection</h3>
-              <p className="text-muted-foreground mb-4">
-                Each transaction signature can only be used once. We maintain a set of used signatures and reject any duplicates immediately, preventing unlimited entries from a single payment.
-              </p>
-              <ul className="space-y-2 text-sm text-muted-foreground">
-                <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-chart-3 mt-0.5 flex-shrink-0" />
-                  <span>Tracks all processed signatures</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-chart-3 mt-0.5 flex-shrink-0" />
-                  <span>Rejects duplicates before verification</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-chart-3 mt-0.5 flex-shrink-0" />
-                  <span>Prevents payment reuse attacks</span>
-                </li>
-              </ul>
-            </Card>
-          </div>
-        </div>
-      </section>
-
-      {/* Auto-Draw System */}
-      <section className="py-16 bg-card/30">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-3 mb-8">
-            <div className="w-12 h-12 bg-chart-4/10 rounded-lg flex items-center justify-center">
-              <Clock className="w-6 h-6 text-chart-4" />
-            </div>
-            <h2 className="text-3xl font-bold">15-Minute Auto-Draw</h2>
-          </div>
-
-          <Card className="p-8">
-            <p className="text-lg text-muted-foreground mb-6">
-              Winners are selected automatically every 15 minutes using provably fair randomness from the Solana blockchain. No manual intervention required.
-            </p>
-
-            <div className="grid md:grid-cols-3 gap-6 mb-8">
-              <div className="text-center">
-                <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <Clock className="w-8 h-8 text-primary" />
-                </div>
-                <h3 className="font-semibold mb-2">Timer Check</h3>
-                <p className="text-sm text-muted-foreground">
-                  Server checks every 60 seconds if 15 minutes have elapsed since round creation
-                </p>
-              </div>
-
-              <div className="text-center">
-                <div className="w-16 h-16 bg-chart-2/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <Workflow className="w-8 h-8 text-chart-2" />
-                </div>
-                <h3 className="font-semibold mb-2">Winner Selection</h3>
-                <p className="text-sm text-muted-foreground">
-                  Uses Solana blockhash for verifiable randomness to select winner
-                </p>
-              </div>
-
-              <div className="text-center">
-                <div className="w-16 h-16 bg-chart-3/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <Coins className="w-8 h-8 text-chart-3" />
-                </div>
-                <h3 className="font-semibold mb-2">Instant Payout</h3>
-                <p className="text-sm text-muted-foreground">
-                  Entire pool sent to winner via blockchain transfer, new round starts
-                </p>
-              </div>
-            </div>
-
-            <div className="space-y-4">
-              <div className="bg-muted/50 rounded-lg p-6">
-                <h3 className="font-semibold mb-3 flex items-center gap-2">
-                  <Sparkles className="w-5 h-5 text-primary" />
-                  Provably Fair Randomness
-                </h3>
-                <p className="text-sm text-muted-foreground mb-3">
-                  Winners are selected using Solana's latest blockhash, which is a cryptographically secure random value generated by the network. This ensures the selection is tamper-proof and verifiable by anyone on the blockchain.
-                </p>
-                <div className="bg-background rounded-lg p-4 font-mono text-xs">
-                  <code className="text-muted-foreground">
-                    1. Fetch latest Solana blockhash<br />
-                    2. Convert blockhash to numeric value<br />
-                    3. Apply modulo: number % entries.length<br />
-                    4. Select entry at resulting index
-                  </code>
-                </div>
-              </div>
-
-              <div className="bg-muted/50 rounded-lg p-6">
-                <h3 className="font-semibold mb-3 flex items-center gap-2">
-                  <Coins className="w-5 h-5 text-chart-3" />
-                  Automatic Payout Process
-                </h3>
-                <p className="text-sm text-muted-foreground mb-3">
-                  Once a winner is selected, the entire pool is sent directly to their wallet via a blockchain transfer. The process is fully automated and happens within seconds.
-                </p>
-                <div className="space-y-2 text-sm">
-                  <div className="flex gap-2">
-                    <span className="text-muted-foreground">1.</span>
-                    <span className="text-muted-foreground">Winner receives entire pool amount (0.01 SOL per entry)</span>
+                  <div className="grid md:grid-cols-3 gap-4">
+                    <div className="flex items-start gap-3">
+                      <Coins className="w-5 h-5 text-chart-1 flex-shrink-0 mt-0.5" />
+                      <div>
+                        <p className="font-semibold text-sm">Entry Cost</p>
+                        <p className="text-sm text-muted-foreground">0.01 SOL (native only)</p>
+                      </div>
+                    </div>
+                    <div className="flex items-start gap-3">
+                      <Clock className="w-5 h-5 text-chart-2 flex-shrink-0 mt-0.5" />
+                      <div>
+                        <p className="font-semibold text-sm">Draw Interval</p>
+                        <p className="text-sm text-muted-foreground">Every 15 minutes</p>
+                      </div>
+                    </div>
+                    <div className="flex items-start gap-3">
+                      <Shield className="w-5 h-5 text-chart-3 flex-shrink-0 mt-0.5" />
+                      <div>
+                        <p className="font-semibold text-sm">Network</p>
+                        <p className="text-sm text-muted-foreground">Solana Mainnet</p>
+                      </div>
+                    </div>
                   </div>
-                  <div className="flex gap-2">
-                    <span className="text-muted-foreground">2.</span>
-                    <span className="text-muted-foreground">Transaction recorded on Solana blockchain with signature</span>
-                  </div>
-                  <div className="flex gap-2">
-                    <span className="text-muted-foreground">3.</span>
-                    <span className="text-muted-foreground">New round starts immediately with fresh pool and timer</span>
-                  </div>
-                  <div className="flex gap-2">
-                    <span className="text-muted-foreground">4.</span>
-                    <span className="text-muted-foreground">Winner announcement shown on homepage with transaction link</span>
-                  </div>
-                </div>
-              </div>
+                </Card>
+              </section>
 
-              <div className="bg-amber-500/10 border border-amber-500/20 rounded-lg p-6">
-                <h3 className="font-semibold mb-2 flex items-center gap-2 text-amber-600 dark:text-amber-400">
-                  <Lock className="w-5 h-5" />
-                  Important: Native SOL Only
-                </h3>
-                <p className="text-sm text-muted-foreground">
-                  You must send <strong>native SOL</strong>, not wrapped SOL (wSOL). Wrapped SOL cannot be paid out and your entry will be rejected. If your wallet has wSOL tokens, unwrap them first before entering the jackpot.
+              {/* x402 Payment Protocol */}
+              <section id="x402-protocol" className="mb-12">
+                <h2 className="text-3xl font-bold mb-4 flex items-center gap-3">
+                  <Code2 className="w-7 h-7 text-chart-2" />
+                  x402 Payment Protocol
+                </h2>
+                <p className="text-muted-foreground mb-6">
+                  The x402 protocol is an HTTP-based payment system built on RFC 402 (Payment Required). It enables instant micropayments without complex wallet integrations through a simple challenge-response flow.
                 </p>
-              </div>
+
+                <h3 id="entry-process" className="text-xl font-semibold mb-4">Entry Process</h3>
+                <Card className="p-6 not-prose mb-6">
+                  <div className="space-y-6">
+                    <div className="flex gap-4">
+                      <div className="flex-shrink-0 w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center text-sm font-bold text-primary">
+                        1
+                      </div>
+                      <div>
+                        <h4 className="font-semibold mb-2">Initial Request</h4>
+                        <p className="text-sm text-muted-foreground">
+                          Click "Enter Jackpot" to send a POST request to <code className="text-xs bg-muted px-1.5 py-0.5 rounded">/api/entries</code> without payment information.
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="flex gap-4">
+                      <div className="flex-shrink-0 w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center text-sm font-bold text-primary">
+                        2
+                      </div>
+                      <div>
+                        <h4 className="font-semibold mb-2">402 Payment Required</h4>
+                        <p className="text-sm text-muted-foreground mb-2">
+                          Server responds with HTTP 402 status code and payment details:
+                        </p>
+                        <div className="bg-muted rounded-lg p-3 text-xs font-mono">
+                          <code>{`{
+  "error": "Payment Required",
+  "payment": {
+    "address": "DLiciyuupw23xrtkDhLGXu3GUWjn3C3kQoJsHBe4CiDR",
+    "amount": "0.01",
+    "currency": "SOL",
+    "chain": "solana",
+    "network": "mainnet-beta"
+  }
+}`}</code>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="flex gap-4">
+                      <div className="flex-shrink-0 w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center text-sm font-bold text-primary">
+                        3
+                      </div>
+                      <div>
+                        <h4 className="font-semibold mb-2">Send Payment</h4>
+                        <p className="text-sm text-muted-foreground">
+                          Transfer exactly 0.01 SOL (native) to the provided address using any Solana wallet (Phantom, Solflare, etc.). The transaction is recorded on the blockchain.
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="flex gap-4">
+                      <div className="flex-shrink-0 w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center text-sm font-bold text-primary">
+                        4
+                      </div>
+                      <div>
+                        <h4 className="font-semibold mb-2">Submit Transaction Signature</h4>
+                        <p className="text-sm text-muted-foreground">
+                          Paste your transaction signature into the payment modal. The signature is sent in the <code className="text-xs bg-muted px-1.5 py-0.5 rounded">X-PAYMENT</code> HTTP header.
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="flex gap-4">
+                      <div className="flex-shrink-0 w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center text-sm font-bold text-primary">
+                        5
+                      </div>
+                      <div>
+                        <h4 className="font-semibold mb-2">Blockchain Verification</h4>
+                        <p className="text-sm text-muted-foreground">
+                          Server fetches and verifies your payment on the Solana blockchain, checking recipient, amount, and confirmation status. Once verified, your entry is created.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </Card>
+              </section>
+
+              {/* Blockchain Verification */}
+              <section id="verification" className="mb-12">
+                <h2 className="text-3xl font-bold mb-4 flex items-center gap-3">
+                  <Shield className="w-7 h-7 text-chart-1" />
+                  Blockchain Verification
+                </h2>
+                <p className="text-muted-foreground mb-6">
+                  All payments are verified on-chain using the Solana blockchain. The system performs comprehensive validation to ensure payment integrity.
+                </p>
+
+                <h3 id="security" className="text-xl font-semibold mb-4">Security Features</h3>
+                <Card className="p-6 not-prose mb-6">
+                  <div className="space-y-4">
+                    <div className="flex gap-3">
+                      <CheckCircle2 className="w-5 h-5 text-chart-1 flex-shrink-0 mt-0.5" />
+                      <div>
+                        <p className="font-semibold text-sm mb-1">Replay Attack Prevention</p>
+                        <p className="text-sm text-muted-foreground">
+                          Transaction signatures are permanently stored in the <code className="text-xs bg-muted px-1.5 py-0.5 rounded">used_signatures</code> database table. Once used, a signature can never be reused across any round.
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="flex gap-3">
+                      <CheckCircle2 className="w-5 h-5 text-chart-1 flex-shrink-0 mt-0.5" />
+                      <div>
+                        <p className="font-semibold text-sm mb-1">Exact Amount Validation</p>
+                        <p className="text-sm text-muted-foreground">
+                          System verifies exactly 10,000,000 lamports (0.01 SOL). Underpayment or overpayment is rejected. Instruction-level parsing ensures the transfer amount matches requirements.
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="flex gap-3">
+                      <CheckCircle2 className="w-5 h-5 text-chart-1 flex-shrink-0 mt-0.5" />
+                      <div>
+                        <p className="font-semibold text-sm mb-1">Recipient Verification</p>
+                        <p className="text-sm text-muted-foreground">
+                          Confirms the payment was sent to the correct jackpot pool address: <code className="text-xs bg-muted px-1.5 py-0.5 rounded">DLiciyuupw23xrtkDhLGXu3GUWjn3C3kQoJsHBe4CiDR</code>
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="flex gap-3">
+                      <CheckCircle2 className="w-5 h-5 text-chart-1 flex-shrink-0 mt-0.5" />
+                      <div>
+                        <p className="font-semibold text-sm mb-1">Confirmation Status</p>
+                        <p className="text-sm text-muted-foreground">
+                          Only confirmed transactions with no errors are accepted. Failed or pending transactions are rejected.
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="flex gap-3">
+                      <CheckCircle2 className="w-5 h-5 text-chart-1 flex-shrink-0 mt-0.5" />
+                      <div>
+                        <p className="font-semibold text-sm mb-1">Program Validation</p>
+                        <p className="text-sm text-muted-foreground">
+                          Verifies the transaction uses Solana's System Program (<code className="text-xs bg-muted px-1.5 py-0.5 rounded">11111111111111111111111111111111</code>) for native SOL transfers.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </Card>
+
+                <h3 id="native-sol" className="text-xl font-semibold mb-4">Native SOL Requirement</h3>
+                <Card className="p-6 not-prose border-amber-500/20 bg-amber-500/5">
+                  <div className="flex gap-3">
+                    <Lock className="w-5 h-5 text-amber-600 dark:text-amber-400 flex-shrink-0 mt-0.5" />
+                    <div>
+                      <p className="font-semibold mb-2 text-amber-600 dark:text-amber-400">Important: Native SOL Only</p>
+                      <p className="text-sm text-muted-foreground mb-3">
+                        You <strong>must send native SOL</strong>, not wrapped SOL (wSOL). Wrapped SOL is rejected because it cannot be paid out through the automated payout system.
+                      </p>
+                      <div className="bg-background rounded-lg p-3 text-sm space-y-2">
+                        <p className="font-medium">If you have wSOL in your wallet:</p>
+                        <ol className="list-decimal list-inside space-y-1 text-muted-foreground">
+                          <li>Open your Solana wallet (e.g., Phantom)</li>
+                          <li>Find "wSOL" or "Wrapped SOL" in your token list</li>
+                          <li>Click on wSOL → Manage → Unwrap</li>
+                          <li>Convert all wSOL back to native SOL</li>
+                          <li>Then send native SOL to the jackpot address</li>
+                        </ol>
+                      </div>
+                    </div>
+                  </div>
+                </Card>
+              </section>
+
+              {/* Winner Selection */}
+              <section id="winner-selection" className="mb-12">
+                <h2 className="text-3xl font-bold mb-4 flex items-center gap-3">
+                  <Clock className="w-7 h-7 text-chart-4" />
+                  Winner Selection
+                </h2>
+
+                <h3 id="randomness" className="text-xl font-semibold mb-4">Provably Fair Randomness</h3>
+                <p className="text-muted-foreground mb-6">
+                  Winners are selected using Solana's latest blockhash, a cryptographically secure random value generated by the blockchain network. This ensures the selection is tamper-proof and verifiable by anyone.
+                </p>
+                
+                <Card className="p-6 not-prose mb-6">
+                  <h4 className="font-semibold mb-3">Random Selection Algorithm</h4>
+                  <div className="bg-muted rounded-lg p-4 font-mono text-xs mb-4">
+                    <code>{`// 1. Fetch latest Solana blockhash
+const { blockhash } = await connection.getLatestBlockhash();
+
+// 2. Convert blockhash to numeric value
+const hashBuffer = Buffer.from(blockhash);
+const randomNumber = hashBuffer.readUInt32BE(0);
+
+// 3. Apply modulo to get index within entry count
+const winnerIndex = randomNumber % entries.length;
+
+// 4. Select entry at the resulting index
+const winner = entries[winnerIndex];`}</code>
+                  </div>
+                  <p className="text-sm text-muted-foreground">
+                    The blockhash changes with every Solana block (~400ms), providing a continuously refreshing source of randomness that is publicly verifiable on the blockchain.
+                  </p>
+                </Card>
+
+                <h3 id="auto-draw" className="text-xl font-semibold mb-4">Auto-Draw System</h3>
+                <p className="text-muted-foreground mb-6">
+                  Winners are selected automatically every 15 minutes. No manual intervention is required.
+                </p>
+
+                <Card className="p-6 not-prose">
+                  <div className="grid md:grid-cols-3 gap-6 mb-6">
+                    <div className="text-center">
+                      <div className="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-3">
+                        <Clock className="w-7 h-7 text-primary" />
+                      </div>
+                      <h4 className="font-semibold mb-2 text-sm">Timer Check</h4>
+                      <p className="text-xs text-muted-foreground">
+                        Server checks every 60 seconds if 15 minutes have elapsed since round creation
+                      </p>
+                    </div>
+
+                    <div className="text-center">
+                      <div className="w-14 h-14 bg-chart-2/10 rounded-full flex items-center justify-center mx-auto mb-3">
+                        <Shield className="w-7 h-7 text-chart-2" />
+                      </div>
+                      <h4 className="font-semibold mb-2 text-sm">Winner Selection</h4>
+                      <p className="text-xs text-muted-foreground">
+                        Uses Solana blockhash for verifiable randomness to select winner from entries
+                      </p>
+                    </div>
+
+                    <div className="text-center">
+                      <div className="w-14 h-14 bg-chart-3/10 rounded-full flex items-center justify-center mx-auto mb-3">
+                        <Coins className="w-7 h-7 text-chart-3" />
+                      </div>
+                      <h4 className="font-semibold mb-2 text-sm">Instant Payout</h4>
+                      <p className="text-xs text-muted-foreground">
+                        Entire pool sent to winner via blockchain transfer, new round starts immediately
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="bg-muted/50 rounded-lg p-4">
+                    <h4 className="font-semibold mb-2 text-sm">Round Lifecycle</h4>
+                    <div className="space-y-2 text-sm text-muted-foreground">
+                      <div className="flex items-center gap-2">
+                        <ChevronRight className="w-4 h-4" />
+                        <span>New round created when server starts (if none exists) or after winner is drawn</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <ChevronRight className="w-4 h-4" />
+                        <span>Users enter by sending 0.01 SOL, pool grows with each entry</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <ChevronRight className="w-4 h-4" />
+                        <span>After 15 minutes, system draws winner (if entries exist)</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <ChevronRight className="w-4 h-4" />
+                        <span>Winner receives entire pool, round completes, new round begins</span>
+                      </div>
+                    </div>
+                  </div>
+                </Card>
+              </section>
+
+              {/* Payouts */}
+              <section id="payouts" className="mb-12">
+                <h2 className="text-3xl font-bold mb-4 flex items-center gap-3">
+                  <Coins className="w-7 h-7 text-chart-3" />
+                  Payouts
+                </h2>
+                <p className="text-muted-foreground mb-6">
+                  When a winner is selected, the entire jackpot pool is automatically sent to their wallet address via a Solana blockchain transfer. The process is fully automated and completes within seconds.
+                </p>
+
+                <Card className="p-6 not-prose">
+                  <h4 className="font-semibold mb-4">Payout Process</h4>
+                  <div className="space-y-3 text-sm">
+                    <div className="flex gap-2">
+                      <span className="text-primary font-bold">1.</span>
+                      <div>
+                        <p className="font-medium mb-1">Calculate Payout Amount</p>
+                        <p className="text-muted-foreground">Total pool amount (0.01 SOL × number of entries)</p>
+                      </div>
+                    </div>
+                    <div className="flex gap-2">
+                      <span className="text-primary font-bold">2.</span>
+                      <div>
+                        <p className="font-medium mb-1">Create Transfer Transaction</p>
+                        <p className="text-muted-foreground">System Program transfer from pool keypair to winner's address</p>
+                      </div>
+                    </div>
+                    <div className="flex gap-2">
+                      <span className="text-primary font-bold">3.</span>
+                      <div>
+                        <p className="font-medium mb-1">Send & Confirm</p>
+                        <p className="text-muted-foreground">Transaction signed with pool private key and confirmed on blockchain</p>
+                      </div>
+                    </div>
+                    <div className="flex gap-2">
+                      <span className="text-primary font-bold">4.</span>
+                      <div>
+                        <p className="font-medium mb-1">Record Winner</p>
+                        <p className="text-muted-foreground">Winner info and payout signature saved to database and displayed on homepage</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="bg-muted/50 rounded-lg p-4 mt-6">
+                    <h4 className="font-semibold mb-2 text-sm">Payout Transaction Example</h4>
+                    <div className="bg-background rounded-lg p-3 font-mono text-xs">
+                      <code>{`const transaction = new Transaction().add(
+  SystemProgram.transfer({
+    fromPubkey: poolKeypair.publicKey,
+    toPubkey: winnerPublicKey,
+    lamports: totalPoolLamports
+  })
+);
+
+const signature = await sendAndConfirmTransaction(
+  connection,
+  transaction,
+  [poolKeypair]
+);`}</code>
+                    </div>
+                  </div>
+                </Card>
+              </section>
+
+              {/* Database Architecture */}
+              <section id="database" className="mb-12">
+                <h2 className="text-3xl font-bold mb-4 flex items-center gap-3">
+                  <Database className="w-7 h-7 text-chart-5" />
+                  Database Architecture
+                </h2>
+                <p className="text-muted-foreground mb-6">
+                  All jackpot data is stored in a PostgreSQL database using Drizzle ORM. Data persists across server restarts, ensuring no data loss and continuous operation.
+                </p>
+
+                <Card className="p-6 not-prose">
+                  <h4 className="font-semibold mb-4">Database Tables</h4>
+                  <div className="space-y-6">
+                    <div>
+                      <h5 className="font-mono text-sm font-semibold mb-2">rounds</h5>
+                      <p className="text-sm text-muted-foreground mb-2">Stores jackpot rounds (active or completed)</p>
+                      <div className="bg-muted rounded-lg p-3 text-xs font-mono space-y-1">
+                        <div><span className="text-chart-1">id</span> <span className="text-muted-foreground">varchar</span> (primary key)</div>
+                        <div><span className="text-chart-1">totalPool</span> <span className="text-muted-foreground">decimal</span> (accumulated SOL)</div>
+                        <div><span className="text-chart-1">entryCount</span> <span className="text-muted-foreground">integer</span> (number of entries)</div>
+                        <div><span className="text-chart-1">status</span> <span className="text-muted-foreground">text</span> (active/completed)</div>
+                        <div><span className="text-chart-1">createdAt</span> <span className="text-muted-foreground">timestamp</span> (for 15-min timer)</div>
+                        <div><span className="text-chart-1">winnerAddress</span> <span className="text-muted-foreground">text</span> (winner wallet)</div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <h5 className="font-mono text-sm font-semibold mb-2">entries</h5>
+                      <p className="text-sm text-muted-foreground mb-2">Records all jackpot entries</p>
+                      <div className="bg-muted rounded-lg p-3 text-xs font-mono space-y-1">
+                        <div><span className="text-chart-1">id</span> <span className="text-muted-foreground">varchar</span> (primary key)</div>
+                        <div><span className="text-chart-1">walletAddress</span> <span className="text-muted-foreground">text</span> (sender address)</div>
+                        <div><span className="text-chart-1">amount</span> <span className="text-muted-foreground">decimal</span> (0.01 SOL)</div>
+                        <div><span className="text-chart-1">transactionSignature</span> <span className="text-muted-foreground">text</span> (Solana tx sig)</div>
+                        <div><span className="text-chart-1">roundId</span> <span className="text-muted-foreground">varchar</span> (foreign key to rounds)</div>
+                        <div><span className="text-chart-1">timestamp</span> <span className="text-muted-foreground">timestamp</span></div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <h5 className="font-mono text-sm font-semibold mb-2">winners</h5>
+                      <p className="text-sm text-muted-foreground mb-2">Historical record of all winners</p>
+                      <div className="bg-muted rounded-lg p-3 text-xs font-mono space-y-1">
+                        <div><span className="text-chart-1">id</span> <span className="text-muted-foreground">varchar</span> (primary key)</div>
+                        <div><span className="text-chart-1">walletAddress</span> <span className="text-muted-foreground">text</span> (winner address)</div>
+                        <div><span className="text-chart-1">amount</span> <span className="text-muted-foreground">decimal</span> (prize amount)</div>
+                        <div><span className="text-chart-1">roundId</span> <span className="text-muted-foreground">varchar</span> (which round they won)</div>
+                        <div><span className="text-chart-1">transactionSignature</span> <span className="text-muted-foreground">text</span> (payout tx sig)</div>
+                        <div><span className="text-chart-1">timestamp</span> <span className="text-muted-foreground">timestamp</span></div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <h5 className="font-mono text-sm font-semibold mb-2">used_signatures</h5>
+                      <p className="text-sm text-muted-foreground mb-2">Prevents replay attacks by tracking all used transaction signatures</p>
+                      <div className="bg-muted rounded-lg p-3 text-xs font-mono space-y-1">
+                        <div><span className="text-chart-1">signature</span> <span className="text-muted-foreground">text</span> (primary key, unique)</div>
+                        <div><span className="text-chart-1">usedAt</span> <span className="text-muted-foreground">timestamp</span></div>
+                        <div><span className="text-chart-1">roundId</span> <span className="text-muted-foreground">varchar</span></div>
+                      </div>
+                      <div className="bg-amber-500/10 border border-amber-500/20 rounded-lg p-3 mt-2 text-xs">
+                        <p className="text-amber-600 dark:text-amber-400">
+                          <strong>Important:</strong> Signatures are never deleted. Once used, they cannot be reused in any future round, providing permanent replay protection.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </Card>
+              </section>
+
+              {/* Technical Details */}
+              <section id="technical" className="mb-12">
+                <h2 className="text-3xl font-bold mb-4">Technical Details</h2>
+                
+                <Card className="p-6 not-prose mb-6">
+                  <h4 className="font-semibold mb-4">Technology Stack</h4>
+                  <div className="grid md:grid-cols-2 gap-4 text-sm">
+                    <div>
+                      <p className="font-medium mb-2">Frontend</p>
+                      <ul className="space-y-1 text-muted-foreground">
+                        <li>• React + TypeScript</li>
+                        <li>• Wouter (routing)</li>
+                        <li>• TanStack Query (data fetching)</li>
+                        <li>• Tailwind CSS + Shadcn UI</li>
+                      </ul>
+                    </div>
+                    <div>
+                      <p className="font-medium mb-2">Backend</p>
+                      <ul className="space-y-1 text-muted-foreground">
+                        <li>• Express.js + TypeScript</li>
+                        <li>• @solana/web3.js SDK</li>
+                        <li>• PostgreSQL + Drizzle ORM</li>
+                        <li>• x402 HTTP Payment Protocol</li>
+                      </ul>
+                    </div>
+                  </div>
+                </Card>
+
+                <Card className="p-6 not-prose">
+                  <h4 className="font-semibold mb-4">Pool Wallet Details</h4>
+                  <div className="space-y-3 text-sm">
+                    <div>
+                      <p className="font-medium mb-1">Address</p>
+                      <code className="text-xs bg-muted px-2 py-1 rounded block break-all">
+                        DLiciyuupw23xrtkDhLGXu3GUWjn3C3kQoJsHBe4CiDR
+                      </code>
+                    </div>
+                    <div>
+                      <p className="font-medium mb-1">Network</p>
+                      <Badge variant="secondary">Solana Mainnet</Badge>
+                    </div>
+                    <div>
+                      <p className="font-medium mb-1">Persistence</p>
+                      <p className="text-muted-foreground">
+                        Pool keypair loaded from <code className="text-xs bg-muted px-1.5 py-0.5 rounded">JACKPOT_POOL_SECRET_KEY</code> environment variable. Same address across all restarts and rounds.
+                      </p>
+                    </div>
+                    <div>
+                      <p className="font-medium mb-1">Verification</p>
+                      <p className="text-muted-foreground">
+                        View pool balance and transaction history on Solana explorers:
+                        <a href="https://solscan.io/account/DLiciyuupw23xrtkDhLGXu3GUWjn3C3kQoJsHBe4CiDR" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline ml-1">
+                          Solscan
+                        </a>
+                        {" | "}
+                        <a href="https://explorer.solana.com/address/DLiciyuupw23xrtkDhLGXu3GUWjn3C3kQoJsHBe4CiDR" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
+                          Solana Explorer
+                        </a>
+                      </p>
+                    </div>
+                  </div>
+                </Card>
+              </section>
+
             </div>
-          </Card>
+          </main>
         </div>
-      </section>
-
-      {/* Persistent Wallet */}
-      <section className="py-16">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-3 mb-8">
-            <div className="w-12 h-12 bg-chart-1/10 rounded-lg flex items-center justify-center">
-              <Trophy className="w-6 h-6 text-chart-1" />
-            </div>
-            <h2 className="text-3xl font-bold">Persistent Jackpot Pool</h2>
-          </div>
-
-          <Card className="p-8">
-            <p className="text-lg text-muted-foreground mb-6">
-              The jackpot pool uses a single persistent Solana wallet that maintains the same address across all rounds and server restarts. This ensures transparency and allows users to verify the pool balance on-chain.
-            </p>
-
-            <div className="bg-muted/50 rounded-lg p-6 mb-6">
-              <div className="flex items-center justify-between mb-2">
-                <span className="text-sm font-medium text-muted-foreground">Pool Address</span>
-                <Badge variant="secondary" data-testid="badge-network">Solana Mainnet</Badge>
-              </div>
-              <code className="text-sm font-mono block break-all">
-                DLiciyuupw23xrtkDhLGXu3GUWjn3C3kQoJsHBe4CiDR
-              </code>
-            </div>
-
-            <div className="grid md:grid-cols-2 gap-4">
-              <div className="flex gap-3">
-                <CheckCircle2 className="w-5 h-5 text-chart-1 flex-shrink-0 mt-0.5" />
-                <div>
-                  <p className="font-medium mb-1">Same Address Forever</p>
-                  <p className="text-sm text-muted-foreground">
-                    Pool wallet persists across rounds and restarts
-                  </p>
-                </div>
-              </div>
-              <div className="flex gap-3">
-                <CheckCircle2 className="w-5 h-5 text-chart-1 flex-shrink-0 mt-0.5" />
-                <div>
-                  <p className="font-medium mb-1">On-Chain Verification</p>
-                  <p className="text-sm text-muted-foreground">
-                    Anyone can verify pool balance on Solana explorers
-                  </p>
-                </div>
-              </div>
-              <div className="flex gap-3">
-                <CheckCircle2 className="w-5 h-5 text-chart-1 flex-shrink-0 mt-0.5" />
-                <div>
-                  <p className="font-medium mb-1">Secure Storage</p>
-                  <p className="text-sm text-muted-foreground">
-                    Private key stored in encrypted environment variables
-                  </p>
-                </div>
-              </div>
-              <div className="flex gap-3">
-                <CheckCircle2 className="w-5 h-5 text-chart-1 flex-shrink-0 mt-0.5" />
-                <div>
-                  <p className="font-medium mb-1">Real Payouts</p>
-                  <p className="text-sm text-muted-foreground">
-                    Winners receive SOL directly from pool via blockchain
-                  </p>
-                </div>
-              </div>
-            </div>
-          </Card>
-        </div>
-      </section>
-
-      {/* Call to Action */}
-      <section className="py-16 bg-gradient-to-br from-primary/10 via-chart-2/10 to-chart-3/10">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <Trophy className="w-16 h-16 mx-auto mb-6 text-primary" />
-          <h2 className="text-4xl font-bold mb-4">Ready to Enter?</h2>
-          <p className="text-xl text-muted-foreground mb-8">
-            Join the jackpot with just 0.01 SOL and win the entire pool
-          </p>
-          <Button asChild size="lg" className="gap-2" data-testid="button-enter-jackpot-cta">
-            <Link href="/">
-              Enter Jackpot Now
-              <ArrowRight className="w-5 h-5" />
-            </Link>
-          </Button>
-        </div>
-      </section>
+      </div>
     </div>
   );
 }
