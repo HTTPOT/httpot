@@ -2,6 +2,7 @@ import { Link, useLocation } from "wouter";
 import { CreditCard } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import logoImage from "@assets/httpot-logo.png";
 
 export function Navigation() {
   const [location] = useLocation();
@@ -12,7 +13,7 @@ export function Navigation() {
         <div className="flex items-center justify-between h-16">
           <Link href="/">
             <div className="hover-elevate rounded-md px-3 py-2 -ml-3 cursor-pointer" data-testid="link-home">
-              <h1 className="text-2xl font-bold">HTTPOT</h1>
+              <img src={logoImage} alt="HTTPOT" className="h-8" />
             </div>
           </Link>
 
