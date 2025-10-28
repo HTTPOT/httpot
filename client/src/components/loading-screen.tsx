@@ -9,6 +9,7 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
   const [showStatic, setShowStatic] = useState(false);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const audioContextRef = useRef<AudioContext | null>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -43,13 +44,14 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
   }, [showStatic, onComplete]);
 
   useEffect(() => {
-    if (showStatic && canvasRef.current) {
+    if (showStatic && canvasRef.current && containerRef.current) {
       const canvas = canvasRef.current;
       const ctx = canvas.getContext('2d');
       if (!ctx) return;
 
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
+      const container = containerRef.current;
+      canvas.width = container.offsetWidth;
+      canvas.height = container.offsetHeight;
 
       const drawStatic = () => {
         const imageData = ctx.createImageData(canvas.width, canvas.height);
@@ -124,11 +126,15 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
   }, []);
 
   return (
-    <div className="fixed inset-0 bg-black z-50 flex flex-col items-center justify-center p-8">
+    <div 
+      ref={containerRef}
+      className="w-full h-full bg-black flex flex-col items-center justify-center p-8 relative"
+      data-testid="loading-screen"
+    >
       {showStatic && (
         <canvas
           ref={canvasRef}
-          className="fixed inset-0 z-50"
+          className="absolute inset-0 w-full h-full z-50"
           data-testid="static-canvas"
         />
       )}
