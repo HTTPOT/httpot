@@ -345,6 +345,27 @@ export default function Home() {
               </div>
             </div>
 
+            {/* Combined Notices */}
+            <div className="space-y-2">
+              <div className="bg-white/5 border border-white/20 rounded p-2">
+                <div className="flex items-start gap-1.5">
+                  <Shield className="w-3.5 h-3.5 text-white mt-0.5 flex-shrink-0" />
+                  <p className="text-xs text-muted-foreground">
+                    <span className="font-semibold text-white">Token Required:</span> Hold 500,000+ $HTTPOT tokens
+                  </p>
+                </div>
+              </div>
+
+              <div className="bg-destructive/5 border border-destructive/20 rounded p-2">
+                <div className="flex items-start gap-1.5">
+                  <AlertCircle className="w-3.5 h-3.5 text-destructive mt-0.5 flex-shrink-0" />
+                  <p className="text-xs text-muted-foreground">
+                    <span className="font-semibold text-destructive">Warning:</span> Payment without tokens = funds added to jackpot
+                  </p>
+                </div>
+              </div>
+            </div>
+
             {/* Instructions */}
             <div className="bg-muted/50 rounded p-2">
               <div className="flex items-start gap-1.5">
@@ -352,6 +373,7 @@ export default function Home() {
                 <div className="text-xs">
                   <p className="font-medium mb-1">Payment Instructions:</p>
                   <ol className="list-decimal list-inside space-y-0.5 text-muted-foreground">
+                    <li>Ensure you hold 500,000+ $HTTPOT tokens</li>
                     <li>Send exactly 0.05 SOL (native) to the address above</li>
                     <li>Wait for transaction confirmation</li>
                     <li>Paste the transaction signature below</li>
@@ -417,6 +439,41 @@ export default function Home() {
               </div>
             </Card>
 
+            {/* Token Balance Details (if token error) */}
+            {errorDetails?.required !== undefined && (
+              <Card className="p-4 border-white/20 bg-white/5">
+                <div className="space-y-3">
+                  <div className="flex items-center gap-2">
+                    <Lock className="w-4 h-4 text-white" />
+                    <p className="text-sm font-semibold text-white">Token Requirement</p>
+                  </div>
+                  <div className="space-y-2 text-sm">
+                    <div className="flex justify-between">
+                      <span className="text-muted-foreground">Required Balance:</span>
+                      <span className="font-mono font-semibold">{errorDetails.required.toLocaleString()} tokens</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-muted-foreground">Your Balance:</span>
+                      <span className="font-mono font-semibold">{errorDetails.current?.toLocaleString() || '0'} tokens</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-muted-foreground">Shortfall:</span>
+                      <span className="font-mono font-semibold text-destructive">
+                        {((errorDetails.required || 0) - (errorDetails.current || 0)).toLocaleString()} tokens
+                      </span>
+                    </div>
+                  </div>
+                  {errorDetails.tokenMint && (
+                    <div className="pt-2 border-t border-border">
+                      <p className="text-xs text-muted-foreground mb-1">Token Mint Address:</p>
+                      <code className="text-xs bg-background px-2 py-1 rounded block break-all font-mono">
+                        {errorDetails.tokenMint}
+                      </code>
+                    </div>
+                  )}
+                </div>
+              </Card>
+            )}
 
             {/* Helpful Hint */}
             {errorDetails?.hint && (
@@ -488,6 +545,22 @@ export default function Home() {
                     <li className="flex gap-2">
                       <span className="text-white">•</span>
                       <span>Make sure you sent native SOL, not wrapped SOL or other tokens</span>
+                    </li>
+                  </>
+                )}
+                {errorDetails?.required !== undefined && (
+                  <>
+                    <li className="flex gap-2">
+                      <span className="text-white">•</span>
+                      <span>You need to acquire more tokens to meet the minimum balance requirement</span>
+                    </li>
+                    <li className="flex gap-2">
+                      <span className="text-white">•</span>
+                      <span>Check that you're using the correct wallet that holds the tokens</span>
+                    </li>
+                    <li className="flex gap-2">
+                      <span className="text-white">•</span>
+                      <span>Visit <Link href="/how-it-works" className="text-white hover:underline">How It Works</Link> to learn more about token requirements</span>
                     </li>
                   </>
                 )}
