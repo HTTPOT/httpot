@@ -71,6 +71,12 @@ export default function HowItWorks() {
                 >
                   Native SOL Requirement
                 </a>
+                <a 
+                  href="#token-gating" 
+                  className="block py-1 pl-8 pr-4 text-muted-foreground/80 hover:text-foreground transition-colors"
+                >
+                  Token-Gating
+                </a>
                 
                 <a 
                   href="#winner-selection" 
@@ -235,7 +241,19 @@ export default function HowItWorks() {
                       <div>
                         <h4 className="font-semibold mb-2">Blockchain Verification</h4>
                         <p className="text-sm text-muted-foreground">
-                          Server fetches and verifies your payment on the Solana blockchain, checking recipient, amount, and confirmation status. Once verified, your entry is created.
+                          Server fetches and verifies your payment on the Solana blockchain, checking recipient, amount, and confirmation status.
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="flex gap-4">
+                      <div className="flex-shrink-0 w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center text-sm font-bold text-primary">
+                        6
+                      </div>
+                      <div>
+                        <h4 className="font-semibold mb-2">Token Balance Verification</h4>
+                        <p className="text-sm text-muted-foreground">
+                          System checks if your wallet holds the required SPL token balance. Once both payment and token requirements are met, your entry is created.
                         </p>
                       </div>
                     </div>
@@ -309,7 +327,7 @@ export default function HowItWorks() {
                 </Card>
 
                 <h3 id="native-sol" className="text-xl font-semibold mb-4">Native SOL Requirement</h3>
-                <Card className="p-6 not-prose border-amber-500/20 bg-amber-500/5">
+                <Card className="p-6 not-prose border-amber-500/20 bg-amber-500/5 mb-6">
                   <div className="flex gap-3">
                     <Lock className="w-5 h-5 text-amber-600 dark:text-amber-400 flex-shrink-0 mt-0.5" />
                     <div>
@@ -326,6 +344,52 @@ export default function HowItWorks() {
                           <li>Convert all wSOL back to native SOL</li>
                           <li>Then send native SOL to the jackpot address</li>
                         </ol>
+                      </div>
+                    </div>
+                  </div>
+                </Card>
+
+                <h3 id="token-gating" className="text-xl font-semibold mb-4">SPL Token Requirement (Token-Gating)</h3>
+                <Card className="p-6 not-prose border-primary/20 bg-primary/5">
+                  <div className="flex gap-3">
+                    <Shield className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
+                    <div>
+                      <p className="font-semibold mb-2 text-primary">Token Holders Only</p>
+                      <p className="text-sm text-muted-foreground mb-3">
+                        To enter the jackpot, your wallet must hold a minimum balance of the required SPL token. This ensures only community members can participate.
+                      </p>
+                      <div className="bg-background rounded-lg p-4 space-y-3 text-sm">
+                        <div>
+                          <p className="font-semibold mb-1">Required Token</p>
+                          <code className="text-xs bg-muted px-2 py-1 rounded block break-all">
+                            3g5HGDWjKhX622BDS8PPXtHHHZTxQqPGmq2TJ9fppump
+                          </code>
+                        </div>
+                        <div>
+                          <p className="font-semibold mb-1">Minimum Balance</p>
+                          <p className="text-muted-foreground">500,000 tokens</p>
+                        </div>
+                        <div className="border-t border-border pt-3">
+                          <p className="font-semibold mb-2">How It Works</p>
+                          <div className="space-y-2 text-muted-foreground">
+                            <div className="flex gap-2">
+                              <span className="text-primary">•</span>
+                              <span>After verifying your 0.01 SOL payment, the system checks your wallet's token balance</span>
+                            </div>
+                            <div className="flex gap-2">
+                              <span className="text-primary">•</span>
+                              <span>If you hold at least 500,000 tokens, your entry is approved</span>
+                            </div>
+                            <div className="flex gap-2">
+                              <span className="text-primary">•</span>
+                              <span>If your balance is below the requirement, entry is rejected with an error showing your current balance</span>
+                            </div>
+                            <div className="flex gap-2">
+                              <span className="text-primary">•</span>
+                              <span>Token check happens on-chain using Solana's SPL token program</span>
+                            </div>
+                          </div>
+                        </div>
                       </div>
                     </div>
                   </div>
