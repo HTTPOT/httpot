@@ -9,7 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest, queryClient } from "@/lib/queryClient";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Navigation } from "@/components/navigation";
 import { Link } from "wouter";
 
@@ -52,12 +52,31 @@ export default function Home() {
   const [paymentDetails, setPaymentDetails] = useState<PaymentDetails | null>(null);
   const [transactionSignature, setTransactionSignature] = useState("");
   const [copied, setCopied] = useState(false);
+  const [localTimeRemaining, setLocalTimeRemaining] = useState(0);
 
   // Fetch current jackpot data
   const { data: jackpotData, isLoading: isJackpotLoading } = useQuery<JackpotData>({
     queryKey: ["/api/jackpot/current"],
     refetchInterval: 5000, // Refresh every 5 seconds
   });
+
+  // Client-side countdown timer that updates every second
+  useEffect(() => {
+    if (jackpotData?.timeRemaining) {
+      setLocalTimeRemaining(jackpotData.timeRemaining);
+    }
+  }, [jackpotData?.timeRemaining]);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setLocalTimeRemaining((prev) => {
+        if (prev <= 0) return 0;
+        return prev - 1000; // Decrease by 1 second
+      });
+    }, 1000);
+
+    return () => clearInterval(interval);
+  }, []);
 
   // Fetch recent entries
   const { data: recentEntries, isLoading: isEntriesLoading } = useQuery<any[]>({
@@ -217,7 +236,6 @@ export default function Home() {
 
   const totalPool = jackpotData?.totalPool || 0;
   const entryCount = jackpotData?.entryCount || 0;
-  const timeRemaining = jackpotData?.timeRemaining || 0;
   const odds = entryCount > 0 ? `1 in ${entryCount}` : "—";
 
   // Format time remaining as mm:ss
@@ -703,8 +721,8 @@ export default function Home() {
               <div className="text-3xl font-bold tabular-nums mb-1" data-testid="text-time-to-draw">
                 {isJackpotLoading ? (
                   <div className="h-9 bg-muted rounded animate-pulse" />
-                ) : timeRemaining > 0 ? (
-                  formatTimeRemaining(timeRemaining)
+                ) : localTimeRemaining > 0 ? (
+                  formatTimeRemaining(localTimeRemaining)
                 ) : (
                   "Drawing..."
                 )}
