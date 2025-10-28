@@ -1,4 +1,4 @@
-import { TrendingUp, Sparkles, Trophy, Clock, Users, Coins, CreditCard, Copy, Check, AlertCircle, Shield, XCircle, Info, Lock } from "lucide-react";
+import { TrendingUp, Sparkles, Trophy, Clock, Users, Coins, CreditCard, Copy, Check, AlertCircle, Shield, XCircle, Info, Lock, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -289,59 +289,105 @@ export default function Home() {
     <div className="min-h-screen bg-black">
       {/* Windows 95 Style Header */}
       <WindowsHeader />
-          {/* x402 Payment Modal */}
+          {/* x402 Payment Modal - Windows 95 Style */}
           <Dialog open={showPaymentModal} onOpenChange={setShowPaymentModal}>
-        <DialogContent className="sm:max-w-[480px]" data-testid="dialog-payment">
-          <DialogHeader>
-            <DialogTitle className="flex items-center gap-2">
-              <CreditCard className="w-5 h-5 text-white" />
-              402 Payment Required
-            </DialogTitle>
-            <DialogDescription>
-              Send 0.05 SOL to the jackpot pool address to enter
-            </DialogDescription>
-          </DialogHeader>
+        <DialogContent 
+          className="sm:max-w-[520px] p-0 gap-0 font-mono border-0"
+          style={{
+            background: '#c0c0c0',
+            border: '2px solid',
+            borderColor: '#ffffff #000000 #000000 #ffffff',
+            boxShadow: 'inset 1px 1px 0 #dfdfdf, inset -1px -1px 0 #808080',
+          }}
+          data-testid="dialog-payment"
+        >
+          {/* Windows 95 Title Bar */}
+          <div 
+            className="h-7 px-1 flex items-center justify-between text-white text-xs font-bold cursor-move"
+            style={{
+              background: 'linear-gradient(to right, #000080, #1084d0)',
+            }}
+          >
+            <div className="flex items-center gap-2 px-1">
+              <CreditCard className="w-3.5 h-3.5" />
+              <span>402 Payment Required</span>
+            </div>
+            <button
+              onClick={() => setShowPaymentModal(false)}
+              className="w-5 h-5 flex items-center justify-center"
+              style={{
+                background: '#c0c0c0',
+                border: '1px solid',
+                borderColor: '#ffffff #000000 #000000 #ffffff',
+                boxShadow: 'inset 1px 1px 0 #dfdfdf, inset -1px -1px 0 #808080',
+              }}
+            >
+              <X className="w-2.5 h-2.5 text-black" strokeWidth={3} />
+            </button>
+          </div>
 
-          <div className="space-y-3">
+          {/* Windows 95 Content Area */}
+          <div className="p-4 space-y-3 text-black">
+            <p className="text-xs mb-3">Send 0.05 SOL to the jackpot pool address to enter</p>
+
             {/* Payment Details */}
             <div className="space-y-2">
-              <Label htmlFor="jackpot-address" className="text-xs font-medium">
-                Jackpot Pool Address
-              </Label>
+              <div className="text-xs font-bold">Jackpot Pool Address:</div>
               <div className="flex gap-2">
-                <Input
+                <input
                   id="jackpot-address"
                   value={paymentDetails?.address || ""}
                   readOnly
-                  className="font-mono text-xs h-8"
+                  className="flex-1 px-2 py-1 text-xs"
+                  style={{
+                    background: '#ffffff',
+                    border: '2px solid',
+                    borderColor: '#808080 #dfdfdf #dfdfdf #808080',
+                    boxShadow: 'inset -1px -1px 0 #ffffff, inset 1px 1px 0 #000000',
+                  }}
                   data-testid="input-jackpot-address"
                 />
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="icon"
-                  className="h-8 w-8"
+                <button
                   onClick={handleCopyAddress}
+                  className="px-3 h-7 text-xs"
+                  style={{
+                    background: '#c0c0c0',
+                    border: '2px solid',
+                    borderColor: '#ffffff #000000 #000000 #ffffff',
+                    boxShadow: 'inset 1px 1px 0 #dfdfdf, inset -1px -1px 0 #808080',
+                  }}
                   data-testid="button-copy-address"
                 >
-                  {copied ? (
-                    <Check className="w-3 h-3 text-green-500" />
-                  ) : (
-                    <Copy className="w-3 h-3" />
-                  )}
-                </Button>
+                  {copied ? "✓" : "COPY"}
+                </button>
               </div>
 
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <Label className="text-xs font-medium">Amount</Label>
-                  <div className="px-2 py-1.5 bg-muted rounded-md font-mono text-xs" data-testid="text-payment-amount">
+                  <div className="text-xs font-bold mb-1">Amount:</div>
+                  <div 
+                    className="px-2 py-1 text-xs"
+                    style={{
+                      background: '#ffffff',
+                      border: '2px solid',
+                      borderColor: '#808080 #dfdfdf #dfdfdf #808080',
+                    }}
+                    data-testid="text-payment-amount"
+                  >
                     {paymentDetails?.amount} {paymentDetails?.currency}
                   </div>
                 </div>
                 <div>
-                  <Label className="text-xs font-medium">Network</Label>
-                  <div className="px-2 py-1.5 bg-muted rounded-md text-xs" data-testid="text-payment-network">
+                  <div className="text-xs font-bold mb-1">Network:</div>
+                  <div 
+                    className="px-2 py-1 text-xs"
+                    style={{
+                      background: '#ffffff',
+                      border: '2px solid',
+                      borderColor: '#808080 #dfdfdf #dfdfdf #808080',
+                    }}
+                    data-testid="text-payment-network"
+                  >
                     {paymentDetails?.network}
                   </div>
                 </div>
@@ -350,220 +396,310 @@ export default function Home() {
 
             {/* Combined Notices */}
             <div className="space-y-2">
-              <div className="bg-white/5 border border-white/20 rounded p-2">
+              <div 
+                className="p-2"
+                style={{
+                  background: '#ffffcc',
+                  border: '2px solid',
+                  borderColor: '#808080 #dfdfdf #dfdfdf #808080',
+                }}
+              >
                 <div className="flex items-start gap-1.5">
-                  <Shield className="w-3.5 h-3.5 text-white mt-0.5 flex-shrink-0" />
-                  <p className="text-xs text-muted-foreground">
-                    <span className="font-semibold text-white">Token Required:</span> Hold 500,000+ $HTTPOT tokens
+                  <Shield className="w-3.5 h-3.5 text-black mt-0.5 flex-shrink-0" />
+                  <p className="text-xs">
+                    <span className="font-bold">Token Required:</span> Hold 500,000+ $HTTPOT tokens
                   </p>
                 </div>
               </div>
 
-              <div className="bg-destructive/5 border border-destructive/20 rounded p-2">
+              <div 
+                className="p-2"
+                style={{
+                  background: '#ffcccc',
+                  border: '2px solid',
+                  borderColor: '#808080 #dfdfdf #dfdfdf #808080',
+                }}
+              >
                 <div className="flex items-start gap-1.5">
-                  <AlertCircle className="w-3.5 h-3.5 text-destructive mt-0.5 flex-shrink-0" />
-                  <p className="text-xs text-muted-foreground">
-                    <span className="font-semibold text-destructive">Warning:</span> Payment without tokens = funds added to jackpot
+                  <AlertCircle className="w-3.5 h-3.5 text-black mt-0.5 flex-shrink-0" />
+                  <p className="text-xs">
+                    <span className="font-bold">Warning:</span> Payment without tokens = funds added to jackpot
                   </p>
                 </div>
               </div>
             </div>
 
             {/* Instructions */}
-            <div className="bg-muted/50 rounded p-2">
-              <div className="flex items-start gap-1.5">
-                <AlertCircle className="w-3.5 h-3.5 text-muted-foreground mt-0.5 flex-shrink-0" />
-                <div className="text-xs">
-                  <p className="font-medium mb-1">Payment Instructions:</p>
-                  <ol className="list-decimal list-inside space-y-0.5 text-muted-foreground">
-                    <li>Ensure you hold 500,000+ $HTTPOT tokens</li>
-                    <li>Send exactly 0.05 SOL (native) to the address above</li>
-                    <li>Wait for transaction confirmation</li>
-                    <li>Paste the transaction signature below</li>
-                    <li>Click Submit to complete entry</li>
-                  </ol>
-                </div>
+            <div 
+              className="p-2"
+              style={{
+                background: '#ffffff',
+                border: '2px solid',
+                borderColor: '#808080 #dfdfdf #dfdfdf #808080',
+              }}
+            >
+              <div className="text-xs">
+                <p className="font-bold mb-1">Payment Instructions:</p>
+                <ol className="list-decimal list-inside space-y-0.5">
+                  <li>Ensure you hold 500,000+ $HTTPOT tokens</li>
+                  <li>Send exactly 0.05 SOL (native) to the address above</li>
+                  <li>Wait for transaction confirmation</li>
+                  <li>Paste the transaction signature below</li>
+                  <li>Click Submit to complete entry</li>
+                </ol>
               </div>
             </div>
 
             {/* Transaction Signature Input */}
-            <div className="space-y-1.5">
-              <Label htmlFor="tx-signature" className="text-xs font-medium">
-                Transaction Signature
-              </Label>
-              <Input
+            <div>
+              <div className="text-xs font-bold mb-1">Transaction Signature:</div>
+              <input
                 id="tx-signature"
-                placeholder="Enter Solana transaction signature"
+                placeholder="Enter Solana transaction signature..."
                 value={transactionSignature}
                 onChange={(e) => setTransactionSignature(e.target.value)}
-                className="font-mono text-xs h-8"
+                className="w-full px-2 py-1 text-xs"
+                style={{
+                  background: '#ffffff',
+                  border: '2px solid',
+                  borderColor: '#808080 #dfdfdf #dfdfdf #808080',
+                  boxShadow: 'inset -1px -1px 0 #ffffff, inset 1px 1px 0 #000000',
+                }}
                 data-testid="input-transaction-signature"
               />
             </div>
           </div>
 
-          <DialogFooter>
-            <Button
-              variant="outline"
+          {/* Windows 95 Button Area */}
+          <div className="px-4 pb-4 flex justify-end gap-2">
+            <button
               onClick={() => setShowPaymentModal(false)}
+              className="px-6 h-7 text-xs font-bold"
+              style={{
+                background: '#c0c0c0',
+                border: '2px solid',
+                borderColor: '#ffffff #000000 #000000 #ffffff',
+                boxShadow: 'inset 1px 1px 0 #dfdfdf, inset -1px -1px 0 #808080',
+              }}
               data-testid="button-cancel-payment"
             >
               Cancel
-            </Button>
-            <Button
+            </button>
+            <button
               onClick={handleSubmitPayment}
               disabled={!transactionSignature.trim() || enterMutation.isPending}
+              className="px-6 h-7 text-xs font-bold disabled:opacity-50"
+              style={{
+                background: '#c0c0c0',
+                border: '2px solid',
+                borderColor: '#ffffff #000000 #000000 #ffffff',
+                boxShadow: 'inset 1px 1px 0 #dfdfdf, inset -1px -1px 0 #808080',
+              }}
               data-testid="button-submit-payment"
             >
               {enterMutation.isPending ? "Verifying..." : "Submit Payment"}
-            </Button>
-          </DialogFooter>
+            </button>
+          </div>
         </DialogContent>
       </Dialog>
 
-      {/* Error Dialog with Better Explanations */}
+      {/* Error Dialog - Windows 95 Style */}
       <Dialog open={showErrorDialog} onOpenChange={setShowErrorDialog}>
-        <DialogContent className="sm:max-w-[600px]" data-testid="dialog-error">
-          <DialogHeader>
-            <DialogTitle className="flex items-center gap-2">
-              <XCircle className="w-5 h-5 text-destructive" />
-              {errorDetails?.error || "Entry Failed"}
-            </DialogTitle>
-          </DialogHeader>
+        <DialogContent 
+          className="sm:max-w-[600px] p-0 gap-0 font-mono border-0"
+          style={{
+            background: '#c0c0c0',
+            border: '2px solid',
+            borderColor: '#ffffff #000000 #000000 #ffffff',
+            boxShadow: 'inset 1px 1px 0 #dfdfdf, inset -1px -1px 0 #808080',
+          }}
+          data-testid="dialog-error"
+        >
+          {/* Windows 95 Title Bar */}
+          <div 
+            className="h-7 px-1 flex items-center justify-between text-white text-xs font-bold"
+            style={{
+              background: 'linear-gradient(to right, #000080, #1084d0)',
+            }}
+          >
+            <div className="flex items-center gap-2 px-1">
+              <XCircle className="w-3.5 h-3.5" />
+              <span>{errorDetails?.error || "Entry Failed"}</span>
+            </div>
+            <button
+              onClick={() => setShowErrorDialog(false)}
+              className="w-5 h-5 flex items-center justify-center"
+              style={{
+                background: '#c0c0c0',
+                border: '1px solid',
+                borderColor: '#ffffff #000000 #000000 #ffffff',
+                boxShadow: 'inset 1px 1px 0 #dfdfdf, inset -1px -1px 0 #808080',
+              }}
+            >
+              <X className="w-2.5 h-2.5 text-black" strokeWidth={3} />
+            </button>
+          </div>
 
-          <div className="space-y-4 py-4">
+          {/* Windows 95 Content Area */}
+          <div className="p-4 space-y-3 text-black max-h-[70vh] overflow-y-auto">
             {/* Main Error Message */}
-            <Card className="p-4 border-destructive/20 bg-destructive/5">
-              <div className="flex gap-3">
-                <AlertCircle className="w-5 h-5 text-destructive flex-shrink-0 mt-0.5" />
-                <div className="space-y-2 flex-1">
-                  <p className="text-sm font-medium">{errorDetails?.message}</p>
-                </div>
+            <div 
+              className="p-3"
+              style={{
+                background: '#ffcccc',
+                border: '2px solid',
+                borderColor: '#808080 #dfdfdf #dfdfdf #808080',
+              }}
+            >
+              <div className="flex gap-2">
+                <AlertCircle className="w-4 h-4 text-black flex-shrink-0 mt-0.5" />
+                <p className="text-xs font-bold">{errorDetails?.message}</p>
               </div>
-            </Card>
+            </div>
 
             {/* Token Balance Details (if token error) */}
             {errorDetails?.required !== undefined && (
-              <Card className="p-4 border-white/20 bg-white/5">
-                <div className="space-y-3">
+              <div 
+                className="p-3"
+                style={{
+                  background: '#ffffff',
+                  border: '2px solid',
+                  borderColor: '#808080 #dfdfdf #dfdfdf #808080',
+                }}
+              >
+                <div className="space-y-2">
                   <div className="flex items-center gap-2">
-                    <Lock className="w-4 h-4 text-white" />
-                    <p className="text-sm font-semibold text-white">Token Requirement</p>
+                    <Lock className="w-3.5 h-3.5 text-black" />
+                    <p className="text-xs font-bold">Token Requirement</p>
                   </div>
-                  <div className="space-y-2 text-sm">
+                  <div className="space-y-1 text-xs">
                     <div className="flex justify-between">
-                      <span className="text-muted-foreground">Required Balance:</span>
-                      <span className="font-mono font-semibold">{errorDetails.required.toLocaleString()} tokens</span>
+                      <span>Required Balance:</span>
+                      <span className="font-bold">{errorDetails.required.toLocaleString()} tokens</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-muted-foreground">Your Balance:</span>
-                      <span className="font-mono font-semibold">{errorDetails.current?.toLocaleString() || '0'} tokens</span>
+                      <span>Your Balance:</span>
+                      <span className="font-bold">{errorDetails.current?.toLocaleString() || '0'} tokens</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-muted-foreground">Shortfall:</span>
-                      <span className="font-mono font-semibold text-destructive">
+                      <span>Shortfall:</span>
+                      <span className="font-bold">
                         {((errorDetails.required || 0) - (errorDetails.current || 0)).toLocaleString()} tokens
                       </span>
                     </div>
                   </div>
                   {errorDetails.tokenMint && (
-                    <div className="pt-2 border-t border-border">
-                      <p className="text-xs text-muted-foreground mb-1">Token Mint Address:</p>
-                      <code className="text-xs bg-background px-2 py-1 rounded block break-all font-mono">
+                    <div className="pt-2 border-t border-black/20">
+                      <p className="text-xs mb-1">Token Mint Address:</p>
+                      <code className="text-[10px] bg-white px-2 py-1 block break-all border border-black/20">
                         {errorDetails.tokenMint}
                       </code>
                     </div>
                   )}
                 </div>
-              </Card>
+              </div>
             )}
 
             {/* Helpful Hint */}
             {errorDetails?.hint && (
-              <Card className="p-4 border-chart-2/20 bg-chart-2/5">
-                <div className="flex gap-3">
-                  <Info className="w-5 h-5 text-chart-2 flex-shrink-0 mt-0.5" />
+              <div 
+                className="p-3"
+                style={{
+                  background: '#ffffcc',
+                  border: '2px solid',
+                  borderColor: '#808080 #dfdfdf #dfdfdf #808080',
+                }}
+              >
+                <div className="flex gap-2">
+                  <Info className="w-3.5 h-3.5 text-black flex-shrink-0 mt-0.5" />
                   <div>
-                    <p className="text-sm font-medium text-chart-2 mb-1">How to Fix</p>
-                    <p className="text-sm text-muted-foreground">{errorDetails.hint}</p>
+                    <p className="text-xs font-bold mb-1">How to Fix</p>
+                    <p className="text-xs">{errorDetails.hint}</p>
                   </div>
                 </div>
-              </Card>
+              </div>
             )}
 
             {/* Common Solutions */}
-            <div className="bg-muted/50 rounded-lg p-4">
-              <p className="text-sm font-medium mb-2">Common Solutions:</p>
-              <ul className="space-y-2 text-sm text-muted-foreground">
+            <div 
+              className="p-3"
+              style={{
+                background: '#ffffff',
+                border: '2px solid',
+                borderColor: '#808080 #dfdfdf #dfdfdf #808080',
+              }}
+            >
+              <p className="text-xs font-bold mb-2">Common Solutions:</p>
+              <ul className="space-y-1 text-xs">
                 {errorDetails?.error?.includes("Transaction not found") && (
                   <>
-                    <li className="flex gap-2">
-                      <span className="text-white">•</span>
+                    <li className="flex gap-1.5">
+                      <span>•</span>
                       <span>Wait a few seconds for the transaction to confirm on the blockchain</span>
                     </li>
-                    <li className="flex gap-2">
-                      <span className="text-white">•</span>
+                    <li className="flex gap-1.5">
+                      <span>•</span>
                       <span>Check that you copied the complete transaction signature</span>
                     </li>
                   </>
                 )}
                 {errorDetails?.error?.includes("Transaction already used") && (
                   <>
-                    <li className="flex gap-2">
-                      <span className="text-white">•</span>
+                    <li className="flex gap-1.5">
+                      <span>•</span>
                       <span>This transaction has already been used for an entry</span>
                     </li>
-                    <li className="flex gap-2">
-                      <span className="text-white">•</span>
+                    <li className="flex gap-1.5">
+                      <span>•</span>
                       <span>Send a new payment of 0.05 SOL to enter again</span>
                     </li>
                   </>
                 )}
                 {errorDetails?.error?.includes("Wrapped SOL") && (
                   <>
-                    <li className="flex gap-2">
-                      <span className="text-white">•</span>
+                    <li className="flex gap-1.5">
+                      <span>•</span>
                       <span>Open your wallet and find "wSOL" in your token list</span>
                     </li>
-                    <li className="flex gap-2">
-                      <span className="text-white">•</span>
+                    <li className="flex gap-1.5">
+                      <span>•</span>
                       <span>Click on wSOL → Manage → Unwrap to convert to native SOL</span>
                     </li>
-                    <li className="flex gap-2">
-                      <span className="text-white">•</span>
+                    <li className="flex gap-1.5">
+                      <span>•</span>
                       <span>Then send native SOL (not from your wSOL token account)</span>
                     </li>
                   </>
                 )}
                 {errorDetails?.error?.includes("No valid transfer") && (
                   <>
-                    <li className="flex gap-2">
-                      <span className="text-white">•</span>
+                    <li className="flex gap-1.5">
+                      <span>•</span>
                       <span>Ensure you sent exactly 0.05 SOL (not more, not less)</span>
                     </li>
-                    <li className="flex gap-2">
-                      <span className="text-white">•</span>
+                    <li className="flex gap-1.5">
+                      <span>•</span>
                       <span>Verify the payment was sent to the correct jackpot address</span>
                     </li>
-                    <li className="flex gap-2">
-                      <span className="text-white">•</span>
+                    <li className="flex gap-1.5">
+                      <span>•</span>
                       <span>Make sure you sent native SOL, not wrapped SOL or other tokens</span>
                     </li>
                   </>
                 )}
                 {errorDetails?.required !== undefined && (
                   <>
-                    <li className="flex gap-2">
-                      <span className="text-white">•</span>
+                    <li className="flex gap-1.5">
+                      <span>•</span>
                       <span>You need to acquire more tokens to meet the minimum balance requirement</span>
                     </li>
-                    <li className="flex gap-2">
-                      <span className="text-white">•</span>
+                    <li className="flex gap-1.5">
+                      <span>•</span>
                       <span>Check that you're using the correct wallet that holds the tokens</span>
                     </li>
-                    <li className="flex gap-2">
-                      <span className="text-white">•</span>
-                      <span>Visit <Link href="/how-it-works" className="text-white hover:underline">How It Works</Link> to learn more about token requirements</span>
+                    <li className="flex gap-1.5">
+                      <span>•</span>
+                      <span>Visit <Link href="/how-it-works" className="underline">How It Works</Link> to learn more about token requirements</span>
                     </li>
                   </>
                 )}
@@ -571,24 +707,38 @@ export default function Home() {
             </div>
           </div>
 
-          <DialogFooter>
-            <Button
-              variant="outline"
+          {/* Windows 95 Button Area */}
+          <div className="px-4 pb-4 flex justify-end gap-2">
+            <button
               onClick={() => setShowErrorDialog(false)}
+              className="px-6 h-7 text-xs font-bold"
+              style={{
+                background: '#c0c0c0',
+                border: '2px solid',
+                borderColor: '#ffffff #000000 #000000 #ffffff',
+                boxShadow: 'inset 1px 1px 0 #dfdfdf, inset -1px -1px 0 #808080',
+              }}
               data-testid="button-close-error"
             >
               Close
-            </Button>
-            <Button
+            </button>
+            <button
               onClick={() => {
                 setShowErrorDialog(false);
                 handleEnterJackpot();
               }}
+              className="px-6 h-7 text-xs font-bold"
+              style={{
+                background: '#c0c0c0',
+                border: '2px solid',
+                borderColor: '#ffffff #000000 #000000 #ffffff',
+                boxShadow: 'inset 1px 1px 0 #dfdfdf, inset -1px -1px 0 #808080',
+              }}
               data-testid="button-try-again"
             >
               Try Again
-            </Button>
-          </DialogFooter>
+            </button>
+          </div>
         </DialogContent>
       </Dialog>
 
@@ -624,33 +774,77 @@ export default function Home() {
             })}
           </div>
           <div className="fixed inset-0 pointer-events-none z-[101] flex items-center justify-center p-4">
-            <Card className="bg-card border-4 border-white shadow-2xl animate-bounce max-w-md w-full" data-testid="card-winner-celebration">
-              <div className="p-8 text-center space-y-4">
-                <Trophy className="w-24 h-24 text-white mx-auto" />
-                <div>
-                  <h2 className="text-3xl font-black mb-2 text-white">Winner!</h2>
-                  <p className="text-sm text-muted-foreground mb-4">Congratulations to the lucky winner</p>
+            {/* Windows 95 Winner Dialog */}
+            <div 
+              className="max-w-md w-full font-mono"
+              style={{
+                background: '#c0c0c0',
+                border: '2px solid',
+                borderColor: '#ffffff #000000 #000000 #ffffff',
+                boxShadow: 'inset 1px 1px 0 #dfdfdf, inset -1px -1px 0 #808080',
+              }}
+              data-testid="card-winner-celebration"
+            >
+              {/* Windows 95 Title Bar */}
+              <div 
+                className="h-7 px-1 flex items-center text-white text-xs font-bold"
+                style={{
+                  background: 'linear-gradient(to right, #000080, #1084d0)',
+                }}
+              >
+                <div className="flex items-center gap-2 px-1">
+                  <Trophy className="w-3.5 h-3.5" />
+                  <span>Winner Announcement</span>
                 </div>
-                <div className="bg-muted/50 rounded-lg p-4 space-y-3">
+              </div>
+
+              {/* Windows 95 Content */}
+              <div className="p-6 text-center space-y-4 text-black">
+                <Trophy className="w-20 h-20 text-black mx-auto" />
+                <div>
+                  <h2 className="text-2xl font-black mb-1">WINNER!</h2>
+                  <p className="text-xs">Congratulations to the lucky winner</p>
+                </div>
+                <div 
+                  className="p-4 space-y-3"
+                  style={{
+                    background: '#ffffff',
+                    border: '2px solid',
+                    borderColor: '#808080 #dfdfdf #dfdfdf #808080',
+                  }}
+                >
                   <div>
-                    <p className="text-xs text-muted-foreground mb-1">Winner Address</p>
-                    <code className="text-lg font-mono font-bold" data-testid="text-winner-address">
+                    <p className="text-[10px] mb-1">Winner Address</p>
+                    <code className="text-sm font-bold" data-testid="text-winner-address">
                       {winnerData.walletAddress.slice(0, 8)}...{winnerData.walletAddress.slice(-8)}
                     </code>
                   </div>
-                  <div className="border-t border-border pt-3">
-                    <p className="text-xs text-muted-foreground mb-1">Prize Amount</p>
-                    <div className="text-4xl font-black tabular-nums text-white" data-testid="text-winner-amount">
+                  <div 
+                    className="pt-2"
+                    style={{
+                      borderTop: '1px solid #808080',
+                    }}
+                  >
+                    <p className="text-[10px] mb-1">Prize Amount</p>
+                    <div className="text-3xl font-black tabular-nums" data-testid="text-winner-amount">
                       {parseFloat(winnerData.amount).toFixed(2)} SOL
                     </div>
                   </div>
                 </div>
-                <Badge variant="secondary" className="text-xs px-3 py-1">
-                  <Sparkles className="w-3 h-3 mr-1" />
+                <div 
+                  className="inline-flex items-center gap-1 text-xs px-3 py-1"
+                  style={{
+                    background: '#c0c0c0',
+                    border: '2px solid',
+                    borderColor: '#ffffff #000000 #000000 #ffffff',
+                    boxShadow: 'inset 1px 1px 0 #dfdfdf, inset -1px -1px 0 #808080',
+                  }}
+                >
+                  <Sparkles className="w-3 h-3" />
                   Blockchain Verified
-                </Badge>
+                </div>
               </div>
-            </Card>
+            </div>
           </div>
         </>
       )}
