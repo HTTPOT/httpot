@@ -8,7 +8,7 @@ import HowItWorks from "@/pages/how-it-works";
 import NotFound from "@/pages/not-found";
 import { LoadingScreen } from "@/components/loading-screen";
 import { RetroMonitor } from "@/components/retro-monitor";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 
 function Router() {
   return (
@@ -27,9 +27,9 @@ function App() {
     document.documentElement.classList.add('dark');
   }, []);
 
-  const handleLoadingComplete = () => {
+  const handleLoadingComplete = useCallback(() => {
     setIsLoading(false);
-  };
+  }, []);
 
   return (
     <QueryClientProvider client={queryClient}>

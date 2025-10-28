@@ -22,11 +22,15 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
     return () => clearInterval(interval);
   }, [onComplete]);
 
+  useEffect(() => {
+    document.documentElement.classList.add('dark');
+  }, []); // Empty dependency array ensures this runs only once
+
   return (
     <div className="fixed inset-0 bg-black z-50 flex flex-col items-center justify-center p-8">
       <div className="text-center mb-16">
         <pre className="font-mono text-white leading-tight text-base inline-block">{`
-██╗  ██╗████████╗████████╗██████╗  ██████╗ ████████╗
+██╗  ██║████████╗████████╗██████╗  ██████╗ ████████╗
 ██║  ██║╚══██╔══╝╚══██╔══╝██╔══██╗██╔═══██╗╚══██╔══╝
 ███████║   ██║      ██║   ██████╔╝██║   ██║   ██║   
 ██╔══██║   ██║      ██║   ██╔═══╝ ██║   ██║   ██║   
@@ -38,7 +42,7 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
 
       <div className="w-full max-w-md">
         <div className="h-2 bg-white/20 overflow-hidden">
-          <div 
+          <div
             className="h-full bg-white transition-all duration-300 ease-out"
             style={{ width: `${progress}%` }}
           />
