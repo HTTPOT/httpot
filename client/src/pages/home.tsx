@@ -658,19 +658,14 @@ export default function Home() {
       <section className="relative pt-32 pb-24 overflow-hidden bg-black">
         <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* ASCII Art Header */}
-          <div className="mb-12 font-mono text-primary flex justify-center">
-            <pre className="leading-tight text-[10px] tracking-[-0.05em]">{`╔═══════════════════════════════════════════════════════════════════════╗
-║                                                                       ║
-║        ██╗  ██╗████████╗████████╗██████╗  ██████╗ ████████╗          ║
-║        ██║  ██║╚══██╔══╝╚══██╔══╝██╔══██╗██╔═══██╗╚══██╔══╝          ║
-║        ███████║   ██║      ██║   ██████╔╝██║   ██║   ██║             ║
-║        ██╔══██║   ██║      ██║   ██╔═══╝ ██║   ██║   ██║             ║
-║        ██║  ██║   ██║      ██║   ██║     ╚██████╔╝   ██║             ║
-║        ╚═╝  ╚═╝   ╚═╝      ╚═╝   ╚═╝      ╚═════╝    ╚═╝             ║
-║                                                                       ║
-║              FIRST x402 LOTTERY ON SOLANA VIA PAYAI                   ║
-║                                                                       ║
-╚═══════════════════════════════════════════════════════════════════════╝`}</pre>
+          <div className="mb-12 text-center">
+            <pre className="font-mono text-primary leading-tight text-lg inline-block">{`██╗  ██╗████████╗████████╗██████╗  ██████╗ ████████╗
+██║  ██║╚══██╔══╝╚══██╔══╝██╔══██╗██╔═══██╗╚══██╔══╝
+███████║   ██║      ██║   ██████╔╝██║   ██║   ██║   
+██╔══██║   ██║      ██║   ██╔═══╝ ██║   ██║   ██║   
+██║  ██║   ██║      ██║   ██║     ╚██████╔╝   ██║   
+╚═╝  ╚═╝   ╚═╝      ╚═╝   ╚═╝      ╚═════╝    ╚═╝`}</pre>
+            <p className="text-sm text-primary/70 font-mono mt-6 tracking-wide">FIRST x402 LOTTERY ON SOLANA VIA PAYAI</p>
           </div>
 
           <div className="text-center mb-8">
