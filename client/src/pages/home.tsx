@@ -670,7 +670,7 @@ export default function Home() {
             {enterMutation.isPending ? (
               "Processing your x402 payment..."
             ) : (
-              "Instant blockchain payment • Provably fair • Automatic draw every 15 minutes"
+              "Click to pay 0.05 SOL and enter the jackpot. Winner automatically selected every 15 minutes."
             )}
           </p>
         </div>
