@@ -37,9 +37,15 @@ interface ErrorDetails {
   tokenMint?: string;
 }
 
+interface WinnerData {
+  walletAddress: string;
+  amount: string;
+}
+
 export default function Home() {
   const { toast } = useToast();
   const [showConfetti, setShowConfetti] = useState(false);
+  const [winnerData, setWinnerData] = useState<WinnerData | null>(null);
   const [showPaymentModal, setShowPaymentModal] = useState(false);
   const [showErrorDialog, setShowErrorDialog] = useState(false);
   const [errorDetails, setErrorDetails] = useState<ErrorDetails | null>(null);
@@ -172,13 +178,23 @@ export default function Home() {
       return apiRequest("POST", "/api/jackpot/draw", {});
     },
     onSuccess: (data: any) => {
-      setShowConfetti(true);
-      setTimeout(() => setShowConfetti(false), 5000);
-      
       // Safely extract winner data
       const winner = data?.winner || data;
       const walletAddress = winner?.walletAddress || 'Unknown';
       const amount = winner?.amount || '0';
+      
+      // Store winner data for display in animation
+      setWinnerData({
+        walletAddress,
+        amount,
+      });
+      
+      // Show confetti animation
+      setShowConfetti(true);
+      setTimeout(() => {
+        setShowConfetti(false);
+        setWinnerData(null);
+      }, 5000);
       
       toast({
         title: "Winner Selected!",
@@ -534,7 +550,7 @@ export default function Home() {
       </Dialog>
 
       {/* Winner celebration overlay with confetti */}
-      {showConfetti && (
+      {showConfetti && winnerData && (
         <>
           <div className="fixed inset-0 pointer-events-none z-[100] overflow-hidden">
             {/* Confetti particles falling from top */}
@@ -564,10 +580,34 @@ export default function Home() {
               );
             })}
           </div>
-          <div className="fixed inset-0 pointer-events-none z-[101] flex items-center justify-center">
-            <div className="bg-card border-4 border-primary rounded-lg p-12 shadow-2xl animate-bounce">
-              <Trophy className="w-32 h-32 text-primary mx-auto" />
-            </div>
+          <div className="fixed inset-0 pointer-events-none z-[101] flex items-center justify-center p-4">
+            <Card className="bg-card border-4 border-primary shadow-2xl animate-bounce max-w-md w-full" data-testid="card-winner-celebration">
+              <div className="p-8 text-center space-y-4">
+                <Trophy className="w-24 h-24 text-primary mx-auto" />
+                <div>
+                  <h2 className="text-3xl font-black mb-2 text-primary">Winner!</h2>
+                  <p className="text-sm text-muted-foreground mb-4">Congratulations to the lucky winner</p>
+                </div>
+                <div className="bg-muted/50 rounded-lg p-4 space-y-3">
+                  <div>
+                    <p className="text-xs text-muted-foreground mb-1">Winner Address</p>
+                    <code className="text-lg font-mono font-bold" data-testid="text-winner-address">
+                      {winnerData.walletAddress.slice(0, 8)}...{winnerData.walletAddress.slice(-8)}
+                    </code>
+                  </div>
+                  <div className="border-t border-border pt-3">
+                    <p className="text-xs text-muted-foreground mb-1">Prize Amount</p>
+                    <div className="text-4xl font-black tabular-nums text-primary" data-testid="text-winner-amount">
+                      {parseFloat(winnerData.amount).toFixed(2)} SOL
+                    </div>
+                  </div>
+                </div>
+                <Badge variant="secondary" className="text-xs px-3 py-1">
+                  <Sparkles className="w-3 h-3 mr-1" />
+                  Blockchain Verified
+                </Badge>
+              </div>
+            </Card>
           </div>
         </>
       )}
