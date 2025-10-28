@@ -13,7 +13,7 @@ export function Navigation() {
         <div className="flex items-center justify-between h-16">
           <Link href="/">
             <div className="hover-elevate rounded-md px-3 py-2 -ml-3 cursor-pointer" data-testid="link-home">
-              <img src={logoImage} alt="HTTPOT" className="h-24" />
+              <img src={logoImage} alt="HTTPOT" className="h-32" />
             </div>
           </Link>
 
