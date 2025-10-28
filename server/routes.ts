@@ -335,49 +335,35 @@ export async function registerRoutes(app: Express): Promise<Server> {
                 }
               }
             }
-            // Check for Token Program transfer (wSOL or SPL tokens)
+            // Reject Token Program transfers (wSOL or SPL tokens)
             else if (programId === TOKEN_PROGRAM_ID) {
-              // Token Program Transfer/TransferChecked: [source, destination, authority]
-              if (instruction.accountKeyIndexes.length < 3) {
-                continue;
-              }
-              
+              // Check if this looks like a wSOL transfer attempt
               const data = Buffer.from(instruction.data);
-              if (data.length < 1) continue;
-              
-              const instructionType = data[0];
-              
-              // 3 = Transfer, 12 = TransferChecked
-              if (instructionType === 3 || instructionType === 12) {
-                // For transfer verification, check post-balances to see if jackpot received tokens
-                // SPL Token transfers go to associated token accounts, not directly to wallet
-                // We need to check if the jackpot address received the token value
+              if (data.length >= 1) {
+                const instructionType = data[0];
                 
-                const preBalances = transaction.meta.preTokenBalances || [];
-                const postBalances = transaction.meta.postTokenBalances || [];
-                
-                // Find token balance changes for accounts owned by jackpot pool
-                for (const postBalance of postBalances) {
-                  const preBalance = preBalances.find(b => b.accountIndex === postBalance.accountIndex);
-                  const preAmount = preBalance ? Number(preBalance.uiTokenAmount.amount) : 0;
-                  const postAmount = Number(postBalance.uiTokenAmount.amount);
-                  const amountReceived = postAmount - preAmount;
+                // 3 = Transfer, 12 = TransferChecked
+                if (instructionType === 3 || instructionType === 12) {
+                  // This is a token transfer - check if it's wSOL
+                  const preBalances = transaction.meta?.preTokenBalances || [];
+                  const postBalances = transaction.meta?.postTokenBalances || [];
                   
-                  // Check if this account is owned by the jackpot pool
-                  const tokenAccountPubkey = accountKeys.get(postBalance.accountIndex);
-                  
-                  // Verify the amount received is exactly 10,000,000 units (0.01 wSOL/tokens)
-                  if (amountReceived === REQUIRED_LAMPORTS && postBalance.owner === JACKPOT_WALLET_ADDRESS) {
-                    // Extract sender from authority (index 2 in transfer instruction)
-                    transferSender = accountKeys.get(instruction.accountKeyIndexes[2]) || null;
-                    transferAmount = amountReceived / LAMPORTS_PER_SOL;
-                    transferFound = true;
-                    transferType = `SPL token (${postBalance.uiTokenAmount.uiAmount} ${postBalance.mint})`;
-                    break;
+                  for (const postBalance of postBalances) {
+                    const preBalance = preBalances.find(b => b.accountIndex === postBalance.accountIndex);
+                    const preAmount = preBalance ? Number(preBalance.uiTokenAmount.amount) : 0;
+                    const postAmount = Number(postBalance.uiTokenAmount.amount);
+                    const amountReceived = postAmount - preAmount;
+                    
+                    // Detect if this is a wSOL transfer to jackpot
+                    if (amountReceived === REQUIRED_LAMPORTS && postBalance.owner === JACKPOT_WALLET_ADDRESS) {
+                      return res.status(400).json({ 
+                        error: "Wrapped SOL (wSOL) not accepted",
+                        message: `Please send NATIVE SOL only, not wrapped SOL (wSOL). Your transaction sent wSOL tokens which cannot be paid out. Make sure your Phantom wallet is sending from your main SOL balance, not from a wSOL token account. If you see "wSOL" in your wallet, you need to unwrap it first.`,
+                        hint: "In Phantom: Click on wSOL token → Manage → Unwrap to convert back to native SOL"
+                      });
+                    }
                   }
                 }
-                
-                if (transferFound) break;
               }
             }
           }
@@ -385,7 +371,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
           if (!transferFound) {
             return res.status(400).json({ 
               error: "No valid transfer found",
-              message: `Transaction must contain a transfer of exactly 0.01 SOL (10,000,000 lamports) to ${JACKPOT_WALLET_ADDRESS}. Accepts both native SOL (SystemProgram) and wrapped SOL (Token Program).`
+              message: `Transaction must contain a native SOL transfer of exactly 0.01 SOL (10,000,000 lamports) to ${JACKPOT_WALLET_ADDRESS}. Wrapped SOL (wSOL) is NOT accepted - please send native SOL only.`
             });
           }
           
