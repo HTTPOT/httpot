@@ -27,7 +27,9 @@ The design follows a premium lottery aesthetic with purple/blue/cyan gradients, 
 - **Real-time Updates**: Data refreshes every 3-5 seconds using TanStack Query.
 - **Persistent Storage**: All jackpot data (rounds, entries, winners, used signatures) persists across server restarts using PostgreSQL.
 - **Automated Round Management**: An auto-draw timer (15 minutes) triggers winner selection and new round creation.
+- **Entry Reset System**: Recent entries display only shows entries from the current active round, automatically resetting when a new round starts after each draw.
 - **Informational Content**: A dedicated "How It Works" page explains the x402 protocol, Solana integration, and lottery mechanics.
+- **Streamlined UI**: Clean production interface without FAQ sections or footer, focusing on core jackpot functionality.
 
 **System Design Choices:**
 - **Full-stack TypeScript**: Ensures type safety across the entire application.
