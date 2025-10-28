@@ -660,11 +660,13 @@ export default function Home() {
           {/* ASCII Art Header */}
           <div className="mb-12 text-center">
             <pre className="font-mono text-primary leading-tight text-sm inline-block">{`
-##   ## ######## ######## ########   #######  ########
-##   ##    ##       ##    ##     ## ##     ##    ##   
-#######    ##       ##    ########  ##     ##    ##   
-##   ##    ##       ##    ##        ##     ##    ##   
-##   ##    ##       ##    ##         #######     ##   
+:::    ::: ::::::::::: ::::::::::: :::::::::   :::::::: ::::::::::: 
+:+:    :+:     :+:         :+:     :+:    :+: :+:    :+:    :+:     
++:+    +:+     +:+         +:+     +:+    +:+ +:+    +:+    +:+     
++#++:++#++     +#+         +#+     +#++:++#+  +#+    +:+    +#+     
++#+    +#+     +#+         +#+     +#+        +#+    +#+    +#+     
+#+#    #+#     #+#         #+#     #+#        #+#    #+#    #+#     
+###    ###     ###         ###     ###         ########     ###     
 `}</pre>
             <p className="text-xs text-primary/70 font-mono mt-2 tracking-wide">FIRST x402 LOTTERY ON SOLANA VIA PAYAI</p>
           </div>
